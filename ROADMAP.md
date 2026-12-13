@@ -1,0 +1,93 @@
+# CompPhish implementation and final-paper roadmap
+
+Status: planning completed 14 December 2026. Implementation and experiments have not started in this repository. Advance one step at a time after the researcher reviews the preceding step.
+
+## Research objective and current evidence
+
+The research question is whether revealing the identity of one truthful, locally model-relevant phishing-detection cue changes a bounded attacker's success compared with revealing a truthful cue selected independently of model relevance from the same feature family. The measured PoC endpoint is a binary prediction flip after direct changes to the detector's feature vector. It is not a validated edit to a URL or functioning webpage, and it does not measure how well a person understands a warning.
+
+The concept note proposes an offline CompPhish v4 experiment with source-verified features, group-separated data, factual cue checks, paired V/S/M comparisons, and a conditional uncertainty-calibrated minimax selector. The completed paper reports two narrower frozen evaluations. In the original test, model-selected minus first-available same-family cue bypass was +53.20 percentage points for logistic regression (344 rows, 268 groups) and +13.71 for boosting (299 rows, 237 groups), at one changed coordinate and five total binary queries. In the later same-dataset holdout, model-selected minus seeded random distinct same-family cue was +41.92 points (198 rows, 75 groups) and +6.88 points (218 rows, 72 groups). The later test missed the planned 200 matched-group gate for both models. All cue-order success rates converged by 20 queries in that test. These results support a conditional early-search priority effect, with limited coverage and uncertain effect magnitude.
+
+The PoC repository is `amiruushan/fyp-poc`; the paper identifies commit `0a02272b5c9b00a5ca8c1666af9f0c8ba5febb70` for the newer evaluation. Its aggregate results, frozen protocols, split manifests, extractor, model training, and evaluation scripts are research records. The current `fyp-implementation` repository is empty. The older local directory named `Proof of concept` is a different research codebase with uncommitted work; it must not be silently treated as the paper's PoC repository.
+
+The source of truth for each reported result is its specific frozen protocol, freeze manifest, and aggregate result, with original and newer studies kept separate. The concept note is a proposal, not a specification that all its hypotheses were implemented. The paper is a draft, not evidence of results beyond the recorded artifacts.
+
+## Intended implementation
+
+Build a reproducible, offline research implementation around the archived dataset: data and provenance checks; source-derived feature extraction; frozen detectors; factual cue selection; a binary-query attack harness with matched controls; artifact-level feasibility checks where deterministic edits can be justified; grouped statistical analysis; and a read-only results viewer if useful for the FYP presentation. Keep any original PoC reproduction separate from new exploratory or confirmatory work. Do not add live phishing-page visits, deployment, credential collection, or active scanning.
+
+An improved final paper requires a stronger measurement, not just a larger application. The highest-value extensions are (a) testing whether selected features can actually be changed in archived artifacts and re-extracted as intended, (b) testing comparator and attack-order robustness, and (c) obtaining enough genuinely new independent groups for a precise confirmatory comparison if an appropriate dataset is available. A minimax disclosure selector is optional and should only be evaluated when factual-cue coverage and risk-estimate precision support it. It cannot be called a safe or user-beneficial warning policy without separate evidence.
+
+## Sequential steps and exit criteria
+
+### 1. Freeze the research contract and inventory inputs
+
+- Record exact PoC commit, paper version, concept note, dataset version, licenses, raw-file hashes, local computing environment, and institutional ethics scope. Inspect the full PoC tree and versioned manifests before reusing code.
+- Create a claim-to-artifact ledger: original M-versus-first-available results, newer M-versus-random results, denominators, limits, and what cannot be reproduced from public aggregates because raw files and row-level logs are absent.
+- Define the new research question and whether the next phase is exploratory or a new confirmatory study. Do not rename a same-archive reuse as independent replication.
+- **Exit:** signed-off protocol outline, provenance inventory, data-access/ethics status, and explicit list of available and missing artifacts. Stop the next data-dependent stage if required source files or authorization are missing.
+
+### 2. Set up the implementation repository and reproducible runtime
+
+- Create a small Python package with command-line stages, versioned configuration, a dependency lock, structured logs, machine-readable manifests, and separate `raw`, `intermediate`, and `results` locations. Ignore raw pages, model binaries where licensing requires, and row-level attack logs.
+- Add deterministic seeds and checks for hashes, row counts, group isolation, and configuration compatibility. Preserve PoC artifacts unchanged; import or adapt only audited components with their origin recorded.
+- **Exit:** a clean checkout can install dependencies and run a smoke pipeline on synthetic inert records. A run manifest records code revision, dataset hashes, environment, and command arguments.
+
+### 3. Audit and prepare data without leakage
+
+- Obtain CompPhish v4 under publisher terms and verify the 15,358-pair release, URL-to-HTML mapping, labels, exact duplicates, mixed-label HTML groups, and source metadata. Reconstruct or verify connected domain/template groups before splitting.
+- Determine whether a separate permitted archived cohort exists for new confirmation. Any records or groups whose attack outcomes informed the PoC must be marked exposed. If no genuinely new cohort is available, keep later tests exploratory and state the same-dataset limit.
+- Audit class-source shortcuts and feature distributions; document unavailable timestamps rather than claiming a temporal holdout.
+- **Exit:** immutable data manifest and group-atomic partitions with automated overlap checks. Report raw, excluded, retained, and group counts.
+
+### 4. Rebuild and independently verify the detector inputs
+
+- Implement the twelve pinned URL/HTML feature definitions from archived source, including parser versions, public-suffix settings, missing-value behavior, feature order, and family membership. Compare with the published feature table and explain discrepancies. Retain source-derived values consistently.
+- Check representative difficult cases independently, then audit the full evaluation partition before any final run. Explicitly encode dependencies among features; classify each coordinate as artifact-editable, conditionally editable, or abstract-only.
+- **Exit:** reproducible feature matrix and independent audit with mismatch counts. Any unexplained difference in a primary feature blocks a frozen evaluation.
+
+### 5. Establish detector baselines and operating points
+
+- Reproduce the two PoC detector families on the declared train/development design, including train-only preprocessing, fixed hyperparameter grid, and threshold selection from development data. Preserve original thresholds for exact PoC replay; choose new thresholds only under a new versioned protocol.
+- Report FPR with denominator and interval, recall, precision, ROC-AUC, and PR-AUC; inspect source-shortcut sensitivity. Keep fitting, threshold selection, and attack planning away from the final groups.
+- **Exit:** hashed model artifacts and an auditable baseline report. Original-result reproduction is labeled as reproduction; any new fitted model receives a distinct version.
+
+### 6. Implement factual cues and matched attacker interfaces
+
+- Generate concise cues from source-verified feature values. Audit factual correctness, model relevance under the declared local diagnostic, eligibility, distinctness, and abstention. Do not describe a local score reduction as SHAP or as a causal webpage explanation.
+- Implement verdict-only, first-available same-family, seeded-random same-family, and model-selected same-family arms with identical starting examples and candidate grammar. Decide before evaluation whether random selection may equal the model cue; report distinct and unrestricted policies with separate denominators.
+- Define any K0/K1/K2 arms so semantic knowledge can actually affect attacker decisions. If the same algorithm ignores that knowledge, collapse the cells and do not claim a knowledge interaction.
+- **Exit:** paired-arm logs and checks showing that only the prespecified cue or priority changes across arms; cue coverage and failures are reported before attack outcomes are considered.
+
+### 7. Build bounded attacks and artifact-feasibility checks
+
+- Implement a binary-verdict query interface that counts the initial verdict and every submitted candidate. Log accepted/rejected proposals, query order, changed coordinates, magnitude, stop reason, CPU time, and seed. Keep evaluator-side score calls separate from attacker queries.
+- Run the PoC ordering as a reference, then one prespecified alternative ordering for robustness. Use the same candidate values and budgets across disclosure arms; audit that any no-cue replay matches its frozen reference when inputs and model are identical.
+- For a small prespecified subset, apply only deterministic inert offline edits to archived artifacts where an extractor feature can be changed directly. Re-extract all registered features and record desired changes, side effects, syntactic validity, and local rendering where meaningful. A source re-extraction success does not establish a functional or deployable page.
+- **Exit:** complete query and edit trace; invariant checks pass; the report separately states abstract-vector flips, source-realizable changes, and any untested functionality.
+
+### 8. Pilot, freeze, then evaluate once if the gates pass
+
+- Use development data to measure cue coverage, independent group counts, reachable attack headroom, budget saturation, expected interval width, and feasibility of artifact-level changes. Fix primary contrast, population, query/change budget, seeds or seed aggregation, clustering unit, equivalence margin, multiplicity rule, and planned sensitivity tests before opening a new final set.
+- Freeze code, models, data membership, protocol, and analysis by hash. Validate on a separate method-check partition. Run a new final evaluation once only when data-access, group-count, precision, and artifact-integrity gates pass. If they fail, report the pilot and narrow the claim; do not tune on or repeatedly reopen a final set.
+- Fit a minimax cue selector only if two-or-more eligible-cue coverage, per-family support, cross-fitted risk precision, and a frozen evidence-quality floor all pass. Treat this as a secondary empirical policy with no human-utility or privacy guarantee.
+- **Exit:** write-once final result, full denominators and paired discordance counts, group-aware intervals, complete budget curves, and signed freeze verification.
+
+### 9. Audit results and revise the IEEE Access paper
+
+- Independently recompute headline arithmetic and grouped analysis from row-level records; compare the manuscript against result manifests. Show absolute rates, paired differences, uncertainty, cue coverage, detector context, and feasibility outcomes by separate study and denominator.
+- Update abstract, method, results, figures, related-work comparison, limitations, reproducibility instructions, ethics and data availability. Distinguish original PoC, new exploratory analyses, and any newly frozen confirmation. Keep unsupported website, user-benefit, privacy, and generalization claims out of conclusions.
+- Build and visually review the final PDF in the required IEEE Access format and provide a reproducibility package with pinned code and permissible aggregate artifacts. Follow current IEEE Access author and reproducibility instructions at submission time.
+- **Exit:** final manuscript and code package whose tables, figures, claims, source citations, and artifact hashes have all been checked against the final records.
+
+## Operating rule for this project
+
+Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.
+
+## Source record
+
+- Supplied concept note: `Updated_CompPhish_FYP_Research_Concept_Note_2026-11-21-2.pdf` (21 November 2026), 10 pages.
+- Supplied manuscript: `Amiru Ushan.pdf`, 17 pages, “Truthful Cue Selection and Bounded Feature-Space Evasion of Phishing Detectors.”
+- PoC repository: <https://github.com/amiruushan/fyp-poc>; original aggregate `data/manifests/compphish_v4_final_results.json`; newer frozen branch record at commit `0a02272b5c9b00a5ca8c1666af9f0c8ba5febb70` with `configs/random_cue_evaluation_frozen_v2.json` and `data/manifests/compphish_v4_random_cue_final_results.json`.
+- Dataset publisher: <https://data.mendeley.com/datasets/fmbs4kp9wz/4>.
+- IEEE Access preparation and reproducibility: <https://ieeeaccess.ieee.org/authors/preparing-your-article/> and <https://ieeeaccess.ieee.org/authors/reproducibility/>.
