@@ -1,9 +1,12 @@
-.venv/
+.venv*/
+*.egg-info/
 __pycache__/
 .pytest_cache/
+.runs/
 data/raw/
 data/processed/
 data/private/
+data/intermediate/
 results/row_level/
 *.pyc
 .DS_Store
