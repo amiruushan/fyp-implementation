@@ -9,6 +9,7 @@ import zipfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 
 from . import __version__
 from .config import ConfigError, load_smoke_config
@@ -93,6 +94,15 @@ def main(argv: list[str] | None = None) -> int:
     features.add_argument("--poc-manifest-dir", type=Path, required=True)
     features.add_argument("--poc-matrix", type=Path, required=True)
     features.add_argument("--output-dir", type=Path, required=True)
+    train = subparsers.add_parser("train-detectors", help="Train reference and URL-character models on train/development only")
+    train.add_argument("--config", type=Path, required=True)
+    train.add_argument("--poc-matrix", type=Path, required=True)
+    train.add_argument("--poc-registry", type=Path, required=True)
+    train.add_argument("--poc-protocol-v2", type=Path, required=True)
+    train.add_argument("--poc-model-dir", type=Path, required=True)
+    train.add_argument("--raw-dir", type=Path, required=True)
+    train.add_argument("--step04-aggregate", type=Path, required=True)
+    train.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -123,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
             if not summary["audit_passed"]:
                 print(json.dumps(result, sort_keys=True), file=sys.stderr)
                 return 2
-        else:
+        elif args.command == "audit-features":
             from .feature_edit_audit import FeatureAuditError, audit_features_and_edits
 
             if args.output_dir.exists() and any(args.output_dir.iterdir()):
@@ -150,6 +160,39 @@ def main(argv: list[str] | None = None) -> int:
             if not summary["audit_passed"]:
                 print(json.dumps(result, sort_keys=True), file=sys.stderr)
                 return 2
+        else:
+            from .detector_training import train_detectors
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            started = perf_counter()
+            summary = train_detectors(args.config, args.poc_matrix, args.poc_registry,
+                                      args.step04_aggregate, args.poc_protocol_v2,
+                                      args.poc_model_dir, args.raw_dir, args.output_dir)
+            elapsed = perf_counter() - started
+            result_path = args.output_dir / "aggregate.json"
+            _write_json(result_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "compphish_v4_detector_training",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(result_path),
+                "model_sha256": {name: details["model_sha256"] for name, details in summary["models"].items()},
+                "source_locations": {"poc_matrix": str(args.poc_matrix.resolve()),
+                                     "poc_registry": str(args.poc_registry.resolve()),
+                                     "poc_protocol_v2": str(args.poc_protocol_v2.resolve()),
+                                     "poc_model_dir": str(args.poc_model_dir.resolve()),
+                                     "raw_dir": str(args.raw_dir.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(result_path), "manifest": str(manifest_path),
+                      "reference_reproduced": True, "stronger_gate_passed": summary["stronger_gate_passed"]}
     except (ConfigError, OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
