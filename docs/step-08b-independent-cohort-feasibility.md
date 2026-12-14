@@ -2,6 +2,8 @@
 
 Status: candidate search and **schema-only pilot completed** on 14 December 2026. No new detector was fitted, no attack outcome was calculated, and no method-validation or final outcome was opened. The [LNU-Phish snippet aggregate](../data/manifests/step08b_lnu_snippet_audit_aggregate.json) is committed; the 51 MB source ZIP and all URL/HTML records stay in ignored local output.
 
+**Later decision:** the [Step 10 no-email Phish360 intake](step-10-independent-cohort-intake.md) supersedes the access recommendation below. The LNU author-contact route is optional; the researcher cannot pursue it.
+
 ## Requirements from the Step 8 gate
 
 A new confirmation cohort needs paired archived URL and HTML, trustworthy phishing/benign labels, a collection date, row-level acquisition source or equivalent provenance, permission for offline adversarial robustness research, and enough independent connected groups after overlap removal and detector eligibility. Source edit candidates must have measured room for a five-query comparison with a trained binary-only attacker. Any live-page claim additionally needs separately approved functionality evidence. The former CompPhish final set cannot be reused as a fresh confirmation.

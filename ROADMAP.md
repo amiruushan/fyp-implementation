@@ -93,12 +93,12 @@ Status: a revised working TeX manuscript and [audit](paper/STEP09_AUDIT.md) were
 
 ### 10. Obtain and vet an independent cohort
 
-Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) identifies LNU-Phish as the first access target, but the researcher has no full archive or written use terms. Its public OneDrive download returned HTTP 403 from this environment. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. A checksum-and-ZIP-directory preflight command is prepared for a future full archive; it has not read full-cohort records. No new training or held-out scoring is authorized by this access packet.
+Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) now selects the publicly downloadable Phish360 class Parquet files as a no-email route for **narrower external validation**. Both files were hash-pinned and audited for schema, URL schemes, duplicates, and CompPhish overlap without model scoring. They lack row-level collection dates and feed-source identifiers, so they cannot support the original broad temporal/source-independent confirmation claim. LNU-Phish author contact is optional and not required. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. No new training or held-out attack scoring is authorized by this intake audit.
 
-- Request a working source archive and explicit offline robustness-use terms from its author or obtain another eligible dataset. Record the reply and verify the archive checksum privately.
-- Audit full row schema, class/source/scheme shortcuts, time coverage, duplicate groups, and overlap with all previously exposed project data before a new split.
+- Use the author-linked public Phish360 files and pin their hashes; do not redistribute raw records. The audit already established URL/HTML presence and preliminary overlap. Mark absent per-row dates/feed sources as a claim limitation.
+- Audit connected duplicate/overlap groups, other class shortcuts, and source-edit feasibility on development-only data before a new split or protocol freeze.
 - Only then predeclare a new training/development/held-out protocol and apply development feasibility gates. Do not open held-out outcomes until the protocol is frozen.
-- **Exit:** a permitted, checksum-verified URL/HTML cohort with provenance and enough independent groups, or a documented decision to finalize the work as exploratory only.
+- **Exit:** an author-sourced, hash-pinned URL/HTML cohort with enough independent groups and a defensible, explicitly narrower claim, or a documented decision to finalize the work as exploratory only.
 
 ## Operating rule for this project
 

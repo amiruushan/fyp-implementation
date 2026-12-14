@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "dataset": "Phish360 author-published class Parquet",
+  "source_page": "https://web.cs.hacettepe.edu.tr/~selman/phish360-dataset/",
+  "download_folder": "https://drive.google.com/drive/folders/1ulQYtb63pZlhgcKMuTeiDze1onsY1yKT",
+  "files": {
+    "legit": {
+      "google_drive_id": "1nsiCIAZoBOSs9bEEXq78Nveu6Q90SLzr",
+      "rows": 6416,
+      "sha256": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442"
+    },
+    "phish": {
+      "google_drive_id": "1RVVwm0dwBvKzTenV4nnMbBEp60IYeMUO",
+      "rows": 4332,
+      "sha256": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788"
+    }
+  },
+  "poc_matrix_sha256": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602"
+}

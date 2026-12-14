@@ -142,10 +142,12 @@ def main(argv: list[str] | None = None) -> int:
     intake.add_argument("--archive", type=Path, required=True)
     intake.add_argument("--published-sha256", type=Path, required=True)
     intake.add_argument("--output-dir", type=Path, required=True)
-    full_intake = subparsers.add_parser("preflight-lnu-full", help="Verify the pinned full LNU archive and ZIP directory without reading records")
-    full_intake.add_argument("--archive", type=Path, required=True)
-    full_intake.add_argument("--published-sha256", type=Path, required=True)
-    full_intake.add_argument("--output-dir", type=Path, required=True)
+    phish360 = subparsers.add_parser("audit-phish360", help="Audit hashed public Phish360 Parquet schema and CompPhish overlap without model scoring")
+    phish360.add_argument("--config", type=Path, required=True)
+    phish360.add_argument("--legit", type=Path, required=True)
+    phish360.add_argument("--phish", type=Path, required=True)
+    phish360.add_argument("--poc-matrix", type=Path, required=True)
+    phish360.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -366,23 +368,51 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "confirmation_freeze_status": summary["confirmation_freeze_status"]}
-        elif args.command in {"audit-cohort-snippet", "preflight-lnu-full"}:
-            from .cohort_intake import audit_lnu_snippet, preflight_lnu_full_archive
+        elif args.command == "audit-phish360":
+            from .phish360_intake import audit_phish360
 
             if args.output_dir.exists():
                 raise ValueError(f"Output directory already exists: {args.output_dir}")
             started = perf_counter()
-            full_preflight = args.command == "preflight-lnu-full"
-            summary = (preflight_lnu_full_archive(args.archive, args.published_sha256)
-                       if full_preflight else audit_lnu_snippet(args.archive, args.published_sha256))
+            summary = audit_phish360(args.config, args.legit, args.phish, args.poc_matrix)
             elapsed = perf_counter() - started
             args.output_dir.mkdir(parents=True, exist_ok=False)
             summary_path = args.output_dir / "aggregate.json"
             _write_json(summary_path, summary)
             manifest = {
                 "schema_version": 1,
-                "stage": ("external_cohort_full_archive_preflight" if full_preflight
-                          else "external_cohort_snippet_schema_audit"),
+                "stage": "phish360_public_archive_schema_and_overlap_audit",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+                "source_locations": {"config": str(args.config.resolve()),
+                                     "legit": str(args.legit.resolve()),
+                                     "phish": str(args.phish.resolve()),
+                                     "poc_matrix": str(args.poc_matrix.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "rows": sum(value["rows"] for value in summary["files"].values()),
+                      "held_out_attack_outcomes_opened": False}
+        elif args.command == "audit-cohort-snippet":
+            from .cohort_intake import audit_lnu_snippet
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            started = perf_counter()
+            summary = audit_lnu_snippet(args.archive, args.published_sha256)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "external_cohort_snippet_schema_audit",
                 "created_utc": datetime.now(timezone.utc).isoformat(),
                 "package_version": __version__,
                 "code": revision(REPO_ROOT),
@@ -395,11 +425,8 @@ def main(argv: list[str] | None = None) -> int:
             }
             manifest_path = args.output_dir / "run_manifest.json"
             _write_json(manifest_path, manifest)
-            result = {"aggregate": str(summary_path), "manifest": str(manifest_path)}
-            if full_preflight:
-                result["row_schema_observed"] = False
-            else:
-                result.update({"records": summary["records"], "full_cohort_observed": False})
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "records": summary["records"], "full_cohort_observed": False}
     except (ConfigError, OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

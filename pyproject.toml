@@ -19,6 +19,7 @@ research = [
   "scipy==1.17.1",
   "tldextract==5.2.0",
 ]
+phish360-intake = ["pyarrow==23.0.1", "tldextract==5.2.0"]
 
 [project.scripts]
 compphish-fyp = "compphish_impl.cli:main"

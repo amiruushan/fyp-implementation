@@ -10,7 +10,6 @@ import hashlib
 import json
 import math
 import re
-import stat
 import statistics
 import subprocess
 import zipfile
@@ -34,11 +33,6 @@ JSON_MEMBERS = {
     "snippet/phishing/phishTank/phishTank.json": ("mal", "phishTank"),
 }
 REQUIRED_FIELDS = {"HTML", "URL", "date", "label", "websource", "status_code", "submitted"}
-FULL_NO_SCREENSHOTS_SHA256 = "cade413ff41a1d7b5ca528336e3b9e8a579540219cccd5963d001f67ce6b18a1"
-FULL_SOURCE_DIRS = {
-    "alexa_bottom": "legit", "alexa_medium": "legit", "alexa_top": "legit",
-    "openPhish": "phishing", "phishTank": "phishing",
-}
 
 
 def _member_safety(names: list[str]) -> None:
@@ -140,79 +134,6 @@ def audit_lnu_snippet(archive_path: Path, checksum_path: Path) -> dict:
         "row_count_matches_author_page": summary["records"] == 100,
         **summary,
         "full_cohort_observed": False,
-        "model_scores_computed": False,
-        "held_out_outcomes_opened": False,
-        "source_urls_requested": False,
-        "archived_html_rendered": False,
-    }
-
-
-def _full_directory_summary(infos: list[zipfile.ZipInfo]) -> dict:
-    """Inspect only ZIP metadata; never extract or parse archived source."""
-    names = set()
-    source_json_bytes = {}
-    methods = Counter()
-    encrypted = 0
-    regular_files = 0
-    compressed_bytes = 0
-    uncompressed_bytes = 0
-    for info in infos:
-        name = info.filename
-        path = PurePosixPath(name)
-        if (not name or len(name) > 250 or path.is_absolute() or ".." in path.parts
-                or "\\" in name or "\x00" in name or name in names):
-            raise CohortIntakeError("Unsafe or duplicate ZIP member path")
-        names.add(name)
-        mode = info.external_attr >> 16
-        if info.create_system == 3 and stat.S_ISLNK(mode):
-            raise CohortIntakeError("ZIP symlink is not allowed")
-        if info.is_dir():
-            continue
-        regular_files += 1
-        compressed_bytes += info.compress_size
-        uncompressed_bytes += info.file_size
-        encrypted += bool(info.flag_bits & 1)
-        methods[str(info.compress_type)] += 1
-        if "screenshots" in path.parts or path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
-            raise CohortIntakeError("A screenshot/image member exists in the no-screenshots archive")
-        for source, class_dir in FULL_SOURCE_DIRS.items():
-            if len(path.parts) >= 3 and path.parts[-3:] == (class_dir, source, source + ".json"):
-                if source in source_json_bytes:
-                    raise CohortIntakeError("Duplicate source JSON member")
-                source_json_bytes[source] = info.file_size
-    if set(source_json_bytes) != set(FULL_SOURCE_DIRS):
-        raise CohortIntakeError("The five expected source JSON members were not found")
-    return {
-        "archive_members": len(infos),
-        "regular_members": regular_files,
-        "encrypted_regular_members": encrypted,
-        "compressed_member_bytes": compressed_bytes,
-        "uncompressed_member_bytes": uncompressed_bytes,
-        "compression_method_counts": dict(sorted(methods.items())),
-        "source_json_uncompressed_bytes": dict(sorted(source_json_bytes.items())),
-        "source_json_members_detected": len(source_json_bytes),
-        "screenshot_members_detected": 0,
-    }
-
-
-def preflight_lnu_full_archive(archive_path: Path, checksum_path: Path) -> dict:
-    """Verify the author-pinned full archive and its central directory only."""
-    expected = checksum_path.read_text(encoding="ascii").strip().lower()
-    if expected != FULL_NO_SCREENSHOTS_SHA256:
-        raise CohortIntakeError("Full archive checksum differs from the pinned author value")
-    actual = sha256_file(archive_path)
-    if actual != expected:
-        raise CohortIntakeError("Full archive bytes differ from the author's checksum")
-    with zipfile.ZipFile(archive_path) as archive:
-        directory = _full_directory_summary(archive.infolist())
-    return {
-        "schema_version": 1,
-        "cohort": "LNU-Phish no-screenshots",
-        "scope": "checksum and ZIP directory preflight only; rows and outcomes unopened",
-        "archive_sha256": actual,
-        "published_checksum_sha256": expected,
-        **directory,
-        "row_schema_observed": False,
         "model_scores_computed": False,
         "held_out_outcomes_opened": False,
         "source_urls_requested": False,
