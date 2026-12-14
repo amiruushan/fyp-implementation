@@ -93,7 +93,7 @@ Status: a revised working TeX manuscript and [audit](paper/STEP09_AUDIT.md) were
 
 ### 10. Obtain and vet an independent cohort
 
-Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) identifies LNU-Phish as the first access target, but the researcher has no full archive or written use terms. Its public OneDrive download returned HTTP 403 from this environment. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. No new training or held-out scoring is authorized by this access packet.
+Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) identifies LNU-Phish as the first access target, but the researcher has no full archive or written use terms. Its public OneDrive download returned HTTP 403 from this environment. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. A checksum-and-ZIP-directory preflight command is prepared for a future full archive; it has not read full-cohort records. No new training or held-out scoring is authorized by this access packet.
 
 - Request a working source archive and explicit offline robustness-use terms from its author or obtain another eligible dataset. Record the reply and verify the archive checksum privately.
 - Audit full row schema, class/source/scheme shortcuts, time coverage, duplicate groups, and overlap with all previously exposed project data before a new split.

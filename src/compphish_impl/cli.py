@@ -142,6 +142,10 @@ def main(argv: list[str] | None = None) -> int:
     intake.add_argument("--archive", type=Path, required=True)
     intake.add_argument("--published-sha256", type=Path, required=True)
     intake.add_argument("--output-dir", type=Path, required=True)
+    full_intake = subparsers.add_parser("preflight-lnu-full", help="Verify the pinned full LNU archive and ZIP directory without reading records")
+    full_intake.add_argument("--archive", type=Path, required=True)
+    full_intake.add_argument("--published-sha256", type=Path, required=True)
+    full_intake.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -362,20 +366,23 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "confirmation_freeze_status": summary["confirmation_freeze_status"]}
-        else:
-            from .cohort_intake import audit_lnu_snippet
+        elif args.command in {"audit-cohort-snippet", "preflight-lnu-full"}:
+            from .cohort_intake import audit_lnu_snippet, preflight_lnu_full_archive
 
             if args.output_dir.exists():
                 raise ValueError(f"Output directory already exists: {args.output_dir}")
             started = perf_counter()
-            summary = audit_lnu_snippet(args.archive, args.published_sha256)
+            full_preflight = args.command == "preflight-lnu-full"
+            summary = (preflight_lnu_full_archive(args.archive, args.published_sha256)
+                       if full_preflight else audit_lnu_snippet(args.archive, args.published_sha256))
             elapsed = perf_counter() - started
             args.output_dir.mkdir(parents=True, exist_ok=False)
             summary_path = args.output_dir / "aggregate.json"
             _write_json(summary_path, summary)
             manifest = {
                 "schema_version": 1,
-                "stage": "external_cohort_snippet_schema_audit",
+                "stage": ("external_cohort_full_archive_preflight" if full_preflight
+                          else "external_cohort_snippet_schema_audit"),
                 "created_utc": datetime.now(timezone.utc).isoformat(),
                 "package_version": __version__,
                 "code": revision(REPO_ROOT),
@@ -388,8 +395,11 @@ def main(argv: list[str] | None = None) -> int:
             }
             manifest_path = args.output_dir / "run_manifest.json"
             _write_json(manifest_path, manifest)
-            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
-                      "records": summary["records"], "full_cohort_observed": False}
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path)}
+            if full_preflight:
+                result["row_schema_observed"] = False
+            else:
+                result.update({"records": summary["records"], "full_cohort_observed": False})
     except (ConfigError, OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

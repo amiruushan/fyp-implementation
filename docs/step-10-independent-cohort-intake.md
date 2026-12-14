@@ -1,6 +1,6 @@
 # Step 10: independent-cohort access and intake decision
 
-**Status (14 December 2026): access packet prepared; cohort not obtained; no-go for training or held-out evaluation.** The researcher confirmed that they do not currently have the full LNU-Phish no-screenshots archive or written use permission. No new data was scored, no detector was trained, and no method-validation or final outcome was opened in this step.
+**Status (14 December 2026): access packet and local archive preflight prepared; cohort not obtained; no-go for training or held-out evaluation.** The researcher confirmed that they do not currently have the full LNU-Phish no-screenshots archive or written use permission. No new data was scored, no detector was trained, and no method-validation or final outcome was opened in this step.
 
 ## Decision from current primary sources
 
@@ -33,6 +33,21 @@ The public LNU page's stated total is 23,364 while its listed 7,861 phishing and
 > [verified name, institutional email, affiliation]
 
 No assistant message or email to the author has been sent. The project owner should send or approve an external message explicitly; the public report does not disclose raw phishing records.
+
+## Read-only archive preflight prepared
+
+The `preflight-lnu-full` command verifies the exact author-published no-screenshots SHA-256 pinned above, then inspects only ZIP central-directory metadata. It rejects duplicate or unsafe paths, symlinks, screenshot/image members, and a directory layout without the five expected source JSON files. Its aggregate contains member counts, compressed/uncompressed byte totals, encryption and compression flags, and source-JSON sizes. It does **not** decrypt/read JSON records, inspect URLs or HTML, score models, or establish that the cohort passes the later schema, rights, shortcut, overlap, and feasibility gates. An unfamiliar but legitimate archive layout will fail closed and require a documented parser update.
+
+After obtaining the archive and written terms, place both files in ignored local storage and run:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m compphish_impl preflight-lnu-full \
+  --archive .runs/step10-cohort/LNU-Phish_noScreenshots.zip \
+  --published-sha256 .runs/step10-cohort/LNU-Phish_noScreenshots-SHA256 \
+  --output-dir .runs/step10-preflight
+```
+
+The output directory must not already exist. The command has not been run on the full archive because it is unavailable. Synthetic ZIP-directory tests cover the expected five-source layout and rejection of traversal, duplicate, image, symlink, and wrong-checksum cases. The existing snippet audit remains separate and unchanged.
 
 ## Intake gates after access
 
