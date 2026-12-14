@@ -124,6 +124,20 @@ def main(argv: list[str] | None = None) -> int:
     verify_attacks = subparsers.add_parser("verify-dev-attacks", help="Independently check Step 7 local trace arithmetic and pairing")
     verify_attacks.add_argument("--aggregate", type=Path, required=True)
     verify_attacks.add_argument("--traces", type=Path, required=True)
+    pilot = subparsers.add_parser("pilot-gate", help="Analyze Step 7 development curves and decide prospective evaluation gates")
+    pilot.add_argument("--config", type=Path, required=True)
+    pilot.add_argument("--step03-aggregate", type=Path, required=True)
+    pilot.add_argument("--step06-aggregate", type=Path, required=True)
+    pilot.add_argument("--step07-aggregate", type=Path, required=True)
+    pilot.add_argument("--step07-traces", type=Path, required=True)
+    pilot.add_argument("--step07-config", type=Path, required=True)
+    pilot.add_argument("--poc-matrix", type=Path, required=True)
+    pilot.add_argument("--poc-registry", type=Path, required=True)
+    pilot.add_argument("--step05-aggregate", type=Path, required=True)
+    pilot.add_argument("--step06-plans", type=Path, required=True)
+    pilot.add_argument("--model-dir", type=Path, required=True)
+    pilot.add_argument("--raw-dir", type=Path, required=True)
+    pilot.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -295,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "attack_traces": str(traces_path), "rows": len(traces)}
-        else:
+        elif args.command == "verify-dev-attacks":
             from .attack_verification import verify_attack_traces
 
             aggregate = json.loads(args.aggregate.read_text(encoding="utf-8"))
@@ -303,6 +317,47 @@ def main(argv: list[str] | None = None) -> int:
             if sha256_file(args.traces) != aggregate["attack_traces_sha256"]:
                 raise ValueError("Attack trace file hash differs from aggregate")
             result = verify_attack_traces(aggregate, traces)
+        else:
+            from .pilot_gate import analyze_pilot
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            started = perf_counter()
+            summary = analyze_pilot(args.config, args.step03_aggregate, args.step06_aggregate,
+                                    args.step07_aggregate, args.step07_traces,
+                                    args.step07_config, args.poc_matrix, args.poc_registry,
+                                    args.step05_aggregate, args.step06_plans,
+                                    args.model_dir, args.raw_dir)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "compphish_v4_development_pilot_and_confirmation_gate",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+                "source_locations": {"step03_aggregate": str(args.step03_aggregate.resolve()),
+                                     "step06_aggregate": str(args.step06_aggregate.resolve()),
+                                     "step07_aggregate": str(args.step07_aggregate.resolve()),
+                                     "step07_traces": str(args.step07_traces.resolve()),
+                                     "step07_config": str(args.step07_config.resolve()),
+                                     "poc_matrix": str(args.poc_matrix.resolve()),
+                                     "poc_registry": str(args.poc_registry.resolve()),
+                                     "step05_aggregate": str(args.step05_aggregate.resolve()),
+                                     "step06_plans": str(args.step06_plans.resolve()),
+                                     "model_dir": str(args.model_dir.resolve()),
+                                     "raw_dir": str(args.raw_dir.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "confirmation_freeze_status": summary["confirmation_freeze_status"]}
     except (ConfigError, OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
