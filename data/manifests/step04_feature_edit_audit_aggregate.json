@@ -1,0 +1,203 @@
+{
+  "audit_passed": true,
+  "dataset": "CompPhish v4",
+  "edit_sample": {
+    "groups": 200,
+    "label_counts": {
+      "0": 100,
+      "1": 100
+    },
+    "rows": 200,
+    "seed": 20261214,
+    "split": "development"
+  },
+  "edits": {
+    "append_inert_image": {
+      "changed_feature_counts": {
+        "no_of_images": 200
+      },
+      "collateral_feature_counts": {},
+      "collateral_rows": 0,
+      "eligible": 200,
+      "skipped": 0,
+      "target_changed": 200
+    },
+    "append_url_path_segment": {
+      "changed_feature_counts": {
+        "no_of_slashes_inpath": 200,
+        "numeric_proportion": 200,
+        "url_entropy": 200,
+        "url_length": 200
+      },
+      "collateral_feature_counts": {
+        "numeric_proportion": 200,
+        "url_entropy": 200,
+        "url_length": 200
+      },
+      "collateral_rows": 200,
+      "eligible": 200,
+      "skipped": 0,
+      "target_changed": 200
+    },
+    "append_url_query_key": {
+      "changed_feature_counts": {
+        "num_query_params": 200,
+        "numeric_proportion": 200,
+        "url_entropy": 200,
+        "url_length": 200
+      },
+      "collateral_feature_counts": {
+        "numeric_proportion": 200,
+        "url_entropy": 200,
+        "url_length": 200
+      },
+      "collateral_rows": 200,
+      "eligible": 200,
+      "skipped": 0,
+      "target_changed": 200
+    },
+    "replace_generic_title": {
+      "changed_feature_counts": {
+        "has_missing_title": 8
+      },
+      "collateral_feature_counts": {},
+      "collateral_rows": 0,
+      "eligible": 8,
+      "skipped": 192,
+      "target_changed": 8
+    }
+  },
+  "feature_cells_checked": 184296,
+  "feature_editability": {
+    "directly_probed": [
+      "no_of_slashes_inpath",
+      "num_query_params",
+      "no_of_images",
+      "has_missing_title"
+    ],
+    "not_probed_requires_url_semantics": [
+      "has_embedded_url"
+    ],
+    "observed_as_collateral": [
+      "url_length",
+      "numeric_proportion",
+      "url_entropy"
+    ],
+    "requires_host_or_tls_control": [
+      "hostname_digit_ratio",
+      "uses_https"
+    ],
+    "requires_semantic_or_active_html_review": [
+      "no_of_forms",
+      "has_inline_event_handlers"
+    ]
+  },
+  "frozen_matrix_mismatches": {
+    "has_embedded_url": 0,
+    "has_inline_event_handlers": 0,
+    "has_missing_title": 0,
+    "hostname_digit_ratio": 0,
+    "no_of_forms": 0,
+    "no_of_images": 0,
+    "no_of_slashes_inpath": 0,
+    "num_query_params": 0,
+    "numeric_proportion": 0,
+    "url_entropy": 0,
+    "url_length": 0,
+    "uses_https": 0
+  },
+  "html_numeric_reference_recovery": {
+    "documents": 1,
+    "references": 11
+  },
+  "poc_input_sha256": {
+    "matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602",
+    "matrix_manifest": "42976f16642e235b39213ad97ec540b31bd46db6afb536d48b614e11c62a64c3",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4"
+  },
+  "released_column_mismatches": {
+    "has_embedded_url": 0,
+    "has_inline_event_handlers": 159,
+    "has_missing_title": 66,
+    "hostname_digit_ratio": 83,
+    "no_of_forms": 444,
+    "no_of_images": 659,
+    "no_of_slashes_inpath": 0,
+    "num_query_params": 0,
+    "numeric_proportion": 0,
+    "url_entropy": 0,
+    "url_length": 0,
+    "uses_https": 0
+  },
+  "released_column_mismatches_by_split": {
+    "development": {
+      "has_embedded_url": 0,
+      "has_inline_event_handlers": 32,
+      "has_missing_title": 4,
+      "hostname_digit_ratio": 11,
+      "no_of_forms": 77,
+      "no_of_images": 111,
+      "no_of_slashes_inpath": 0,
+      "num_query_params": 0,
+      "numeric_proportion": 0,
+      "url_entropy": 0,
+      "url_length": 0,
+      "uses_https": 0
+    },
+    "final": {
+      "has_embedded_url": 0,
+      "has_inline_event_handlers": 26,
+      "has_missing_title": 7,
+      "hostname_digit_ratio": 11,
+      "no_of_forms": 64,
+      "no_of_images": 96,
+      "no_of_slashes_inpath": 0,
+      "num_query_params": 0,
+      "numeric_proportion": 0,
+      "url_entropy": 0,
+      "url_length": 0,
+      "uses_https": 0
+    },
+    "method_validation": {
+      "has_embedded_url": 0,
+      "has_inline_event_handlers": 16,
+      "has_missing_title": 4,
+      "hostname_digit_ratio": 8,
+      "no_of_forms": 46,
+      "no_of_images": 70,
+      "no_of_slashes_inpath": 0,
+      "num_query_params": 0,
+      "numeric_proportion": 0,
+      "url_entropy": 0,
+      "url_length": 0,
+      "uses_https": 0
+    },
+    "train": {
+      "has_embedded_url": 0,
+      "has_inline_event_handlers": 85,
+      "has_missing_title": 51,
+      "hostname_digit_ratio": 53,
+      "no_of_forms": 257,
+      "no_of_images": 382,
+      "no_of_slashes_inpath": 0,
+      "num_query_params": 0,
+      "numeric_proportion": 0,
+      "url_entropy": 0,
+      "url_length": 0,
+      "uses_https": 0
+    }
+  },
+  "schema_version": 1,
+  "scope": "source-feature verification on full archived release; edit feasibility on deterministic original-development sample only; no detector scores",
+  "source_rows": 15358,
+  "source_sha256": {
+    "All_Features_threshold90.xlsx": "6e87b7997c2d0e9e3f1e02fd5ee1240442385f9bea5f0a40e46e7b6e43ada21b",
+    "All_HTML.zip": "12440e4f911fabf4ec2c712ae014cb43e638e9a6adc6c7c6a506a8a7df24fcf7",
+    "Mapping_File.xlsx": "e6dda6a21d925f8aba36090f295b08e9808a5dfe8dd3276bf8cd82022855f14a"
+  },
+  "versions": {
+    "beautifulsoup4": "4.13.4",
+    "openpyxl": "3.1.5",
+    "tldextract": "5.2.0"
+  }
+}

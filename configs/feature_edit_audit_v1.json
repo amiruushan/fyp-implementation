@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish v4",
+  "registry_version": 1,
+  "source_split": "development",
+  "sample_per_label": 100,
+  "sample_seed": 20261214,
+  "numeric_tolerance": 1e-9,
+  "edits": ["append_url_path_segment", "append_url_query_key", "append_inert_image", "replace_generic_title"]
+}
