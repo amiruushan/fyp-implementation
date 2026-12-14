@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: initial plan completed 14 December 2026. Steps 1 through 5 and the pre-Step-4 research redesign have merged. Step 6's cue and attacker-interface audit is documented in `docs/step-06-cues-and-interfaces.md` on its dedicated branch. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–9 and the independent-cohort feasibility follow-up have been reviewed and merged through PR #11. The Step 10 cohort-intake decision is on a separate branch for review. The exploratory implementation has run, but the final confirmatory study and submission-ready paper are incomplete. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -84,10 +84,21 @@ An [independent-cohort feasibility follow-up](docs/step-08b-independent-cohort-f
 
 ### 9. Audit results and revise the IEEE Access paper
 
+Status: a revised working TeX manuscript and [audit](paper/STEP09_AUDIT.md) were merged in PR #11. The current source began from the older PoC TeX at the researcher's direction and is not a paragraph-for-paragraph reconstruction of the supplied 17-page PDF. A TeX engine was unavailable for a new build; author declarations, references, and final PDF inspection remain open.
+
 - Independently recompute headline arithmetic and grouped analysis from row-level records; compare the manuscript against result manifests. Show absolute rates, paired differences, uncertainty, cue coverage, detector context, and feasibility outcomes by separate study and denominator.
 - Update abstract, method, results, figures, related-work comparison, limitations, reproducibility instructions, ethics and data availability. Verify all author, funding, conflict, ethics, AI-assistance, citation, DOI, archive, and template statements against the current manuscript and primary records. Distinguish original PoC, new exploratory analyses, and any newly frozen confirmation. Keep unsupported website, user-benefit, privacy, and generalization claims out of conclusions.
 - Build and visually review the final PDF in the required IEEE Access format and provide a reproducibility package with pinned code and permissible aggregate artifacts. Follow current IEEE Access author and reproducibility instructions at submission time.
 - **Exit:** final manuscript and code package whose tables, figures, claims, source citations, and artifact hashes have all been checked against the final records.
+
+### 10. Obtain and vet an independent cohort
+
+Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) now selects the publicly downloadable Phish360 class Parquet files as a no-email route for **narrower external validation**. Both files were hash-pinned and audited for schema, URL schemes, duplicates, and CompPhish overlap without model scoring. They lack row-level collection dates and feed-source identifiers, so they cannot support the original broad temporal/source-independent confirmation claim. LNU-Phish author contact is optional and not required. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. No new training or held-out attack scoring is authorized by this intake audit.
+
+- Use the author-linked public Phish360 files and pin their hashes; do not redistribute raw records. The audit already established URL/HTML presence and preliminary overlap. Mark absent per-row dates/feed sources as a claim limitation.
+- Audit connected duplicate/overlap groups, other class shortcuts, and source-edit feasibility on development-only data before a new split or protocol freeze.
+- Only then predeclare a new training/development/held-out protocol and apply development feasibility gates. Do not open held-out outcomes until the protocol is frozen.
+- **Exit:** an author-sourced, hash-pinned URL/HTML cohort with enough independent groups and a defensible, explicitly narrower claim, or a documented decision to finalize the work as exploratory only.
 
 ## Operating rule for this project
 

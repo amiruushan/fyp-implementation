@@ -1,0 +1,129 @@
+{
+  "archived_html_rendered": false,
+  "dataset": "Phish360 author-published class Parquet",
+  "files": {
+    "legit": {
+      "bytes": 500062998,
+      "column_count": 22,
+      "column_names": [
+        "BeautifulSoup_text",
+        "BeautifulSoup_text_language",
+        "Class",
+        "Domain",
+        "FLD",
+        "SSL",
+        "Subdomain",
+        "TLD",
+        "URL",
+        "brand",
+        "dataset_name",
+        "folder_name",
+        "full_html",
+        "html2text_text",
+        "html_extract_text",
+        "html_text_language",
+        "image_path",
+        "lxml_text",
+        "trafilatura_text",
+        "trafilatura_text_language",
+        "translated_bs_text",
+        "translated_tf_text"
+      ],
+      "date_column_present": false,
+      "duplicate_exact_html_within_file": 24,
+      "duplicate_literal_url_within_file": 38,
+      "html_bytes_max": 15590575,
+      "html_bytes_median": 63760.5,
+      "labels": {
+        "legit": 6416
+      },
+      "missing_fld": 8,
+      "missing_folder_name": 0,
+      "missing_html": 0,
+      "missing_url": 0,
+      "row_groups": 1,
+      "rows": 6416,
+      "scheme_counts": {
+        "http": 3873,
+        "https": 2543
+      },
+      "sha256": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442",
+      "source_feed_column_present": false,
+      "unique_fld_values": 5704
+    },
+    "phish": {
+      "bytes": 137932113,
+      "column_count": 23,
+      "column_names": [
+        "BeautifulSoup_text",
+        "BeautifulSoup_text_language",
+        "Class",
+        "Domain",
+        "FLD",
+        "SSL",
+        "Subdomain",
+        "TLD",
+        "URL",
+        "__index_level_0__",
+        "brand",
+        "dataset_name",
+        "folder_name",
+        "full_html",
+        "html2text_text",
+        "html_extract_text",
+        "html_text_language",
+        "image_path",
+        "lxml_text",
+        "trafilatura_text",
+        "trafilatura_text_language",
+        "translated_bs_text",
+        "translated_tf_text"
+      ],
+      "date_column_present": false,
+      "duplicate_exact_html_within_file": 145,
+      "duplicate_literal_url_within_file": 76,
+      "html_bytes_max": 2003018,
+      "html_bytes_median": 19120.0,
+      "labels": {
+        "phish": 4332
+      },
+      "missing_fld": 117,
+      "missing_folder_name": 0,
+      "missing_html": 0,
+      "missing_url": 0,
+      "row_groups": 1,
+      "rows": 4332,
+      "scheme_counts": {
+        "http": 2484,
+        "https": 1848
+      },
+      "sha256": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788",
+      "source_feed_column_present": false,
+      "unique_fld_values": 3199
+    }
+  },
+  "held_out_attack_outcomes_opened": false,
+  "input_sha256": {
+    "config": "5d7cf8acbba8f28e473ceea8c458ca945eee495fc4d249352c3083a83e9acd09",
+    "legit": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442",
+    "phish": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788",
+    "poc_matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602"
+  },
+  "model_scores_computed": false,
+  "overlap": {
+    "cross_file_exact_html_duplicate_rows": 0,
+    "cross_file_exact_url_duplicate_rows": 0,
+    "exact_poc_url_overlap_rows": 2,
+    "poc_hostname_overlap_rows": 331,
+    "poc_registrable_domain_overlap_rows": 798
+  },
+  "phish360_unique_hosts": 9611,
+  "phish360_unique_registrable_domains": 8866,
+  "poc_unique_hosts": 13510,
+  "poc_unique_literal_urls": 15351,
+  "poc_unique_registrable_domains": 9446,
+  "row_level_source_or_date_available": false,
+  "schema_version": 1,
+  "scope": "schema and cross-archive overlap intake only; no model or attack outcomes",
+  "source_urls_requested": false
+}

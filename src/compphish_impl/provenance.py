@@ -15,6 +15,7 @@ RESEARCH_PACKAGES = (
     "joblib",
     "numpy",
     "openpyxl",
+    "pyarrow",
     "scikit-learn",
     "scipy",
     "tldextract",
