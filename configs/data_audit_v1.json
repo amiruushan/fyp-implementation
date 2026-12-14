@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish",
+  "dataset_version": 4,
+  "dataset_doi": "10.17632/fmbs4kp9wz.4",
+  "group_rule": "poc_v1_registrable_domain_or_normalized_html_template",
+  "duplicate_rule": "exact_url_html_sha256_label"
+}
