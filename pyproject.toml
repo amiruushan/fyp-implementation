@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compphish-fyp-implementation"
+version = "0.1.0"
+description = "Offline, reproducible research implementation for the CompPhish FYP"
+requires-python = ">=3.14,<3.15"
+dependencies = []
+
+[project.optional-dependencies]
+research = [
+  "beautifulsoup4==4.13.4",
+  "joblib==1.5.3",
+  "numpy==2.4.4",
+  "openpyxl==3.1.5",
+  "scikit-learn==1.8.0",
+  "scipy==1.17.1",
+  "tldextract==5.2.0",
+]
+
+[project.scripts]
+compphish-fyp = "compphish_impl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

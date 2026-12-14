@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "dataset_kind": "synthetic_inert_smoke",
+  "seed": 20261214,
+  "records": [
+    {"id": "s1", "group": "alpha", "partition": "train", "label": 0, "text": "example alpha one"},
+    {"id": "s2", "group": "alpha", "partition": "train", "label": 1, "text": "example alpha two"},
+    {"id": "s3", "group": "beta", "partition": "development", "label": 0, "text": "example beta one"},
+    {"id": "s4", "group": "beta", "partition": "development", "label": 1, "text": "example beta two"},
+    {"id": "s5", "group": "gamma", "partition": "test", "label": 0, "text": "example gamma one"},
+    {"id": "s6", "group": "gamma", "partition": "test", "label": 1, "text": "example gamma two"}
+  ]
+}

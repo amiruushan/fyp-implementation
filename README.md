@@ -2,4 +2,17 @@
 
 This repository will hold the offline research implementation and final-paper artifacts for the CompPhish FYP. Work proceeds in reviewed steps. The source PoC and its frozen results are in [amiruushan/fyp-poc](https://github.com/amiruushan/fyp-poc); this repository does not replace or revise those results.
 
-Start with the [roadmap](ROADMAP.md) and the [Step 1 research contract](docs/step-01-research-contract.md). Step 1 is an input and evidence audit. No detector training or new attack evaluation has been run here.
+Start with the [roadmap](ROADMAP.md), [Step 1 research contract](docs/step-01-research-contract.md), and [Step 2 runtime guide](docs/step-02-runtime.md). No detector training or new attack evaluation has been run here.
+
+The Step 2 smoke command uses only inert synthetic records:
+
+```sh
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements/research-macos-arm64-py314.lock
+.venv/bin/python -m pip install --no-index --no-build-isolation --no-deps -e .
+.venv/bin/compphish-fyp smoke --config configs/smoke_v1.json --output-dir .runs/smoke-01
+```
+
+The run writes a synthetic data file, aggregate, structured event log, and provenance manifest under the ignored output directory. Use a new output directory for each run.
+
+The lock records a resolved macOS arm64/Python 3.14 research environment. The smoke command itself has no third-party runtime imports; see the [runtime guide](docs/step-02-runtime.md) for the smaller smoke-only install and the lock's limits.
