@@ -87,11 +87,17 @@ def main(argv: list[str] | None = None) -> int:
     audit.add_argument("--raw-dir", type=Path, required=True)
     audit.add_argument("--poc-manifest-dir", type=Path, required=True)
     audit.add_argument("--output-dir", type=Path, required=True)
+    features = subparsers.add_parser("audit-features", help="Recompute frozen source features and probe inert development edits")
+    features.add_argument("--config", type=Path, required=True)
+    features.add_argument("--raw-dir", type=Path, required=True)
+    features.add_argument("--poc-manifest-dir", type=Path, required=True)
+    features.add_argument("--poc-matrix", type=Path, required=True)
+    features.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
             result = run_smoke(args.config, args.output_dir)
-        else:
+        elif args.command == "audit-data":
             from .data_audit import AuditError, audit_data
 
             if args.output_dir.exists() and any(args.output_dir.iterdir()):
@@ -110,6 +116,33 @@ def main(argv: list[str] | None = None) -> int:
                 "input_hashes": {"config": sha256_file(args.config), **summary["source_manifest_sha256"]},
                 "aggregate_sha256": sha256_file(result_path),
                 "source_locations": {"raw_dir": str(args.raw_dir.resolve()), "poc_manifest_dir": str(args.poc_manifest_dir.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(result_path), "manifest": str(manifest_path), "audit_passed": summary["audit_passed"]}
+            if not summary["audit_passed"]:
+                print(json.dumps(result, sort_keys=True), file=sys.stderr)
+                return 2
+        else:
+            from .feature_edit_audit import FeatureAuditError, audit_features_and_edits
+
+            if args.output_dir.exists() and any(args.output_dir.iterdir()):
+                raise FeatureAuditError(f"Output directory is not empty: {args.output_dir}")
+            summary = audit_features_and_edits(args.config, args.raw_dir, args.poc_manifest_dir, args.poc_matrix)
+            args.output_dir.mkdir(parents=True, exist_ok=True)
+            result_path = args.output_dir / "aggregate.json"
+            _write_json(result_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "compphish_v4_feature_edit_audit",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "input_hashes": {"config": sha256_file(args.config), **summary["source_sha256"], **summary["poc_input_sha256"]},
+                "aggregate_sha256": sha256_file(result_path),
+                "source_locations": {"raw_dir": str(args.raw_dir.resolve()), "poc_manifest_dir": str(args.poc_manifest_dir.resolve()),
+                                     "poc_matrix": str(args.poc_matrix.resolve())},
             }
             manifest_path = args.output_dir / "run_manifest.json"
             _write_json(manifest_path, manifest)
