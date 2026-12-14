@@ -111,6 +111,19 @@ def main(argv: list[str] | None = None) -> int:
     cues.add_argument("--model-dir", type=Path, required=True)
     cues.add_argument("--raw-dir", type=Path, required=True)
     cues.add_argument("--output-dir", type=Path, required=True)
+    attacks = subparsers.add_parser("run-dev-attacks", help="Fit train binary prior and run offline source-edit attacks on development")
+    attacks.add_argument("--config", type=Path, required=True)
+    attacks.add_argument("--poc-matrix", type=Path, required=True)
+    attacks.add_argument("--poc-registry", type=Path, required=True)
+    attacks.add_argument("--step05-aggregate", type=Path, required=True)
+    attacks.add_argument("--step06-aggregate", type=Path, required=True)
+    attacks.add_argument("--step06-plans", type=Path, required=True)
+    attacks.add_argument("--model-dir", type=Path, required=True)
+    attacks.add_argument("--raw-dir", type=Path, required=True)
+    attacks.add_argument("--output-dir", type=Path, required=True)
+    verify_attacks = subparsers.add_parser("verify-dev-attacks", help="Independently check Step 7 local trace arithmetic and pairing")
+    verify_attacks.add_argument("--aggregate", type=Path, required=True)
+    verify_attacks.add_argument("--traces", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -201,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(result_path), "manifest": str(manifest_path),
                       "reference_reproduced": True, "stronger_gate_passed": summary["stronger_gate_passed"]}
-        else:
+        elif args.command == "audit-cues":
             from .cue_audit import audit_cues
 
             if args.output_dir.exists():
@@ -239,6 +252,57 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "paired_plans": str(plans_path), "rows": len(plans)}
+        elif args.command == "run-dev-attacks":
+            from .attack_development import run_development
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            started = perf_counter()
+            summary, traces = run_development(
+                args.config, args.poc_matrix, args.poc_registry,
+                args.step05_aggregate, args.step06_aggregate, args.step06_plans,
+                args.model_dir, args.raw_dir,
+            )
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            traces_path = args.output_dir / "attack_traces.jsonl"
+            with traces_path.open("x", encoding="utf-8") as stream:
+                for trace in traces:
+                    stream.write(json.dumps(trace, sort_keys=True) + "\n")
+            summary["attack_traces_sha256"] = sha256_file(traces_path)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "compphish_v4_offline_source_edit_development_attacks",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+                "attack_traces_sha256": summary["attack_traces_sha256"],
+                "source_locations": {"poc_matrix": str(args.poc_matrix.resolve()),
+                                     "poc_registry": str(args.poc_registry.resolve()),
+                                     "step05_aggregate": str(args.step05_aggregate.resolve()),
+                                     "step06_aggregate": str(args.step06_aggregate.resolve()),
+                                     "step06_plans": str(args.step06_plans.resolve()),
+                                     "model_dir": str(args.model_dir.resolve()),
+                                     "raw_dir": str(args.raw_dir.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "attack_traces": str(traces_path), "rows": len(traces)}
+        else:
+            from .attack_verification import verify_attack_traces
+
+            aggregate = json.loads(args.aggregate.read_text(encoding="utf-8"))
+            traces = [json.loads(line) for line in args.traces.open(encoding="utf-8")]
+            if sha256_file(args.traces) != aggregate["attack_traces_sha256"]:
+                raise ValueError("Attack trace file hash differs from aggregate")
+            result = verify_attack_traces(aggregate, traces)
     except (ConfigError, OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

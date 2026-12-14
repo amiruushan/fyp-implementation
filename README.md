@@ -2,7 +2,7 @@
 
 This repository will hold the offline research implementation and final-paper artifacts for the CompPhish FYP. Work proceeds in reviewed steps. The source PoC and its frozen results are in [amiruushan/fyp-poc](https://github.com/amiruushan/fyp-poc); this repository does not replace or revise those results.
 
-Start with the [roadmap](ROADMAP.md), [Step 1 research contract](docs/step-01-research-contract.md), [Step 2 runtime guide](docs/step-02-runtime.md), and [Step 3 data audit](docs/step-03-data-audit.md). No detector training or new attack evaluation has been run here.
+Start with the [roadmap](ROADMAP.md) and the reports for [Step 1](docs/step-01-research-contract.md), [Step 2](docs/step-02-runtime.md), [Step 3](docs/step-03-data-audit.md), [Step 4](docs/step-04-feature-edit-audit.md), [Step 5](docs/step-05-detector-baselines.md), [Step 6](docs/step-06-cues-and-interfaces.md), and [Step 7](docs/step-07-offline-source-attacks.md). Step 7 contains train-only binary profiling and exploratory offline source-edit attacks on development groups. Method-validation and final attack outcomes remain unopened.
 
 The Step 2 smoke command uses only inert synthetic records:
 

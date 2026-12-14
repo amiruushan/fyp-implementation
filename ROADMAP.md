@@ -64,6 +64,8 @@ An improved final paper requires a stronger measurement, not just a larger appli
 
 ### 7. Build bounded attacks and source-edit checks
 
+Status: completed on development groups in [Step 7 report](docs/step-07-offline-source-attacks.md). The source grammar was expanded to 9–10 independent edits per start; a train-group binary-only prior was fitted and compared with the Step 6 cue arms at fixed budgets. No method-validation or final attack outcome was opened. The original abstract PoC ordering is preserved as historical reference because its candidate values differ from the source-edit grammar; it is not numerically pooled with this run.
+
 - Implement a binary-verdict query interface that counts the initial verdict and every submitted candidate. Log accepted/rejected proposals, query order, changed coordinates, magnitude, stop reason, CPU time, and seed. Keep evaluator-side score calls separate from attacker queries.
 - Run the PoC ordering as a reference, then one prespecified alternative ordering for robustness. Use the same candidate values and budgets across disclosure arms; audit that any no-cue replay matches its frozen reference when inputs and model are identical.
 - Apply only deterministic inert offline edits to archived artifacts where the Step 4 grammar establishes feasibility. Re-extract all registered features and record desired changes, collateral changes, syntactic validity, and local rendering where meaningful. A source re-extraction success does not establish a functional or deployable page.
