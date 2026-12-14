@@ -1,0 +1,49 @@
+{
+  "archive_members": 123,
+  "archive_sha256": "9228db6d8ce2ffb9870ba3425003c8d79392b1ee416295bea1122709311986b0",
+  "archived_html_rendered": false,
+  "author_page_claimed_snippet_rows": 100,
+  "capture_date_utc_max": "2019-04-13",
+  "capture_date_utc_min": "2019-04-03",
+  "class_counts": {
+    "ben": 59,
+    "mal": 40
+  },
+  "class_source_separated": true,
+  "cohort": "LNU-Phish public full-snippet",
+  "compression_method_counts": {
+    "99": 110
+  },
+  "duplicate_literal_url_count": 0,
+  "empty_html_count": 0,
+  "encrypted_regular_members": 110,
+  "full_cohort_observed": false,
+  "held_out_outcomes_opened": false,
+  "html_bytes_max": 576074,
+  "html_bytes_median": 32147,
+  "missing_scheme_benign": 59,
+  "missing_scheme_phishing": 0,
+  "model_scores_computed": false,
+  "published_checksum_sha256": "9228db6d8ce2ffb9870ba3425003c8d79392b1ee416295bea1122709311986b0",
+  "records": 99,
+  "row_count_matches_author_page": false,
+  "schema_version": 1,
+  "scheme_by_class": {
+    "ben:missing": 59,
+    "mal:http": 25,
+    "mal:https": 15
+  },
+  "scope": "author-hashed schema feasibility sample only; no model fitting or evaluation",
+  "source_counts": {
+    "alexa_bottom": 20,
+    "alexa_medium": 19,
+    "alexa_top": 20,
+    "openPhish": 20,
+    "phishTank": 20
+  },
+  "source_json_members_read": 5,
+  "source_urls_requested": false,
+  "status_code_counts": {
+    "200": 99
+  }
+}
