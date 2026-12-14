@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish v4",
+  "train_split": "train",
+  "selection_split": "development",
+  "primary_rows_only": true,
+  "method_validation_access_allowed": false,
+  "final_access_allowed": false,
+  "seed": 20261121,
+  "development_fpr_target": 0.02,
+  "reference": {
+    "logistic_regression": {
+      "C": [0.01, 0.1, 1.0, 10.0],
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "standardize_train_only": true
+    },
+    "gradient_boosting": {
+      "max_depth": [1, 2, 3],
+      "n_estimators": [100, 200],
+      "learning_rate": 0.05,
+      "min_samples_leaf": 20,
+      "subsample": 1.0
+    }
+  },
+  "url_char_numeric": {
+    "analyzer": "char",
+    "ngram_range": [3, 5],
+    "min_df": 2,
+    "max_features": 50000,
+    "sublinear_tf": true,
+    "classifier": "logistic_regression",
+    "solver": "liblinear",
+    "C": [0.1, 1.0, 10.0],
+    "max_iter": 2000
+  },
+  "selection_metric": "development_average_precision",
+  "stronger_gate": {
+    "relative_to": "gradient_boosting",
+    "minimum_recall_gain_at_target_fpr": 0.03,
+    "minimum_average_precision_gain": 0.0
+  }
+}
