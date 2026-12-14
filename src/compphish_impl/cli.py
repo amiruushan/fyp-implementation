@@ -138,6 +138,10 @@ def main(argv: list[str] | None = None) -> int:
     pilot.add_argument("--model-dir", type=Path, required=True)
     pilot.add_argument("--raw-dir", type=Path, required=True)
     pilot.add_argument("--output-dir", type=Path, required=True)
+    intake = subparsers.add_parser("audit-cohort-snippet", help="Audit a hashed external URL/HTML archive snippet without scoring models")
+    intake.add_argument("--archive", type=Path, required=True)
+    intake.add_argument("--published-sha256", type=Path, required=True)
+    intake.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -317,7 +321,7 @@ def main(argv: list[str] | None = None) -> int:
             if sha256_file(args.traces) != aggregate["attack_traces_sha256"]:
                 raise ValueError("Attack trace file hash differs from aggregate")
             result = verify_attack_traces(aggregate, traces)
-        else:
+        elif args.command == "pilot-gate":
             from .pilot_gate import analyze_pilot
 
             if args.output_dir.exists():
@@ -358,6 +362,34 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "confirmation_freeze_status": summary["confirmation_freeze_status"]}
+        else:
+            from .cohort_intake import audit_lnu_snippet
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            started = perf_counter()
+            summary = audit_lnu_snippet(args.archive, args.published_sha256)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "external_cohort_snippet_schema_audit",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "archive_sha256": summary["archive_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+                "source_locations": {"archive": str(args.archive.resolve()),
+                                     "published_sha256": str(args.published_sha256.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "records": summary["records"], "full_cohort_observed": False}
     except (ConfigError, OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
