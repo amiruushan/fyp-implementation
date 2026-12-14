@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish v4",
+  "profiling_split": "train",
+  "attack_split": "development",
+  "method_validation_access_allowed": false,
+  "final_access_allowed": false,
+  "train_groups_per_detector": 300,
+  "train_selection_seed": 20261214,
+  "budgets_including_initial": [2, 3, 5, 10, 20],
+  "candidate_grammar": {
+    "path": ["help/", "account/overview/", "security/update/profile/"],
+    "query": ["lang=en", "view=compact", "page=2"],
+    "image_counts": [1, 2, 3],
+    "title": "Account information"
+  },
+  "prior": "train_binary_conditional_empirical_beta_1_1_min_support_20",
+  "cue_variant": "highest_train_binary_prior_probability_within_cued_feature",
+  "arms": ["V", "F", "R_unrestricted", "R_distinct", "M", "G"],
+  "oracle": "thresholded_binary_verdict_only",
+  "source_mode": "archived_offline_inert_single_edit"
+}
