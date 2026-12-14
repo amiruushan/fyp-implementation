@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish v4",
+  "analysis_split": "development",
+  "method_validation_access_allowed": false,
+  "final_access_allowed": false,
+  "primary_candidate": {
+    "population": "all_initially_detected_phishing_starts",
+    "arms": ["M", "V"],
+    "endpoint": "paired_source_edit_flip_success_difference_points",
+    "total_binary_queries_including_initial": 5,
+    "clustering_unit": "connected_domain_template_group"
+  },
+  "group_bootstrap": {
+    "replicates": 10000,
+    "seed": 20261215,
+    "two_sided_percentile_level": 0.95
+  },
+  "prospective_positive_claim_gates": {
+    "fresh_independently_sourced_cohort_required": true,
+    "source_provenance_recorded_required": true,
+    "minimum_reachable_headroom_points_at_primary_budget": 5.0,
+    "minimum_detected_phishing_groups_per_detector": 200
+  },
+  "same_archive_prior_final_exposed": true,
+  "new_independently_sourced_cohort_available": false,
+  "random_seed_sensitivity": {
+    "seed_start": 20261214,
+    "seed_count": 100,
+    "budget_including_initial": 5,
+    "policies": ["R_unrestricted", "R_distinct"]
+  },
+  "confirmation_freeze_allowed_if_any_gate_fails": false
+}

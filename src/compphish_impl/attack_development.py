@@ -185,7 +185,8 @@ def _evaluate_candidates(model_name: str, model, threshold: float,
 
 def run_development(config_path: Path, matrix_path: Path, registry_path: Path,
                     step05_path: Path, step06_path: Path, plans_path: Path,
-                    model_dir: Path, raw_dir: Path) -> tuple[dict, list[dict]]:
+                    model_dir: Path, raw_dir: Path, collect_evaluator_state: bool = False
+                    ) -> tuple[dict, list[dict]] | tuple[dict, list[dict], dict]:
     config = load_config(config_path)
     step05 = json.loads(step05_path.read_text(encoding="utf-8"))
     step06 = json.loads(step06_path.read_text(encoding="utf-8"))
@@ -261,6 +262,7 @@ def run_development(config_path: Path, matrix_path: Path, registry_path: Path,
     budgets = config["budgets_including_initial"]
     trace_rows = []
     model_summaries = {}
+    evaluator_state = {name: [] for name in MODELS} if collect_evaluator_state else None
     for name in MODELS:
         model, threshold = models[name]
         train_outcomes = _evaluate_candidates(name, model, threshold, train_selected[name], proposals["train"])
@@ -292,6 +294,11 @@ def run_development(config_path: Path, matrix_path: Path, registry_path: Path,
             initial_scores = prior(ids, ())
             target_to_edit = {feature: min(variants, key=lambda item: (-initial_scores[item], ids.index(item)))
                               for feature, variants in by_feature.items()}
+            if evaluator_state is not None:
+                evaluator_state[name].append({"serial": record["serial"], "group": record["group"],
+                                               "candidate_ids": ids, "target_to_edit": target_to_edit,
+                                               "outcomes": dev_outcomes[index], "prior": prior,
+                                               "M_cue_feature": plan["arms"]["M"]["cue_feature"]})
             counts[len(ids)] += 1
             pair = {}
             for arm in ARMS:
@@ -368,4 +375,6 @@ def run_development(config_path: Path, matrix_path: Path, registry_path: Path,
                  "models": model_summaries, "row_trace_count": len(trace_rows),
                  "method_validation_evaluated": False, "final_evaluated": False,
                  "functional_page_evasion_tested": False}
+    if evaluator_state is not None:
+        return aggregate, trace_rows, evaluator_state
     return aggregate, trace_rows
