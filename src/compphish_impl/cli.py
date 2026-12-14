@@ -103,6 +103,14 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--raw-dir", type=Path, required=True)
     train.add_argument("--step04-aggregate", type=Path, required=True)
     train.add_argument("--output-dir", type=Path, required=True)
+    cues = subparsers.add_parser("audit-cues", help="Audit factual development cues and paired verdict-only arm plans")
+    cues.add_argument("--config", type=Path, required=True)
+    cues.add_argument("--poc-matrix", type=Path, required=True)
+    cues.add_argument("--poc-registry", type=Path, required=True)
+    cues.add_argument("--step05-aggregate", type=Path, required=True)
+    cues.add_argument("--model-dir", type=Path, required=True)
+    cues.add_argument("--raw-dir", type=Path, required=True)
+    cues.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -160,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
             if not summary["audit_passed"]:
                 print(json.dumps(result, sort_keys=True), file=sys.stderr)
                 return 2
-        else:
+        elif args.command == "train-detectors":
             from .detector_training import train_detectors
 
             if args.output_dir.exists():
@@ -193,6 +201,44 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(result_path), "manifest": str(manifest_path),
                       "reference_reproduced": True, "stronger_gate_passed": summary["stronger_gate_passed"]}
+        else:
+            from .cue_audit import audit_cues
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            started = perf_counter()
+            summary, plans = audit_cues(args.config, args.poc_matrix, args.poc_registry,
+                                        args.step05_aggregate, args.model_dir, args.raw_dir)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            plans_path = args.output_dir / "paired_plans.jsonl"
+            with plans_path.open("x", encoding="utf-8") as stream:
+                for plan in plans:
+                    stream.write(json.dumps(plan, sort_keys=True) + "\n")
+            summary["paired_plans_sha256"] = sha256_file(plans_path)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "compphish_v4_cue_interface_audit",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+                "paired_plans_sha256": summary["paired_plans_sha256"],
+                "source_locations": {"poc_matrix": str(args.poc_matrix.resolve()),
+                                     "poc_registry": str(args.poc_registry.resolve()),
+                                     "step05_aggregate": str(args.step05_aggregate.resolve()),
+                                     "model_dir": str(args.model_dir.resolve()),
+                                     "raw_dir": str(args.raw_dir.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "paired_plans": str(plans_path), "rows": len(plans)}
     except (ConfigError, OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
