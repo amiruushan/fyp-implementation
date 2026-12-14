@@ -1,0 +1,169 @@
+{
+  "audit_passed": true,
+  "dataset": "CompPhish v4",
+  "dataset_doi": "10.17632/fmbs4kp9wz.4",
+  "dictionary": {
+    "feature_id_and_name_match": true,
+    "feature_ids": 70,
+    "header_columns": 73
+  },
+  "duplicates": {
+    "exact_url_html_label_excluded": 3,
+    "retained_rows": 15355
+  },
+  "feature_table": {
+    "feature_columns": 70,
+    "label_mismatches": 0,
+    "missing_feature_cells": 0,
+    "rows": 15358,
+    "url_mismatches": 0
+  },
+  "grouping": {
+    "connected_group_id_mismatches": 0,
+    "connected_groups": 10318,
+    "domain_keys": 11981,
+    "domain_or_template_key_mismatches": 0,
+    "groups_over_100_rows": 12,
+    "max_group_rows": 337,
+    "median_group_rows": 1.0,
+    "mixed_label_connected_groups": 29,
+    "mixed_label_domain_keys": 21,
+    "p95_group_rows": 2,
+    "p99_group_rows": 6,
+    "template_keys": 12409
+  },
+  "html_archive": {
+    "distinct_exact_contents": 13180,
+    "duplicate_content_rows": 2178,
+    "members": 15358,
+    "mixed_label_exact_html_groups": 8,
+    "mixed_label_exact_html_rows": 241,
+    "unsafe_members": 0
+  },
+  "license": "CC BY 4.0",
+  "mapping": {
+    "exact_duplicate_url_rows": 7,
+    "labels": {
+      "0": 8154,
+      "1": 7204
+    },
+    "malformed_urls": 0,
+    "normalized_duplicate_url_rows": 101,
+    "row_source_field_present": false,
+    "row_timestamp_field_present": false,
+    "rows": 15358
+  },
+  "newer_split_row_mismatches": 0,
+  "newer_splits": {
+    "development": {
+      "benign": 2870,
+      "groups": 4176,
+      "phishing": 2535,
+      "rows": 5405
+    },
+    "test": {
+      "benign": 978,
+      "groups": 1232,
+      "phishing": 864,
+      "rows": 1842
+    },
+    "train": {
+      "benign": 4306,
+      "groups": 4910,
+      "phishing": 3802,
+      "rows": 8108
+    }
+  },
+  "newer_test_rows_not_in_original_train": 0,
+  "original_split_row_mismatches": 0,
+  "original_splits": {
+    "development": {
+      "benign": 1223,
+      "groups": 1952,
+      "phishing": 1080,
+      "rows": 2303
+    },
+    "final": {
+      "benign": 1223,
+      "groups": 1952,
+      "phishing": 1080,
+      "rows": 2303
+    },
+    "method_validation": {
+      "benign": 815,
+      "groups": 1459,
+      "phishing": 720,
+      "rows": 1535
+    },
+    "train": {
+      "benign": 4893,
+      "groups": 4955,
+      "phishing": 4321,
+      "rows": 9214
+    }
+  },
+  "parser_versions": {
+    "openpyxl": "3.1.5",
+    "tldextract": "5.2.0"
+  },
+  "poc_aggregate_comparison": {
+    "connected_groups": true,
+    "exact_html_groups": true,
+    "excluded_exact_duplicates": true,
+    "feature_columns": true,
+    "html_members": true,
+    "mapping_labels": true,
+    "mapping_rows": true,
+    "max_group_rows": true,
+    "mixed_html_rows": true,
+    "newer_split_counts": true,
+    "original_split_counts": true
+  },
+  "schema_version": 1,
+  "source_files": {
+    "All_Features_threshold90.xlsx": {
+      "matches_release": true,
+      "sha256": "6e87b7997c2d0e9e3f1e02fd5ee1240442385f9bea5f0a40e46e7b6e43ada21b",
+      "size": 4726765
+    },
+    "All_HTML.zip": {
+      "matches_release": true,
+      "sha256": "12440e4f911fabf4ec2c712ae014cb43e638e9a6adc6c7c6a506a8a7df24fcf7",
+      "size": 725995327
+    },
+    "Data_Dictionary.xlsx": {
+      "matches_release": true,
+      "sha256": "a4237dd99d7f4a55edc3ffe88a416db77b1734f7c5d52677f8f0c86bf8b88470",
+      "size": 18182
+    },
+    "Mapping_File.xlsx": {
+      "matches_release": true,
+      "sha256": "e6dda6a21d925f8aba36090f295b08e9808a5dfe8dd3276bf8cd82022855f14a",
+      "size": 635936
+    },
+    "Readme.docx": {
+      "matches_release": true,
+      "sha256": "b6bb0dcec059a5fa0e01a380c711ea5d27d2577727f3d407a0012276a72b9083",
+      "size": 18710
+    },
+    "feature extractor.zip": {
+      "matches_release": true,
+      "sha256": "0e72f280a189fdc91c65aa3035334676df26018da8d5b751a0d3f980007b858a",
+      "size": 34276
+    },
+    "requirements.txt": {
+      "matches_release": true,
+      "sha256": "d8c1469acf0841ef38323e0050abe6757b376e919bc3a1b8bb13155c13d12eef",
+      "size": 166
+    }
+  },
+  "source_manifest_sha256": {
+    "compphish_v4_audit.json": "26967a2bc95c8722c976d5c0ff286711d4845cae821d919bd15aba1ee20c33e5",
+    "compphish_v4_groups.csv": "9f433c4a70de0a0264b369140a9fb12871728590d84fd5ba731d7f52df2bc95c",
+    "compphish_v4_random_cue_split_stats.json": "708fe3a179c2185b0477ddef963b90cb93a5e3be80bd0eff6a67aa5d14e1244d",
+    "compphish_v4_random_cue_splits.csv": "d310780933300a6e39af8b644a06802499d159df84ce618b83087efa330f931b",
+    "compphish_v4_release.json": "15479152f1c624ab68926d61cf3dbf0945e7052fbb027ef1a6b5898fe8e4f39c",
+    "compphish_v4_split_stats.json": "4ad67448412cc0627e7778849effa09204cda5bdf8511d2355323ffb39923895",
+    "compphish_v4_splits.csv": "5213c671cc1f9c1ec0d990f19258a3dd38f6cff8bb6f46e059271a4d5f46ff2b"
+  }
+}

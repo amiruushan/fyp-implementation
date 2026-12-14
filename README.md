@@ -2,7 +2,7 @@
 
 This repository will hold the offline research implementation and final-paper artifacts for the CompPhish FYP. Work proceeds in reviewed steps. The source PoC and its frozen results are in [amiruushan/fyp-poc](https://github.com/amiruushan/fyp-poc); this repository does not replace or revise those results.
 
-Start with the [roadmap](ROADMAP.md), [Step 1 research contract](docs/step-01-research-contract.md), and [Step 2 runtime guide](docs/step-02-runtime.md). No detector training or new attack evaluation has been run here.
+Start with the [roadmap](ROADMAP.md), [Step 1 research contract](docs/step-01-research-contract.md), [Step 2 runtime guide](docs/step-02-runtime.md), and [Step 3 data audit](docs/step-03-data-audit.md). No detector training or new attack evaluation has been run here.
 
 The Step 2 smoke command uses only inert synthetic records:
 
@@ -16,3 +16,5 @@ python3.14 -m venv .venv
 The run writes a synthetic data file, aggregate, structured event log, and provenance manifest under the ignored output directory. Use a new output directory for each run.
 
 The lock records a resolved macOS arm64/Python 3.14 research environment. The smoke command itself has no third-party runtime imports; see the [runtime guide](docs/step-02-runtime.md) for the smaller smoke-only install and the lock's limits.
+
+The Step 3 `audit-data` command reads a locally obtained CompPhish v4 archive and the PoC's frozen manifests. It writes only aggregate counts and hashes. Its verified aggregate is in [data/manifests/step03_data_audit_aggregate.json](data/manifests/step03_data_audit_aggregate.json); the local run manifest, which includes machine-specific paths, stays ignored.
