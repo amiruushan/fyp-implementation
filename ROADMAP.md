@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: initial plan completed 14 December 2026. Steps 1 through 5 and the pre-Step-4 research redesign have merged. Step 6's cue and attacker-interface audit is documented in `docs/step-06-cues-and-interfaces.md` on its dedicated branch. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–9 and the independent-cohort feasibility follow-up have been reviewed and merged through PR #11. The Step 10 cohort-intake decision is on a separate branch for review. The exploratory implementation has run, but the final confirmatory study and submission-ready paper are incomplete. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -84,10 +84,21 @@ An [independent-cohort feasibility follow-up](docs/step-08b-independent-cohort-f
 
 ### 9. Audit results and revise the IEEE Access paper
 
+Status: a revised working TeX manuscript and [audit](paper/STEP09_AUDIT.md) were merged in PR #11. The current source began from the older PoC TeX at the researcher's direction and is not a paragraph-for-paragraph reconstruction of the supplied 17-page PDF. A TeX engine was unavailable for a new build; author declarations, references, and final PDF inspection remain open.
+
 - Independently recompute headline arithmetic and grouped analysis from row-level records; compare the manuscript against result manifests. Show absolute rates, paired differences, uncertainty, cue coverage, detector context, and feasibility outcomes by separate study and denominator.
 - Update abstract, method, results, figures, related-work comparison, limitations, reproducibility instructions, ethics and data availability. Verify all author, funding, conflict, ethics, AI-assistance, citation, DOI, archive, and template statements against the current manuscript and primary records. Distinguish original PoC, new exploratory analyses, and any newly frozen confirmation. Keep unsupported website, user-benefit, privacy, and generalization claims out of conclusions.
 - Build and visually review the final PDF in the required IEEE Access format and provide a reproducibility package with pinned code and permissible aggregate artifacts. Follow current IEEE Access author and reproducibility instructions at submission time.
 - **Exit:** final manuscript and code package whose tables, figures, claims, source citations, and artifact hashes have all been checked against the final records.
+
+### 10. Obtain and vet an independent cohort
+
+Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) identifies LNU-Phish as the first access target, but the researcher has no full archive or written use terms. Its public OneDrive download returned HTTP 403 from this environment. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. No new training or held-out scoring is authorized by this access packet.
+
+- Request a working source archive and explicit offline robustness-use terms from its author or obtain another eligible dataset. Record the reply and verify the archive checksum privately.
+- Audit full row schema, class/source/scheme shortcuts, time coverage, duplicate groups, and overlap with all previously exposed project data before a new split.
+- Only then predeclare a new training/development/held-out protocol and apply development feasibility gates. Do not open held-out outcomes until the protocol is frozen.
+- **Exit:** a permitted, checksum-verified URL/HTML cohort with provenance and enough independent groups, or a documented decision to finalize the work as exploratory only.
 
 ## Operating rule for this project
 
