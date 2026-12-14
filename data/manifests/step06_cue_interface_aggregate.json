@@ -1,0 +1,289 @@
+{
+  "all_start_fallback": "binary_only_prior_order",
+  "binary_only_interface_tested_synthetically": true,
+  "binary_only_prior_fitted": false,
+  "dataset": "CompPhish v4",
+  "editable_features": {
+    "has_missing_title": "replace_generic_title",
+    "no_of_images": "append_inert_image",
+    "no_of_slashes_inpath": "append_url_path_segment",
+    "num_query_params": "append_url_query_key"
+  },
+  "final_evaluated": false,
+  "input_sha256": {
+    "config": "00c300cf8af19317b0126c03c72147e0e4aa9118ef96f45eb98c621604e85fb3",
+    "matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602",
+    "model_gradient_boosting": "2ab8f7a209f3f682e68f4bbfecd90da3d7fd7ebe96be6179da5cb84773c7ad63",
+    "model_logistic_regression": "111a52020fc85b89941957316cf87a702c9d69ae50cfc013ec3f6e17bdf79827",
+    "model_url_char_numeric": "05c38adbeaca9a48559508ef787a3aafcd9a27ca4603e331f0875bb097fdb9ea",
+    "raw_html_zip": "12440e4f911fabf4ec2c712ae014cb43e638e9a6adc6c7c6a506a8a7df24fcf7",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4",
+    "step05_aggregate": "74a8ae36dc7d9e011cdea64eda1c33294afb83a2b0222d49a272721a8f2114fd"
+  },
+  "method_validation_evaluated": false,
+  "models": {
+    "gradient_boosting": {
+      "cue_coverage": {
+        "F": {
+          "no_cue_fallback": 0,
+          "with_cue": 762
+        },
+        "G": {
+          "no_cue_fallback": 0,
+          "with_cue": 762
+        },
+        "M": {
+          "no_cue_fallback": 334,
+          "with_cue": 428
+        },
+        "R_distinct": {
+          "no_cue_fallback": 0,
+          "with_cue": 762
+        },
+        "R_unrestricted": {
+          "no_cue_fallback": 0,
+          "with_cue": 762
+        },
+        "V": {
+          "no_cue_fallback": 762,
+          "with_cue": 0
+        }
+      },
+      "detected_development_phishing_starts": 762,
+      "feasible_edit_count_distribution": {
+        "3": 704,
+        "4": 58
+      },
+      "global_feature_order": [
+        "no_of_images",
+        "has_missing_title",
+        "no_of_slashes_inpath",
+        "num_query_params"
+      ],
+      "global_mean_signed_score_reduction": {
+        "has_missing_title": 0.016106275589225873,
+        "no_of_images": 0.0262697031688538,
+        "no_of_slashes_inpath": -0.0013279462538916217,
+        "num_query_params": -0.002979869267985449
+      },
+      "global_train_detected_phishing": 3555,
+      "model_local_positive_reduction_median": 0.029347106931450262,
+      "paired_candidate_sets_identical": 762,
+      "same_family_assignment_counts": {
+        "html_content": 188,
+        "html_content:two_feasible": 0,
+        "html_structure": 197,
+        "html_structure:two_feasible": 0,
+        "url_lexical": 196,
+        "url_lexical:two_feasible": 0,
+        "url_structure": 181,
+        "url_structure:two_feasible": 181
+      },
+      "selected_feature_counts": {
+        "F": {
+          "no_of_slashes_inpath": 762
+        },
+        "G": {
+          "no_of_images": 762
+        },
+        "M": {
+          "has_missing_title": 17,
+          "no_of_images": 407,
+          "no_of_slashes_inpath": 4
+        },
+        "R_distinct": {
+          "has_missing_title": 5,
+          "no_of_images": 115,
+          "no_of_slashes_inpath": 316,
+          "num_query_params": 326
+        },
+        "R_unrestricted": {
+          "has_missing_title": 13,
+          "no_of_images": 230,
+          "no_of_slashes_inpath": 251,
+          "num_query_params": 268
+        },
+        "V": {}
+      },
+      "source_reextracted_starts": 762
+    },
+    "logistic_regression": {
+      "cue_coverage": {
+        "F": {
+          "no_cue_fallback": 0,
+          "with_cue": 592
+        },
+        "G": {
+          "no_cue_fallback": 0,
+          "with_cue": 592
+        },
+        "M": {
+          "no_cue_fallback": 60,
+          "with_cue": 532
+        },
+        "R_distinct": {
+          "no_cue_fallback": 0,
+          "with_cue": 592
+        },
+        "R_unrestricted": {
+          "no_cue_fallback": 0,
+          "with_cue": 592
+        },
+        "V": {
+          "no_cue_fallback": 592,
+          "with_cue": 0
+        }
+      },
+      "detected_development_phishing_starts": 592,
+      "feasible_edit_count_distribution": {
+        "3": 535,
+        "4": 57
+      },
+      "global_feature_order": [
+        "has_missing_title",
+        "no_of_slashes_inpath",
+        "no_of_images",
+        "num_query_params"
+      ],
+      "global_mean_signed_score_reduction": {
+        "has_missing_title": 0.03351528717810698,
+        "no_of_images": 0.0006955209276099332,
+        "no_of_slashes_inpath": 0.0062593228783807174,
+        "num_query_params": -0.008628006712453007
+      },
+      "global_train_detected_phishing": 2810,
+      "model_local_positive_reduction_median": 0.0076182378772274295,
+      "paired_candidate_sets_identical": 592,
+      "same_family_assignment_counts": {
+        "html_content": 145,
+        "html_content:two_feasible": 0,
+        "html_structure": 163,
+        "html_structure:two_feasible": 0,
+        "url_lexical": 151,
+        "url_lexical:two_feasible": 0,
+        "url_structure": 133,
+        "url_structure:two_feasible": 133
+      },
+      "selected_feature_counts": {
+        "F": {
+          "no_of_slashes_inpath": 592
+        },
+        "G": {
+          "has_missing_title": 57,
+          "no_of_slashes_inpath": 535
+        },
+        "M": {
+          "has_missing_title": 57,
+          "no_of_images": 271,
+          "no_of_slashes_inpath": 204
+        },
+        "R_distinct": {
+          "no_of_images": 136,
+          "no_of_slashes_inpath": 168,
+          "num_query_params": 288
+        },
+        "R_unrestricted": {
+          "has_missing_title": 22,
+          "no_of_images": 192,
+          "no_of_slashes_inpath": 191,
+          "num_query_params": 187
+        },
+        "V": {}
+      },
+      "source_reextracted_starts": 592
+    },
+    "url_char_numeric": {
+      "cue_coverage": {
+        "F": {
+          "no_cue_fallback": 0,
+          "with_cue": 957
+        },
+        "G": {
+          "no_cue_fallback": 0,
+          "with_cue": 957
+        },
+        "M": {
+          "no_cue_fallback": 159,
+          "with_cue": 798
+        },
+        "R_distinct": {
+          "no_cue_fallback": 0,
+          "with_cue": 957
+        },
+        "R_unrestricted": {
+          "no_cue_fallback": 0,
+          "with_cue": 957
+        },
+        "V": {
+          "no_cue_fallback": 957,
+          "with_cue": 0
+        }
+      },
+      "detected_development_phishing_starts": 957,
+      "feasible_edit_count_distribution": {
+        "3": 886,
+        "4": 71
+      },
+      "global_feature_order": [
+        "has_missing_title",
+        "no_of_slashes_inpath",
+        "num_query_params",
+        "no_of_images"
+      ],
+      "global_mean_signed_score_reduction": {
+        "has_missing_title": 0.0060950729862000765,
+        "no_of_images": -0.0015605432064667768,
+        "no_of_slashes_inpath": 0.004030963239598039,
+        "num_query_params": -0.001429961234117981
+      },
+      "global_train_detected_phishing": 4309,
+      "model_local_positive_reduction_median": 0.001882784577801777,
+      "paired_candidate_sets_identical": 957,
+      "same_family_assignment_counts": {
+        "html_content": 237,
+        "html_content:two_feasible": 0,
+        "html_structure": 252,
+        "html_structure:two_feasible": 0,
+        "url_lexical": 246,
+        "url_lexical:two_feasible": 0,
+        "url_structure": 222,
+        "url_structure:two_feasible": 222
+      },
+      "selected_feature_counts": {
+        "F": {
+          "no_of_slashes_inpath": 957
+        },
+        "G": {
+          "has_missing_title": 71,
+          "no_of_slashes_inpath": 886
+        },
+        "M": {
+          "has_missing_title": 70,
+          "no_of_images": 466,
+          "no_of_slashes_inpath": 262
+        },
+        "R_distinct": {
+          "has_missing_title": 1,
+          "no_of_images": 208,
+          "no_of_slashes_inpath": 310,
+          "num_query_params": 438
+        },
+        "R_unrestricted": {
+          "has_missing_title": 17,
+          "no_of_images": 313,
+          "no_of_slashes_inpath": 333,
+          "num_query_params": 294
+        },
+        "V": {}
+      },
+      "source_reextracted_starts": 957
+    }
+  },
+  "paired_plan_rows": 2311,
+  "paired_plans_sha256": "39f96655af248c1e95da8efeb9a6b5c8adc7e9f27afc419db8be3cd69c44c62f",
+  "real_attack_outcomes_evaluated": false,
+  "same_family_conditional_primary": false,
+  "schema_version": 1,
+  "scope": "development cue and source-feasibility planning only; no real binary-query attack or held-out outcome evaluation",
+  "unique_detected_development_rows_source_rechecked": 980
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish v4",
+  "analysis_split": "development",
+  "method_validation_access_allowed": false,
+  "final_access_allowed": false,
+  "detectors": ["logistic_regression", "gradient_boosting", "url_char_numeric"],
+  "source_edit_grammar": {
+    "no_of_slashes_inpath": "append_url_path_segment",
+    "num_query_params": "append_url_query_key",
+    "no_of_images": "append_inert_image",
+    "has_missing_title": "replace_generic_title"
+  },
+  "local_diagnostic": "single_numeric_coordinate_to_train_median_or_mode_with_url_held_fixed",
+  "minimum_positive_score_reduction": 1e-12,
+  "global_ranking": "mean_signed_diagnostic_reduction_on_detected_train_phishing",
+  "first_available_order": "registry_order",
+  "random_seed": 20261214,
+  "random_policies": ["unrestricted", "distinct_from_model_when_possible"],
+  "no_cue_fallback": "binary_only_prior_order",
+  "same_family_conditional_primary": false
+}
