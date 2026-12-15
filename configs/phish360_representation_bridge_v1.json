@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset": "Phish360",
+  "analysis_split": "development",
+  "held_out_access_allowed": false,
+  "interpretation": "exploratory_mechanism_diagnostic_not_original_poc_reproduction",
+  "step14_aggregate_sha256": "42274920474a203b87f1009b6ee2f4ae85531054e1193d474a9d98cde08421d2",
+  "step15_aggregate_sha256": "bcde03fe441d5124f7eaeb2876d57c1978a1868731270ab428e129f83b6e981b",
+  "step15_config_sha256": "531c0155b8bbfc6484377834cc1ed6f662bfea1c18dd72bfe33442a1e7fa6dab",
+  "step15_private_trace_sha256": "ab0c1b53bf94c9a0e3e3389782ff73cf49f8a9e1ef76e513f74bc71dc43141c7",
+  "models": ["logistic_regression", "gradient_boosting", "url_char_numeric"],
+  "arms": ["V", "F", "R", "R_distinct", "M", "G"],
+  "budgets_including_initial": [2, 3, 5, 10, 20],
+  "primary_budget_including_initial": 5,
+  "representations": ["target_only_numeric", "reextracted_numeric", "full_source"],
+  "prior": "reuse_step15_train_binary_source_profile_without_refitting",
+  "cue_policy": "reuse_step15_per_start_cues_and_cue_variant",
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 20261217,
+  "confirmation_claim_allowed": false
+}

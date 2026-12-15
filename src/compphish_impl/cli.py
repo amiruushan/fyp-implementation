@@ -190,6 +190,18 @@ def main(argv: list[str] | None = None) -> int:
     phish_attacks.add_argument("--model-dir", type=Path, required=True)
     phish_attacks.add_argument("--phish", type=Path, required=True)
     phish_attacks.add_argument("--output-dir", type=Path, required=True)
+    bridge = subparsers.add_parser("run-phish360-representation-bridge", help="Compare matched development source and feature representations")
+    bridge.add_argument("--config", type=Path, required=True)
+    bridge.add_argument("--step15-config", type=Path, required=True)
+    bridge.add_argument("--step14-aggregate", type=Path, required=True)
+    bridge.add_argument("--step15-aggregate", type=Path, required=True)
+    bridge.add_argument("--step15-traces", type=Path, required=True)
+    bridge.add_argument("--poc-registry", type=Path, required=True)
+    bridge.add_argument("--feature-cache", type=Path, required=True)
+    bridge.add_argument("--development-scores", type=Path, required=True)
+    bridge.add_argument("--model-dir", type=Path, required=True)
+    bridge.add_argument("--phish", type=Path, required=True)
+    bridge.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -512,6 +524,40 @@ def main(argv: list[str] | None = None) -> int:
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "private_attack_traces": str(trace_path),
                       "primary_development_gate_passed": summary["primary_development_gate_passed"],
+                      "held_out_rows_scored": 0}
+        elif args.command == "run-phish360-representation-bridge":
+            from .phish360_representation_bridge import run_bridge, RepresentationBridgeError
+
+            if args.output_dir.exists():
+                raise RepresentationBridgeError(f"Output directory already exists: {args.output_dir}")
+            safe_roots = ((REPO_ROOT / ".runs").resolve(), (REPO_ROOT / "data/private").resolve())
+            if not any(args.output_dir.resolve().is_relative_to(root) for root in safe_roots):
+                raise RepresentationBridgeError("Private bridge traces must be under ignored .runs or data/private")
+            started = perf_counter()
+            summary, traces = run_bridge(args.config, args.step15_config,
+                args.step14_aggregate, args.step15_aggregate, args.step15_traces,
+                args.poc_registry, args.feature_cache, args.development_scores,
+                args.model_dir, args.phish)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            trace_path = args.output_dir / "private_bridge_traces.jsonl"
+            with trace_path.open("x", encoding="utf-8") as stream:
+                for row in traces:
+                    stream.write(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n")
+            summary["private_bridge_traces_sha256"] = sha256_file(trace_path)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {"schema_version": 1, "stage": "phish360_development_representation_bridge",
+                        "created_utc": datetime.now(timezone.utc).isoformat(),
+                        "package_version": __version__, "code": revision(REPO_ROOT),
+                        "environment": environment(), "elapsed_seconds": round(elapsed, 3),
+                        "input_sha256": summary["input_sha256"],
+                        "aggregate_sha256": sha256_file(summary_path),
+                        "private_bridge_traces_sha256": summary["private_bridge_traces_sha256"]}
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "private_bridge_traces": str(trace_path),
                       "held_out_rows_scored": 0}
         elif args.command == "train-phish360-detectors":
             from .phish360_training import train_phish360_detectors, Phish360TrainingError

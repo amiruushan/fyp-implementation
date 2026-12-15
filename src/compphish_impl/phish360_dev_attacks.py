@@ -155,7 +155,8 @@ def _read_selected_html(path: Path, selected: set[str], cache: dict[str, dict]) 
 def run_phish360_development_attacks(config_path: Path, step14_path: Path,
                                      registry_path: Path, feature_path: Path,
                                      score_path: Path, model_dir: Path,
-                                     phish_path: Path) -> tuple[dict, list[dict]]:
+                                     phish_path: Path, collect_evaluator_state: bool = False
+                                     ) -> tuple[dict, list[dict]] | tuple[dict, list[dict], dict]:
     config = _load_config(config_path)
     if sha256_file(step14_path) != config["step14_aggregate_sha256"]:
         raise Phish360AttackError("Step 14 aggregate hash changed")
@@ -231,6 +232,7 @@ def run_phish360_development_attacks(config_path: Path, step14_path: Path,
     primary_budget = config["primary_budget_including_initial"]
     trace_rows = []
     summaries = {}
+    evaluator_state = {}
     for name in MODELS:
         model = models[name]
         threshold = step14["models"][name]["development"]["threshold"]
@@ -273,6 +275,7 @@ def run_phish360_development_attacks(config_path: Path, step14_path: Path,
         group_ids, primary_V, primary_M = [], [], []
         reachable = 0
         random_options = []
+        evaluator_rows = []
         for index in dev_indices:
             row = dev[index]
             row_id = row["row_id"]
@@ -306,6 +309,10 @@ def run_phish360_development_attacks(config_path: Path, step14_path: Path,
             target_to_edit = {feature: min(variants,
                 key=lambda item: (-prior_scores[item], ids.index(item)))
                 for feature, variants in by_feature.items()}
+            if collect_evaluator_state:
+                evaluator_rows.append({"index": index, "row": row,
+                                       "candidates": candidates, "cues": cues,
+                                       "target_to_edit": target_to_edit})
             plans = {arm: make_plan(arm, ids, cue, target_to_edit)
                      for arm, cue in cues.items()}
             if any(plan.candidates != ids for plan in plans.values()):
@@ -413,6 +420,9 @@ def run_phish360_development_attacks(config_path: Path, step14_path: Path,
             "primary_gate_checks": gate_checks,
             "primary_gate_passed": all(gate_checks.values()),
         }
+        if collect_evaluator_state:
+            evaluator_state[name] = {"model": model, "threshold": threshold,
+                                     "profiles": profiles, "rows": evaluator_rows}
     primary = summaries[config["primary_model"]]
     aggregate = {
         "schema_version": 1, "dataset": "Phish360",
@@ -440,4 +450,8 @@ def run_phish360_development_attacks(config_path: Path, step14_path: Path,
         "held_out_rows_scored": 0, "held_out_attack_outcomes_opened": False,
         "functional_page_evasion_tested": False,
     }
+    if collect_evaluator_state:
+        return aggregate, trace_rows, {"models": evaluator_state,
+                                       "feature_names": names,
+                                       "url_length_median": median_url_length}
     return aggregate, trace_rows
