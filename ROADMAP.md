@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: Steps 1–14 have been reviewed and merged through PR #16. [Step 15](docs/step-15-phish360-development-attacks.md) is pushed on a separate branch for review; it failed its predeclared reachable-headroom gate: on the stronger detector, a trained binary-only attacker flipped 77/555 starts at five queries, while a model-selected cue flipped 76/555. The stacked [Step 16 manuscript audit](paper/STEP16_AUDIT.md) adds that result to the working TeX with an explicitly exploratory interpretation. The reserved held-out attack evaluation remains sealed, and a compiled, author-approved final paper remains pending. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–16 have been reviewed and merged through PR #18. [Step 15](docs/step-15-phish360-development-attacks.md) failed its predeclared reachable-headroom gate: on the stronger detector, a trained binary-only attacker flipped 77/555 starts at five queries, while a model-selected cue flipped 76/555. The [Step 16 manuscript audit](paper/STEP16_AUDIT.md) records the exploratory interpretation. The stacked [Step 17 representation bridge](docs/step-17-phish360-representation-bridge.md) explains how edited URL characters affect that stronger model under the same source-edit candidates. The reserved held-out attack evaluation remains sealed, and a compiled, author-approved final paper remains pending. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -147,6 +147,14 @@ Status: the [Step 16 audit](paper/STEP16_AUDIT.md) checks the new manuscript cla
 - Preserve the negative result and avoid a positive source-edit or deployed-warning claim. Verify all new table arithmetic from committed aggregates.
 - Obtain author approval of declarations and interpretation, verify remaining bibliography, build and inspect the PDF, and make a permanent reproducibility release before a submission-ready claim.
 - **Exit:** an evidence-aligned editable manuscript and claim audit, with remaining author and typesetting work explicit.
+
+### 17. Diagnose representation effects on the same Phish360 development starts
+
+Status: the [Step 17 report](docs/step-17-phish360-representation-bridge.md) compares target-only numeric, fully re-extracted numeric, and full-source model inputs for the same Step 15 candidates, starts, cue policies, source-trained binary prior, and query budgets. For the URL-character detector, full-source scoring produces 177 candidate flips against 13 with re-extracted numeric features and unchanged URL text; 164 added flips arise when edited URL characters are used. The full-source query paths replay Step 15 exactly. This is exploratory and does not isolate the original PoC's abstract-versus-source difference or reverse the Step 15 no-go.
+
+- Preserve the Step 15 source result and its failed headroom gate. Report candidate-level and attacker-level ablations with their separate denominators.
+- Keep the reserved held-out attack partition sealed. Use the bridge to refine the working paper's mechanism discussion, then finish author verification and PDF production.
+- **Exit:** a hash-pinned development-only mechanism report, exact source replay, and explicit limits on the causal interpretation.
 
 ## Operating rule for this project
 
