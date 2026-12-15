@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: Steps 1–11 have been reviewed and merged through PR #13. The [Step 12 Phish360 development pilot](docs/step-12-phish360-development-pilot.md) is on a separate branch for review. It found cross-partition text similarity in the Step 11 grouping, so training on that membership is deferred. The final confirmatory study and submission-ready paper remain incomplete. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–12 have been reviewed and merged through PR #14. The [Step 13 Phish360 content regrouping](docs/step-13-phish360-content-regroup.md) is on a separate branch for review. Its replacement membership removes the particular train/development similarity failure flagged in Step 12 under the declared screen. Detector training and the final confirmatory study remain pending. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -115,6 +115,14 @@ Status: the [Step 12 development pilot](docs/step-12-phish360-development-pilot.
 - Inspect flagged pairs privately and predeclare a conservative content-link or exclusion rule. Build a versioned replacement group split before fitting models.
 - Repeat the development-only quality screen on that replacement split; then assess detector and source-edit attack feasibility under an explicit source-derived feature whitelist.
 - **Exit:** aggregate quality and edit evidence with an honest go/no-go decision, preserving the original Step 11 membership as history.
+
+### 13. Replace Phish360 groups using visible-text links
+
+Status: the [Step 13 report](docs/step-13-phish360-content-regroup.md) records a versioned data-only regrouping of all 10,748 rows. The new split excludes 817 rows and retains 9,931 across 8,257 training/development/held-out groups. A repeat development screen found zero high-similarity cross-partition pairs under the declared heuristic. No detector, attack, or held-out outcome was computed.
+
+- Preserve the Step 11 membership and the Step 12 pilot as historical records; use the v2 membership for subsequent Phish360 development work.
+- Keep the short-text, truncated-text, metadata shortcut, and absent row-source/date limits explicit.
+- **Exit:** hash-pinned replacement membership with no old group split or new group crossing partitions, and a development-only screen that no longer flags the Step 12 content-link failure.
 
 ## Operating rule for this project
 

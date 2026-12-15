@@ -164,6 +164,14 @@ def main(argv: list[str] | None = None) -> int:
     dev_pilot.add_argument("--legit", type=Path, required=True)
     dev_pilot.add_argument("--phish", type=Path, required=True)
     dev_pilot.add_argument("--output-dir", type=Path, required=True)
+    regroup = subparsers.add_parser("regroup-phish360", help="Rebuild data-only Phish360 groups with visible-text links")
+    regroup.add_argument("--config", type=Path, required=True)
+    regroup.add_argument("--intake-config", type=Path, required=True)
+    regroup.add_argument("--previous-aggregate", type=Path, required=True)
+    regroup.add_argument("--previous-membership", type=Path, required=True)
+    regroup.add_argument("--legit", type=Path, required=True)
+    regroup.add_argument("--phish", type=Path, required=True)
+    regroup.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -448,6 +456,39 @@ def main(argv: list[str] | None = None) -> int:
                 "aggregate_sha256": sha256_file(summary_path),
                 "private_membership_sha256": summary["private_membership_sha256"],
             }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "private_membership": str(membership_path),
+                      "held_out_attack_outcomes_opened": False}
+        elif args.command == "regroup-phish360":
+            from .phish360_regroup import build_phish360_regroup, Phish360RegroupError
+
+            if args.output_dir.exists():
+                raise Phish360RegroupError(f"Output directory already exists: {args.output_dir}")
+            safe_roots = ((REPO_ROOT / ".runs").resolve(), (REPO_ROOT / "data/private").resolve())
+            if not any(args.output_dir.resolve().is_relative_to(root) for root in safe_roots):
+                raise Phish360RegroupError("Row membership output must be under ignored .runs or data/private")
+            started = perf_counter()
+            summary, membership = build_phish360_regroup(
+                args.config, args.intake_config, args.previous_aggregate,
+                args.previous_membership, args.legit, args.phish)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            membership_path = args.output_dir / "private_membership.jsonl"
+            with membership_path.open("x", encoding="utf-8") as stream:
+                for row in membership:
+                    stream.write(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n")
+            summary["private_membership_sha256"] = sha256_file(membership_path)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {"schema_version": 2, "stage": "phish360_content_regroup",
+                        "created_utc": datetime.now(timezone.utc).isoformat(),
+                        "package_version": __version__, "code": revision(REPO_ROOT),
+                        "environment": environment(), "elapsed_seconds": round(elapsed, 3),
+                        "input_sha256": summary["input_sha256"],
+                        "aggregate_sha256": sha256_file(summary_path),
+                        "private_membership_sha256": summary["private_membership_sha256"]}
             manifest_path = args.output_dir / "run_manifest.json"
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),

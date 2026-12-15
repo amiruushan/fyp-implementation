@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "previous_membership_sha256": "f4d006798898fe9fa6ec852354cf55dd30a0cc8e5c22dc41503086f69efb6232",
+  "previous_aggregate_sha256": "ddd2631134d5a31daaae404401ce9e3e883a3008243ef05f108ffec48a5e0941",
+  "group_rule": "step11_component_or_visible_text_exact_or_step12_high_similarity_v2",
+  "exclusion_rule": "exclude_whole_component_if_any_step11_member_excluded",
+  "split_seed": "phish360-prospective-cohort-v2",
+  "split_thresholds": {"train": 0.6, "development": 0.8},
+  "content_screen": {
+    "max_visible_chars": 100000,
+    "minimum_shingles": 20,
+    "shingle_tokens": 5,
+    "sketch_size": 256,
+    "max_bucket_rows": 100,
+    "maximum_hamming_distance": 3,
+    "minimum_sketch_jaccard": 0.9
+  },
+  "claim_scope": "within-archive external validation; no temporal or source-independent claim"
+}
