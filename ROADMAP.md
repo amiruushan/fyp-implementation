@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: Steps 1–12 have been reviewed and merged through PR #14. The [Step 13 Phish360 content regrouping](docs/step-13-phish360-content-regroup.md) is on a separate branch for review. Its replacement membership removes the particular train/development similarity failure flagged in Step 12 under the declared screen. Detector training and the final confirmatory study remain pending. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–13 have been reviewed and merged through PR #15. The [Step 14 Phish360 detector pilot](docs/step-14-phish360-detector-training.md) is on a separate branch for review. Its reference and stronger-detector development point gates pass on the v2 grouped cohort. Source-edit attack headroom, a confirmatory freeze, held-out evaluation, and the final paper remain pending. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -123,6 +123,14 @@ Status: the [Step 13 report](docs/step-13-phish360-content-regroup.md) records a
 - Preserve the Step 11 membership and the Step 12 pilot as historical records; use the v2 membership for subsequent Phish360 development work.
 - Keep the short-text, truncated-text, metadata shortcut, and absent row-source/date limits explicit.
 - **Exit:** hash-pinned replacement membership with no old group split or new group crossing partitions, and a development-only screen that no longer flags the Step 12 content-link failure.
+
+### 14. Train and gate Phish360 source-derived detectors
+
+Status: the [Step 14 report](docs/step-14-phish360-detector-training.md) records three models fitted on 6,014 training rows and selected on 1,859 development rows. At 23/1,177 development false positives, boosting detects 376/682 phishing rows and a URL-character plus numeric model detects 555/682. The stronger-model development point gate passes; this is not a held-out result. No collection metadata enters model inputs and no held-out row is feature-extracted or scored.
+
+- Carry the serialized local model hashes and private score/feature-cache hashes into the next development-only attack pilot.
+- Assess all-start cue coverage, capable trained binary-only comparator headroom, edit semantics, grouped uncertainty, and budget saturation before deciding whether a later held-out freeze is justified.
+- **Exit:** hash-pinned detector models, development operating points and strata, and a source-bias limitation report with no held-out outcome opened.
 
 ## Operating rule for this project
 

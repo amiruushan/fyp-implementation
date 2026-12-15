@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "Phish360",
+  "membership_sha256": "2f838c1dda6742439f250775343cf09ace23bfc47bea4e2c92f6e235b9247301",
+  "cohort_aggregate_sha256": "02914959c35bd6797448a6e1e2c3c9d59f77fd7d737ae3361ffef41ee7762c55",
+  "poc_registry_sha256": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4",
+  "fit_split": "train",
+  "selection_split": "development",
+  "held_out_scoring_allowed": false,
+  "source_columns_read": ["Class", "URL", "full_html"],
+  "numeric_feature_whitelist": [
+    "url_length", "no_of_slashes_inpath", "num_query_params", "numeric_proportion",
+    "hostname_digit_ratio", "url_entropy", "has_embedded_url", "uses_https",
+    "no_of_forms", "no_of_images", "has_missing_title", "has_inline_event_handlers"
+  ],
+  "seed": 20261215,
+  "development_fpr_target": 0.02,
+  "selection_metric": "development_average_precision",
+  "group_bootstrap_replicates": 1000,
+  "reference": {
+    "logistic_regression": {"C": [0.01, 0.1, 1.0, 10.0], "penalty": "l2", "solver": "lbfgs", "max_iter": 2000, "standardize_train_only": true},
+    "gradient_boosting": {"max_depth": [1, 2, 3], "n_estimators": [100, 200], "learning_rate": 0.05, "min_samples_leaf": 20, "subsample": 1.0}
+  },
+  "url_char_numeric": {"analyzer": "char", "ngram_range": [3, 5], "min_df": 2, "max_features": 50000, "sublinear_tf": true, "classifier": "logistic_regression", "solver": "liblinear", "C": [0.1, 1.0, 10.0], "max_iter": 2000},
+  "gates": {
+    "minimum_reference_recall_at_target_fpr": 0.5,
+    "minimum_detected_phishing_groups": 200,
+    "stronger_relative_to": "gradient_boosting",
+    "minimum_stronger_recall_gain": 0.03,
+    "minimum_stronger_average_precision_gain": 0.0
+  }
+}
