@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: Steps 1–9 and the independent-cohort feasibility follow-up have been reviewed and merged through PR #11. The Step 10 cohort-intake decision is on a separate branch for review. The exploratory implementation has run, but the final confirmatory study and submission-ready paper are incomplete. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–10 have been reviewed and merged through PR #12. The [Step 11 Phish360 grouped cohort](docs/step-11-phish360-grouped-cohort.md) is on a separate branch for review. The exploratory implementation has run, but the final confirmatory study and submission-ready paper are incomplete. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -10,7 +10,7 @@ The research question is whether revealing the identity of one truthful, locally
 
 The concept note proposes an offline CompPhish v4 experiment with source-verified features, group-separated data, factual cue checks, paired V/S/M comparisons, and a conditional uncertainty-calibrated minimax selector. The completed paper reports two narrower frozen evaluations. In the original test, model-selected minus first-available same-family cue bypass was +53.20 percentage points for logistic regression (344 rows, 268 groups) and +13.71 for boosting (299 rows, 237 groups), at one changed coordinate and five total binary queries. In the later same-dataset holdout, model-selected minus seeded random distinct same-family cue was +41.92 points (198 rows, 75 groups) and +6.88 points (218 rows, 72 groups). The later test missed the planned 200 matched-group gate for both models. All cue-order success rates converged by 20 queries in that test. These results support a conditional early-search priority effect, with limited coverage and uncertain effect magnitude.
 
-The PoC repository is `amiruushan/fyp-poc`; the paper identifies commit `0a02272b5c9b00a5ca8c1666af9f0c8ba5febb70` for the newer evaluation. Its aggregate results, frozen protocols, split manifests, extractor, model training, and evaluation scripts are research records. The current `fyp-implementation` repository contains the audited first five steps, with Step 6 submitted separately for review. The older local directory named `Proof of concept` is a different research codebase with uncommitted work; it must not be silently treated as the paper's PoC repository.
+The PoC repository is `amiruushan/fyp-poc`; the paper identifies commit `0a02272b5c9b00a5ca8c1666af9f0c8ba5febb70` for the newer evaluation. Its aggregate results, frozen protocols, split manifests, extractor, model training, and evaluation scripts are research records. The current `fyp-implementation` repository contains the audited development pipeline through Step 8, the manuscript audit in Step 9, and Phish360 intake in Step 10. The older local directory named `Proof of concept` is a different research codebase with uncommitted work; it must not be silently treated as the paper's PoC repository.
 
 The source of truth for each reported result is its specific frozen protocol, freeze manifest, and aggregate result, with original and newer studies kept separate. The concept note is a proposal, not a specification that all its hypotheses were implemented. The paper is a draft, not evidence of results beyond the recorded artifacts.
 
@@ -93,12 +93,20 @@ Status: a revised working TeX manuscript and [audit](paper/STEP09_AUDIT.md) were
 
 ### 10. Obtain and vet an independent cohort
 
-Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) now selects the publicly downloadable Phish360 class Parquet files as a no-email route for **narrower external validation**. Both files were hash-pinned and audited for schema, URL schemes, duplicates, and CompPhish overlap without model scoring. They lack row-level collection dates and feed-source identifiers, so they cannot support the original broad temporal/source-independent confirmation claim. LNU-Phish author contact is optional and not required. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. No new training or held-out attack scoring is authorized by this intake audit.
+Status: the [Step 10 intake decision](docs/step-10-independent-cohort-intake.md) selected the publicly downloadable Phish360 class Parquet files as a no-email route for **narrower external validation**. Both files were hash-pinned and audited for schema, URL schemes, duplicates, and CompPhish overlap without model scoring. They lack row-level collection dates and feed-source identifiers, so they cannot support the original broad temporal/source-independent confirmation claim. LNU-Phish author contact is optional and not required. PhiShark's published conditions prohibit evasion use absent a project-specific written exception. No new training or held-out attack scoring was authorized by this intake audit.
 
 - Use the author-linked public Phish360 files and pin their hashes; do not redistribute raw records. The audit already established URL/HTML presence and preliminary overlap. Mark absent per-row dates/feed sources as a claim limitation.
-- Audit connected duplicate/overlap groups, other class shortcuts, and source-edit feasibility on development-only data before a new split or protocol freeze.
-- Only then predeclare a new training/development/held-out protocol and apply development feasibility gates. Do not open held-out outcomes until the protocol is frozen.
+- Build connected groups and exclude CompPhish-overlap groups before a fixed train/development/held-out membership; Step 11 records this prospective split.
+- Audit other class shortcuts and source-edit feasibility on development-only data, then predeclare detector and attack protocols and apply development feasibility gates. Do not open held-out attack outcomes until the full protocol is frozen.
 - **Exit:** an author-sourced, hash-pinned URL/HTML cohort with enough independent groups and a defensible, explicitly narrower claim, or a documented decision to finalize the work as exploratory only.
+
+### 11. Fix Phish360 connected groups and cohort membership
+
+Status: the [Step 11 report](docs/step-11-phish360-grouped-cohort.md) and aggregate record show 10,748 source rows, 802 excluded after connected CompPhish-overlap expansion, and 9,946 retained in group-atomic training/development/held-out partitions. No detector or attack outcome was computed. The split is a data-membership record, not authorization for a confirmatory run.
+
+- Keep raw records and row membership private; commit hashes and aggregate counts only.
+- Next audit near duplicates, class shortcuts, and source-edit feasibility using training/development only. Then fit and gate detectors, with held-out attack outcomes still sealed.
+- **Exit:** reproducible group-exclusion and cohort membership with no cross-partition connected group, explicit denominators, and a declared within-archive claim limit.
 
 ## Operating rule for this project
 
