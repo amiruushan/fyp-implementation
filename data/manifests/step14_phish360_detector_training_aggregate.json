@@ -1,0 +1,388 @@
+{
+  "attack_outcomes_computed": false,
+  "dataset": "Phish360",
+  "detector_development_gate_passed": true,
+  "development": {
+    "benign": 1177,
+    "groups": 1606,
+    "phishing": 682,
+    "rows": 1859,
+    "xml_parser_warning_rows": 0
+  },
+  "feature_whitelist": [
+    "url_length",
+    "no_of_slashes_inpath",
+    "num_query_params",
+    "numeric_proportion",
+    "hostname_digit_ratio",
+    "url_entropy",
+    "has_embedded_url",
+    "uses_https",
+    "no_of_forms",
+    "no_of_images",
+    "has_missing_title",
+    "has_inline_event_handlers"
+  ],
+  "forbidden_collection_metadata_used": false,
+  "gates": {
+    "minimum_detected_phishing_groups": 200,
+    "minimum_reference_recall_at_target_fpr": 0.5,
+    "minimum_stronger_average_precision_gain": 0.0,
+    "minimum_stronger_recall_gain": 0.03,
+    "stronger_relative_to": "gradient_boosting"
+  },
+  "group_overlap": 0,
+  "held_out_rows_feature_extracted": 0,
+  "held_out_rows_scored": 0,
+  "input_sha256": {
+    "cohort_aggregate": "02914959c35bd6797448a6e1e2c3c9d59f77fd7d737ae3361ffef41ee7762c55",
+    "config": "addf31e85fb2885f822e241272d56336e9cacfd5d4c91969d237224d1db44cc8",
+    "intake": "5d7cf8acbba8f28e473ceea8c458ca945eee495fc4d249352c3083a83e9acd09",
+    "legit": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442",
+    "membership": "2f838c1dda6742439f250775343cf09ace23bfc47bea4e2c92f6e235b9247301",
+    "phish": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788",
+    "poc_registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4"
+  },
+  "models": {
+    "gradient_boosting": {
+      "candidates": [
+        {
+          "development_average_precision": 0.8524180493111715,
+          "development_roc_auc": 0.9091345111708529,
+          "params": {
+            "max_depth": 1,
+            "n_estimators": 100
+          }
+        },
+        {
+          "development_average_precision": 0.8720187401710161,
+          "development_roc_auc": 0.9192078374115813,
+          "params": {
+            "max_depth": 1,
+            "n_estimators": 200
+          }
+        },
+        {
+          "development_average_precision": 0.8693895354288508,
+          "development_roc_auc": 0.9208977294528312,
+          "params": {
+            "max_depth": 2,
+            "n_estimators": 100
+          }
+        },
+        {
+          "development_average_precision": 0.8816207167530108,
+          "development_roc_auc": 0.925636652655865,
+          "params": {
+            "max_depth": 2,
+            "n_estimators": 200
+          }
+        },
+        {
+          "development_average_precision": 0.8810178286443117,
+          "development_roc_auc": 0.9256304237873015,
+          "params": {
+            "max_depth": 3,
+            "n_estimators": 100
+          }
+        },
+        {
+          "development_average_precision": 0.8891174700580097,
+          "development_roc_auc": 0.9295857553250597,
+          "params": {
+            "max_depth": 3,
+            "n_estimators": 200
+          }
+        }
+      ],
+      "development": {
+        "average_precision": 0.8891174700580097,
+        "benign": 1177,
+        "brier_score": 0.10151989055814743,
+        "by_url_scheme": {
+          "http": {
+            "benign": 697,
+            "false_positives": 7,
+            "fpr": 0.010043041606886656,
+            "phishing": 427,
+            "recall": 0.550351288056206,
+            "true_positives": 235
+          },
+          "https": {
+            "benign": 480,
+            "false_positives": 16,
+            "fpr": 0.03333333333333333,
+            "phishing": 255,
+            "recall": 0.5529411764705883,
+            "true_positives": 141
+          }
+        },
+        "detected_phishing_groups": 307,
+        "ece_10_equal_width": 0.028313143560322253,
+        "false_positives": 23,
+        "fpr": 0.01954120645709431,
+        "fpr_group_bootstrap_95": [
+          0.011743984422347422,
+          0.02864292321924144
+        ],
+        "fpr_wilson_95": [
+          0.01305615136272706,
+          0.029152274203962283
+        ],
+        "phishing": 682,
+        "precision": 0.9423558897243107,
+        "recall": 0.5513196480938416,
+        "recall_group_bootstrap_95": [
+          0.4979304573654595,
+          0.598784649545893
+        ],
+        "recall_wilson_95": [
+          0.5138085112318259,
+          0.5882558931574408
+        ],
+        "roc_auc": 0.9295857553250597,
+        "rows": 1859,
+        "threshold": 0.8061718045553681,
+        "true_positives": 376
+      },
+      "model_sha256": "d8c9cb90f59edafb90429e0fbaeca738968fc9333c2e6539ccd17019a944f70b",
+      "selected_params": {
+        "max_depth": 3,
+        "n_estimators": 200
+      },
+      "train_average_precision": 0.9179179958103154
+    },
+    "logistic_regression": {
+      "candidates": [
+        {
+          "development_average_precision": 0.810104874250984,
+          "development_roc_auc": 0.8772190344257108,
+          "params": {
+            "C": 0.01
+          }
+        },
+        {
+          "development_average_precision": 0.8233190887469066,
+          "development_roc_auc": 0.8859755778521368,
+          "params": {
+            "C": 0.1
+          }
+        },
+        {
+          "development_average_precision": 0.8264813009803428,
+          "development_roc_auc": 0.8875863632626315,
+          "params": {
+            "C": 1.0
+          }
+        },
+        {
+          "development_average_precision": 0.826966649738886,
+          "development_roc_auc": 0.8877445765241418,
+          "params": {
+            "C": 10.0
+          }
+        }
+      ],
+      "development": {
+        "average_precision": 0.826966649738886,
+        "benign": 1177,
+        "brier_score": 0.12979031871704969,
+        "by_url_scheme": {
+          "http": {
+            "benign": 697,
+            "false_positives": 6,
+            "fpr": 0.00860832137733142,
+            "phishing": 427,
+            "recall": 0.405152224824356,
+            "true_positives": 173
+          },
+          "https": {
+            "benign": 480,
+            "false_positives": 17,
+            "fpr": 0.035416666666666666,
+            "phishing": 255,
+            "recall": 0.3254901960784314,
+            "true_positives": 83
+          }
+        },
+        "detected_phishing_groups": 200,
+        "ece_10_equal_width": 0.034312824984040285,
+        "false_positives": 23,
+        "fpr": 0.01954120645709431,
+        "fpr_group_bootstrap_95": [
+          0.011583207155797895,
+          0.027804728949910047
+        ],
+        "fpr_wilson_95": [
+          0.01305615136272706,
+          0.029152274203962283
+        ],
+        "phishing": 682,
+        "precision": 0.9175627240143369,
+        "recall": 0.375366568914956,
+        "recall_group_bootstrap_95": [
+          0.3259418367860016,
+          0.42183026926028494
+        ],
+        "recall_wilson_95": [
+          0.3398188931769328,
+          0.4123104104491335
+        ],
+        "roc_auc": 0.8877445765241418,
+        "rows": 1859,
+        "threshold": 0.8151182672827334,
+        "true_positives": 256
+      },
+      "model_sha256": "9240d2f0a5776003c8903728652c680d4090e40d85b9d6cecc82666df09c4557",
+      "selected_params": {
+        "C": 10.0
+      },
+      "train_average_precision": 0.8312708273917666
+    },
+    "url_char_numeric": {
+      "candidates": [
+        {
+          "development_average_precision": 0.8880354680895447,
+          "development_roc_auc": 0.9294804874463383,
+          "params": {
+            "C": 0.1
+          }
+        },
+        {
+          "development_average_precision": 0.956727031592474,
+          "development_roc_auc": 0.9722217377546671,
+          "params": {
+            "C": 1.0
+          }
+        },
+        {
+          "development_average_precision": 0.9691111046679813,
+          "development_roc_auc": 0.9800339847068819,
+          "params": {
+            "C": 10.0
+          }
+        }
+      ],
+      "development": {
+        "average_precision": 0.9691111046679813,
+        "benign": 1177,
+        "brier_score": 0.05133965338318837,
+        "by_url_scheme": {
+          "http": {
+            "benign": 697,
+            "false_positives": 14,
+            "fpr": 0.020086083213773313,
+            "phishing": 427,
+            "recall": 0.8360655737704918,
+            "true_positives": 357
+          },
+          "https": {
+            "benign": 480,
+            "false_positives": 9,
+            "fpr": 0.01875,
+            "phishing": 255,
+            "recall": 0.7764705882352941,
+            "true_positives": 198
+          }
+        },
+        "detected_phishing_groups": 451,
+        "ece_10_equal_width": 0.02153514010597326,
+        "false_positives": 23,
+        "fpr": 0.01954120645709431,
+        "fpr_group_bootstrap_95": [
+          0.011025129375558764,
+          0.03027608375079667
+        ],
+        "fpr_wilson_95": [
+          0.01305615136272706,
+          0.029152274203962283
+        ],
+        "phishing": 682,
+        "precision": 0.9602076124567474,
+        "recall": 0.8137829912023461,
+        "recall_group_bootstrap_95": [
+          0.759567358170553,
+          0.8547030938123752
+        ],
+        "recall_wilson_95": [
+          0.7828384953540496,
+          0.8412124343403248
+        ],
+        "roc_auc": 0.9800339847068819,
+        "rows": 1859,
+        "threshold": 0.6675492902135493,
+        "true_positives": 555
+      },
+      "model_sha256": "fdee81500704d701680e70ea1a86f2d18ba629032d9f684d87c0eee80b4624e9",
+      "representation": {
+        "learned_url_vocabulary_size": 50000,
+        "numeric_features": [
+          "url_length",
+          "no_of_slashes_inpath",
+          "num_query_params",
+          "numeric_proportion",
+          "hostname_digit_ratio",
+          "url_entropy",
+          "has_embedded_url",
+          "uses_https",
+          "no_of_forms",
+          "no_of_images",
+          "has_missing_title",
+          "has_inline_event_handlers"
+        ],
+        "transformed_columns": 50012,
+        "url_char_ngrams": [
+          3,
+          5
+        ]
+      },
+      "selected_params": {
+        "C": 10.0
+      },
+      "train_average_precision": 0.9999853336396919
+    }
+  },
+  "paired_stronger_vs_boosting_development": {
+    "bootstrap_replicates": 1000,
+    "both_detected": 350,
+    "development_selected_descriptive_only": true,
+    "neither_detected": 101,
+    "phishing_rows": 682,
+    "recall_gain": 0.2624633431085044,
+    "recall_gain_group_bootstrap_95": [
+      0.2151673072699319,
+      0.30564409146447896
+    ],
+    "reference_only_detected": 26,
+    "stronger_only_detected": 205
+  },
+  "private_development_scores_sha256": "14c0e9ce66a699da0665f2997413e4592bbacab2fac54a65ef836e7627816350",
+  "private_feature_cache_sha256": "a252f562e29f1f740099f2fb46ff071e151808f45d2991382a4348af55601b12",
+  "reference_gate_passed": true,
+  "schema_version": 1,
+  "scope": "v2 train/development only",
+  "source_columns_read": [
+    "Class",
+    "URL",
+    "full_html"
+  ],
+  "source_shortcut_limit": "Row-level source feed and collection dates unavailable; within-archive only. Folder metadata is label-coded and excluded.",
+  "stronger_gate_passed": true,
+  "train": {
+    "benign": 3616,
+    "groups": 4991,
+    "phishing": 2398,
+    "rows": 6014,
+    "xml_parser_warning_rows": 3
+  },
+  "versions": {
+    "beautifulsoup4": "4.13.4",
+    "joblib": "1.5.3",
+    "numpy": "2.4.4",
+    "pyarrow": "23.0.1",
+    "python": "3.14.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "tldextract": "5.2.0"
+  }
+}

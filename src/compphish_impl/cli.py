@@ -172,6 +172,15 @@ def main(argv: list[str] | None = None) -> int:
     regroup.add_argument("--legit", type=Path, required=True)
     regroup.add_argument("--phish", type=Path, required=True)
     regroup.add_argument("--output-dir", type=Path, required=True)
+    phish_train = subparsers.add_parser("train-phish360-detectors", help="Fit source-derived Phish360 detectors on train/development only")
+    phish_train.add_argument("--config", type=Path, required=True)
+    phish_train.add_argument("--intake-config", type=Path, required=True)
+    phish_train.add_argument("--cohort-aggregate", type=Path, required=True)
+    phish_train.add_argument("--membership", type=Path, required=True)
+    phish_train.add_argument("--poc-registry", type=Path, required=True)
+    phish_train.add_argument("--legit", type=Path, required=True)
+    phish_train.add_argument("--phish", type=Path, required=True)
+    phish_train.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -461,6 +470,33 @@ def main(argv: list[str] | None = None) -> int:
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "private_membership": str(membership_path),
                       "held_out_attack_outcomes_opened": False}
+        elif args.command == "train-phish360-detectors":
+            from .phish360_training import train_phish360_detectors, Phish360TrainingError
+
+            if args.output_dir.exists():
+                raise Phish360TrainingError(f"Output directory already exists: {args.output_dir}")
+            safe_roots = ((REPO_ROOT / ".runs").resolve(), (REPO_ROOT / "data/private").resolve())
+            if not any(args.output_dir.resolve().is_relative_to(root) for root in safe_roots):
+                raise Phish360TrainingError("Model and row-level output must be under ignored .runs or data/private")
+            started = perf_counter()
+            summary = train_phish360_detectors(args.config, args.intake_config,
+                args.cohort_aggregate, args.membership, args.poc_registry,
+                args.legit, args.phish, args.output_dir)
+            elapsed = perf_counter() - started
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {"schema_version": 1, "stage": "phish360_train_development_detectors",
+                        "created_utc": datetime.now(timezone.utc).isoformat(),
+                        "package_version": __version__, "code": revision(REPO_ROOT),
+                        "environment": environment(), "elapsed_seconds": round(elapsed, 3),
+                        "input_sha256": summary["input_sha256"],
+                        "model_sha256": {name: detail["model_sha256"] for name, detail in summary["models"].items()},
+                        "aggregate_sha256": sha256_file(summary_path)}
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "detector_development_gate_passed": summary["detector_development_gate_passed"],
+                      "held_out_rows_scored": 0}
         elif args.command == "regroup-phish360":
             from .phish360_regroup import build_phish360_regroup, Phish360RegroupError
 
