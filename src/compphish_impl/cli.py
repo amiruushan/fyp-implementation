@@ -156,6 +156,14 @@ def main(argv: list[str] | None = None) -> int:
     cohort.add_argument("--poc-matrix", type=Path, required=True)
     cohort.add_argument("--poc-html-zip", type=Path, required=True)
     cohort.add_argument("--output-dir", type=Path, required=True)
+    dev_pilot = subparsers.add_parser("audit-phish360-development", help="Check train/development shortcuts and inert edit feasibility without model scoring")
+    dev_pilot.add_argument("--config", type=Path, required=True)
+    dev_pilot.add_argument("--intake-config", type=Path, required=True)
+    dev_pilot.add_argument("--cohort-aggregate", type=Path, required=True)
+    dev_pilot.add_argument("--membership", type=Path, required=True)
+    dev_pilot.add_argument("--legit", type=Path, required=True)
+    dev_pilot.add_argument("--phish", type=Path, required=True)
+    dev_pilot.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -445,6 +453,33 @@ def main(argv: list[str] | None = None) -> int:
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "private_membership": str(membership_path),
                       "held_out_attack_outcomes_opened": False}
+        elif args.command == "audit-phish360-development":
+            from .phish360_dev_pilot import audit_phish360_development
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            started = perf_counter()
+            summary = audit_phish360_development(args.config, args.intake_config,
+                args.cohort_aggregate, args.membership, args.legit, args.phish)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "phish360_train_development_quality_and_edit_pilot",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "held_out_rows_analyzed": 0, "detector_trained": False}
         elif args.command == "audit-cohort-snippet":
             from .cohort_intake import audit_lnu_snippet
 

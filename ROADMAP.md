@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: Steps 1–10 have been reviewed and merged through PR #12. The [Step 11 Phish360 grouped cohort](docs/step-11-phish360-grouped-cohort.md) is on a separate branch for review. The exploratory implementation has run, but the final confirmatory study and submission-ready paper are incomplete. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–11 have been reviewed and merged through PR #13. The [Step 12 Phish360 development pilot](docs/step-12-phish360-development-pilot.md) is on a separate branch for review. It found cross-partition text similarity in the Step 11 grouping, so training on that membership is deferred. The final confirmatory study and submission-ready paper remain incomplete. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -107,6 +107,14 @@ Status: the [Step 11 report](docs/step-11-phish360-grouped-cohort.md) and aggreg
 - Keep raw records and row membership private; commit hashes and aggregate counts only.
 - Next audit near duplicates, class shortcuts, and source-edit feasibility using training/development only. Then fit and gate detectors, with held-out attack outcomes still sealed.
 - **Exit:** reproducible group-exclusion and cohort membership with no cross-partition connected group, explicit denominators, and a declared within-archive claim limit.
+
+### 12. Audit Phish360 development quality and edit feasibility
+
+Status: the [Step 12 development pilot](docs/step-12-phish360-development-pilot.md) found 92 high-similarity train/development pairs across 52 distinct Step 11 group pairs, including 70 pairs with identical normalized visible text. The Step 11 split is therefore a no-go for detector training until content-based grouping is revised. The 200-row source-edit pilot confirmed path, query, and image feature changes; a generic-title edit was eligible once. `folder_name` metadata directly encodes the class and must be excluded from all model inputs. No held-out attack outcome was opened.
+
+- Inspect flagged pairs privately and predeclare a conservative content-link or exclusion rule. Build a versioned replacement group split before fitting models.
+- Repeat the development-only quality screen on that replacement split; then assess detector and source-edit attack feasibility under an explicit source-derived feature whitelist.
+- **Exit:** aggregate quality and edit evidence with an honest go/no-go decision, preserving the original Step 11 membership as history.
 
 ## Operating rule for this project
 
