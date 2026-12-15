@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset": "Phish360",
+  "step14_aggregate_sha256": "42274920474a203b87f1009b6ee2f4ae85531054e1193d474a9d98cde08421d2",
+  "profiling_split": "train",
+  "attack_split": "development",
+  "held_out_attack_access_allowed": false,
+  "models": ["logistic_regression", "gradient_boosting", "url_char_numeric"],
+  "primary_model": "url_char_numeric",
+  "train_profile_groups_per_model": 300,
+  "train_profile_seed": 20261215,
+  "candidate_grammar": {
+    "path": ["help/", "account/overview/", "security/update/profile/"],
+    "query": ["lang=en", "view=compact", "page=2"],
+    "image_counts": [1, 2, 3],
+    "title": "Account information"
+  },
+  "budgets_including_initial": [2, 3, 5, 10, 20],
+  "primary_budget_including_initial": 5,
+  "arms": ["V", "F", "R", "R_distinct", "M", "G"],
+  "local_diagnostic": "single_numeric_coordinate_to_train_median_or_mode_with_url_branch_fixed",
+  "minimum_positive_score_reduction": 1e-12,
+  "global_ranking": "train_detected_phishing_mean_signed_diagnostic_reduction",
+  "cue_variant": "highest_train_binary_prior_probability_within_cued_feature",
+  "binary_prior": "train_binary_conditional_empirical_beta_1_1_min_support_20",
+  "random_seed_count": 100,
+  "random_seed_label": "phish360-development-random-cue-v1",
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 20261216,
+  "source_mode": "archived_offline_inert_single_edit",
+  "primary_gate": {
+    "minimum_detected_development_groups": 200,
+    "minimum_model_cue_coverage": 0.5,
+    "minimum_reachable_headroom_over_V_at_five_queries": 0.05,
+    "maximum_M_minus_V_interval_half_width": 0.08
+  }
+}
