@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: Steps 1–13 have been reviewed and merged through PR #15. [Step 14](docs/step-14-phish360-detector-training.md) trained the Phish360 detectors on development data and is under review in PR #16. The stacked [Step 15 development attack pilot](docs/step-15-phish360-development-attacks.md) failed its predeclared reachable-headroom gate: on the stronger detector, a trained binary-only attacker flipped 77/555 starts at five queries, while a model-selected cue flipped 76/555. The reserved held-out attack evaluation remains sealed. The research claim and final paper need revision before any new confirmatory design. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–14 have been reviewed and merged through PR #16. [Step 15](docs/step-15-phish360-development-attacks.md) is pushed on a separate branch for review; it failed its predeclared reachable-headroom gate: on the stronger detector, a trained binary-only attacker flipped 77/555 starts at five queries, while a model-selected cue flipped 76/555. The stacked [Step 16 manuscript audit](paper/STEP16_AUDIT.md) adds that result to the working TeX with an explicitly exploratory interpretation. The reserved held-out attack evaluation remains sealed, and a compiled, author-approved final paper remains pending. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -139,6 +139,14 @@ Status: the [Step 15 report](docs/step-15-phish360-development-attacks.md) recor
 - Preserve the failed pilot and its frozen configuration, aggregate, paired arithmetic, and private trace hash without retuning the observed development set.
 - Keep held-out attack outcomes sealed under this protocol. Reframe the manuscript around the abstract-to-source gap, or design a genuinely new question and an unexposed evaluation plan before any later confirmation.
 - **Exit:** a reviewed no-go decision, reproducible aggregate, and accurate research-claim boundary.
+
+### 16. Align the working paper with the Phish360 no-go
+
+Status: the [Step 16 audit](paper/STEP16_AUDIT.md) checks the new manuscript claims against Steps 13–15. The working [TeX](paper/manuscript.tex) now separates two frozen abstract-vector studies from the CompPhish and Phish360 development source-edit pilots. It states the primary Phish360 V/M result, the failed headroom gate, and the sealed held-out status. No current PDF could be compiled without a TeX engine; author declarations and the final submission package remain open.
+
+- Preserve the negative result and avoid a positive source-edit or deployed-warning claim. Verify all new table arithmetic from committed aggregates.
+- Obtain author approval of declarations and interpretation, verify remaining bibliography, build and inspect the PDF, and make a permanent reproducibility release before a submission-ready claim.
+- **Exit:** an evidence-aligned editable manuscript and claim audit, with remaining author and typesetting work explicit.
 
 ## Operating rule for this project
 
