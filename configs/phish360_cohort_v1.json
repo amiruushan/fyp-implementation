@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "intake_config": "configs/phish360_intake_v1.json",
+  "poc_html_zip_sha256": "12440e4f911fabf4ec2c712ae014cb43e638e9a6adc6c7c6a506a8a7df24fcf7",
+  "group_rule": "registrable_domain_or_normalized_html_template_v1",
+  "exclusion_rule": "whole_component_if_compPhish_domain_or_template_overlap_or_conflicting_exact_content_or_invalid_url",
+  "split_seed": "phish360-prospective-cohort-v1",
+  "split_thresholds": {
+    "train": 0.6,
+    "development": 0.8
+  },
+  "claim_scope": "within-archive external validation; no temporal or source-independent claim"
+}

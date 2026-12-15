@@ -148,6 +148,14 @@ def main(argv: list[str] | None = None) -> int:
     phish360.add_argument("--phish", type=Path, required=True)
     phish360.add_argument("--poc-matrix", type=Path, required=True)
     phish360.add_argument("--output-dir", type=Path, required=True)
+    cohort = subparsers.add_parser("build-phish360-cohort", help="Freeze Phish360 group exclusions and split without detector outcomes")
+    cohort.add_argument("--config", type=Path, required=True)
+    cohort.add_argument("--intake-config", type=Path, required=True)
+    cohort.add_argument("--legit", type=Path, required=True)
+    cohort.add_argument("--phish", type=Path, required=True)
+    cohort.add_argument("--poc-matrix", type=Path, required=True)
+    cohort.add_argument("--poc-html-zip", type=Path, required=True)
+    cohort.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "smoke":
@@ -398,6 +406,44 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "rows": sum(value["rows"] for value in summary["files"].values()),
+                      "held_out_attack_outcomes_opened": False}
+        elif args.command == "build-phish360-cohort":
+            from .phish360_cohort import Phish360CohortError, build_phish360_cohort
+
+            if args.output_dir.exists():
+                raise Phish360CohortError(f"Output directory already exists: {args.output_dir}")
+            safe_roots = ((REPO_ROOT / ".runs").resolve(), (REPO_ROOT / "data/private").resolve())
+            if not any(args.output_dir.resolve().is_relative_to(root) for root in safe_roots):
+                raise Phish360CohortError("Cohort output must be under ignored .runs or data/private")
+            started = perf_counter()
+            summary, membership = build_phish360_cohort(
+                args.config, args.intake_config, args.legit, args.phish,
+                args.poc_matrix, args.poc_html_zip)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            membership_path = args.output_dir / "private_membership.jsonl"
+            with membership_path.open("x", encoding="utf-8") as stream:
+                for row in membership:
+                    stream.write(json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n")
+            summary["private_membership_sha256"] = sha256_file(membership_path)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "phish360_grouped_cohort_split",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": revision(REPO_ROOT),
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+                "private_membership_sha256": summary["private_membership_sha256"],
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "private_membership": str(membership_path),
                       "held_out_attack_outcomes_opened": False}
         elif args.command == "audit-cohort-snippet":
             from .cohort_intake import audit_lnu_snippet

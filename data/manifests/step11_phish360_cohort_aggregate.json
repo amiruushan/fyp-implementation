@@ -1,0 +1,59 @@
+{
+  "conflicting_exact_html_keys": 0,
+  "conflicting_exact_url_keys": 0,
+  "dataset": "Phish360 author-published class Parquet",
+  "direct_poc_overlap_rows": 798,
+  "excluded_groups_by_priority_reason": {
+    "poc_overlap": 286
+  },
+  "excluded_rows_by_priority_reason": {
+    "poc_overlap": 802
+  },
+  "group_max_rows": 148,
+  "group_rule": "registrable_domain_or_normalized_html_template_v1",
+  "groups_total": 8694,
+  "groups_with_both_labels": 7,
+  "held_out_attack_outcomes_opened": false,
+  "input_sha256": {
+    "config": "6ad992cdbde0c0db83743b06f69e6d7252cb09e1dd36a0db3cde341c54435a0c",
+    "intake_config": "5d7cf8acbba8f28e473ceea8c458ca945eee495fc4d249352c3083a83e9acd09",
+    "legit": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442",
+    "phish": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788",
+    "poc_html_zip": "12440e4f911fabf4ec2c712ae014cb43e638e9a6adc6c7c6a506a8a7df24fcf7",
+    "poc_matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602"
+  },
+  "model_scores_computed": false,
+  "partition_groups": {
+    "development": 1667,
+    "held_out": 1670,
+    "train": 5071
+  },
+  "partition_rows": {
+    "development": {
+      "legit": 1205,
+      "phish": 689
+    },
+    "excluded": {
+      "legit": 389,
+      "phish": 413
+    },
+    "held_out": {
+      "legit": 1236,
+      "phish": 728
+    },
+    "train": {
+      "legit": 3586,
+      "phish": 2502
+    }
+  },
+  "private_membership_sha256": "f4d006798898fe9fa6ec852354cf55dd30a0cc8e5c22dc41503086f69efb6232",
+  "rows_total": 10748,
+  "schema_version": 1,
+  "scope": "within-archive external validation; no temporal or source-independent claim",
+  "source_urls_requested": false,
+  "split_seed": "phish360-prospective-cohort-v1",
+  "split_thresholds": {
+    "development": 0.8,
+    "train": 0.6
+  }
+}
