@@ -1,0 +1,109 @@
+{
+  "attack_outcomes_computed": false,
+  "baseline_feature_parse_failures": 0,
+  "dataset": "Phish360",
+  "dataset_name_unique_counts_by_label": {
+    "legit": 1,
+    "phish": 1
+  },
+  "detector_trained": false,
+  "edit_sample_distinct_groups": 200,
+  "edit_sample_rows": 200,
+  "edits": {
+    "append_inert_image": {
+      "collateral_changed_total": 0,
+      "sampled": 200,
+      "target_changed": 200
+    },
+    "append_url_path_segment": {
+      "collateral_changed_total": 600,
+      "sampled": 200,
+      "target_changed": 200
+    },
+    "append_url_query_key": {
+      "collateral_changed_total": 600,
+      "sampled": 200,
+      "target_changed": 200
+    },
+    "replace_generic_title": {
+      "collateral_changed_total": 0,
+      "ineligible": 194,
+      "sampled": 200,
+      "target_changed": 6
+    }
+  },
+  "folder_prefix_sets_by_label": {
+    "legit": [
+      "L"
+    ],
+    "phish": [
+      "P"
+    ]
+  },
+  "held_out_rows_analyzed": 0,
+  "input_sha256": {
+    "cohort_aggregate": "02914959c35bd6797448a6e1e2c3c9d59f77fd7d737ae3361ffef41ee7762c55",
+    "config": "d88b771ae9066fbf701cc819e8efa3e8efae4b082b26878e5808a0483ab9d694",
+    "intake": "5d7cf8acbba8f28e473ceea8c458ca945eee495fc4d249352c3083a83e9acd09",
+    "legit": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442",
+    "membership": "2f838c1dda6742439f250775343cf09ace23bfc47bea4e2c92f6e235b9247301",
+    "phish": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788"
+  },
+  "near_duplicate_screen": {
+    "cross_partition_candidate_pairs": 1924,
+    "cross_partition_high_similarity_exact_visible_text_pairs": 0,
+    "cross_partition_high_similarity_group_pairs": 0,
+    "cross_partition_high_similarity_pairs": 0,
+    "cross_partition_high_similarity_same_label_pairs": 0,
+    "eligible_rows": 7338,
+    "ineligible_short_text_rows": 535,
+    "screen_is_exhaustive": false,
+    "skipped_large_lsh_buckets": 0,
+    "truncated_visible_text_rows": 92
+  },
+  "quality_by_partition_and_label": {
+    "development": {
+      "legit": {
+        "folder_prefix_label_match": 1177,
+        "html_bytes_median": 62281,
+        "html_bytes_p95": 304434,
+        "http": 697,
+        "https": 480,
+        "rows": 1177,
+        "ssl_metadata_agrees": 1177
+      },
+      "phish": {
+        "folder_prefix_label_match": 682,
+        "html_bytes_median": 17566.0,
+        "html_bytes_p95": 156847,
+        "http": 427,
+        "https": 255,
+        "rows": 682,
+        "ssl_metadata_agrees": 682
+      }
+    },
+    "train": {
+      "legit": {
+        "folder_prefix_label_match": 3616,
+        "html_bytes_median": 60979.0,
+        "html_bytes_p95": 328693,
+        "http": 2219,
+        "https": 1397,
+        "rows": 3616,
+        "ssl_metadata_agrees": 3616
+      },
+      "phish": {
+        "folder_prefix_label_match": 2398,
+        "html_bytes_median": 18374.0,
+        "html_bytes_p95": 164088,
+        "http": 1459,
+        "https": 939,
+        "rows": 2398,
+        "ssl_metadata_agrees": 2398
+      }
+    }
+  },
+  "schema_version": 1,
+  "scope": "train/development quality and development-only inert edit pilot",
+  "source_urls_requested": false
+}

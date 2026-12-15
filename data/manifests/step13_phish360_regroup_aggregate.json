@@ -1,0 +1,64 @@
+{
+  "content_screen_exhaustive": false,
+  "dataset": "Phish360 author-published class Parquet",
+  "exact_visible_text_new_component_links": 102,
+  "excluded_rows_by_priority_reason": {
+    "poc_overlap": 817
+  },
+  "group_max_rows": 148,
+  "group_rule": "step11_component_or_visible_text_exact_or_step12_high_similarity_v2",
+  "groups_total": 8542,
+  "groups_with_both_labels": 7,
+  "held_out_attack_outcomes_opened": false,
+  "high_similarity_new_component_links": 50,
+  "high_similarity_pairs_across_old_groups": 486,
+  "high_similarity_pairs_across_old_partitions": 175,
+  "input_sha256": {
+    "config": "beb2dc2603ce4ecadf0a4ed30b9fe438c0a4c8e6623ace6082e50f22128d08d0",
+    "intake": "5d7cf8acbba8f28e473ceea8c458ca945eee495fc4d249352c3083a83e9acd09",
+    "legit": "03be48554be83838c0117a2cc1a168a55726a4194bf13eafae9315b302fcf442",
+    "phish": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788",
+    "previous_aggregate": "ddd2631134d5a31daaae404401ce9e3e883a3008243ef05f108ffec48a5e0941",
+    "previous_membership": "f4d006798898fe9fa6ec852354cf55dd30a0cc8e5c22dc41503086f69efb6232"
+  },
+  "model_scores_computed": false,
+  "old_groups_total": 8694,
+  "partition_groups": {
+    "development": 1606,
+    "held_out": 1660,
+    "train": 4991
+  },
+  "partition_rows": {
+    "development": {
+      "legit": 1177,
+      "phish": 682
+    },
+    "excluded": {
+      "legit": 397,
+      "phish": 420
+    },
+    "held_out": {
+      "legit": 1226,
+      "phish": 832
+    },
+    "train": {
+      "legit": 3616,
+      "phish": 2398
+    }
+  },
+  "prior_excluded_rows": 802,
+  "private_membership_sha256": "2f838c1dda6742439f250775343cf09ace23bfc47bea4e2c92f6e235b9247301",
+  "rows_total": 10748,
+  "schema_version": 2,
+  "scope": "within-archive external validation; no temporal or source-independent claim",
+  "short_text_rows_not_screened": 696,
+  "similarity_candidate_pairs_across_old_groups": 10561,
+  "skipped_large_lsh_buckets": 0,
+  "source_urls_requested": false,
+  "split_seed": "phish360-prospective-cohort-v2",
+  "split_thresholds": {
+    "development": 0.8,
+    "train": 0.6
+  },
+  "truncated_visible_text_rows": 123
+}

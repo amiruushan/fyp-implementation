@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "membership_sha256": "2f838c1dda6742439f250775343cf09ace23bfc47bea4e2c92f6e235b9247301",
+  "source_split": ["train", "development"],
+  "edit_split": "development",
+  "sample_per_label": 100,
+  "sample_seed": "phish360-source-edit-pilot-v2",
+  "edits": ["append_url_path_segment", "append_url_query_key", "append_inert_image", "replace_generic_title"],
+  "near_duplicate_screen": {
+    "max_visible_chars": 100000,
+    "minimum_shingles": 20,
+    "shingle_tokens": 5,
+    "sketch_size": 256,
+    "max_bucket_rows": 100,
+    "maximum_hamming_distance": 3,
+    "minimum_sketch_jaccard": 0.9
+  }
+}
