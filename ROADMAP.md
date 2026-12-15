@@ -1,6 +1,6 @@
 # CompPhish implementation and final-paper roadmap
 
-Status: Steps 1–13 have been reviewed and merged through PR #15. The [Step 14 Phish360 detector pilot](docs/step-14-phish360-detector-training.md) is on a separate branch for review. Its reference and stronger-detector development point gates pass on the v2 grouped cohort. Source-edit attack headroom, a confirmatory freeze, held-out evaluation, and the final paper remain pending. Advance one step at a time after the researcher reviews the preceding step.
+Status: Steps 1–13 have been reviewed and merged through PR #15. [Step 14](docs/step-14-phish360-detector-training.md) trained the Phish360 detectors on development data and is under review in PR #16. The stacked [Step 15 development attack pilot](docs/step-15-phish360-development-attacks.md) failed its predeclared reachable-headroom gate: on the stronger detector, a trained binary-only attacker flipped 77/555 starts at five queries, while a model-selected cue flipped 76/555. The reserved held-out attack evaluation remains sealed. The research claim and final paper need revision before any new confirmatory design. Advance one step at a time after the researcher reviews the preceding step.
 
 **Research amendment:** Treat the original M-versus-first-available and later M-versus-random outcomes as frozen evidence about early-query priority in abstract vectors. The revised prospective question tests the additional query saving from a model-selected cue against a capable binary-only attacker on source-derived, dependency-checked edits, with all-start policy coverage. The redesign document defines the new comparison, development gates, and manuscript integrity checks. It does not claim a new experimental result or alter an exposed final set.
 
@@ -131,6 +131,14 @@ Status: the [Step 14 report](docs/step-14-phish360-detector-training.md) records
 - Carry the serialized local model hashes and private score/feature-cache hashes into the next development-only attack pilot.
 - Assess all-start cue coverage, capable trained binary-only comparator headroom, edit semantics, grouped uncertainty, and budget saturation before deciding whether a later held-out freeze is justified.
 - **Exit:** hash-pinned detector models, development operating points and strata, and a source-bias limitation report with no held-out outcome opened.
+
+### 15. Pilot source-edit attacks and decide whether to freeze
+
+Status: the [Step 15 report](docs/step-15-phish360-development-attacks.md) records matched train-profiled, development-only source edits for three Step 14 detectors. On the primary URL-character model, the model-selected cue has no positive five-query effect over a trained binary-only attacker (76/555 versus 77/555), and reachable headroom is 1.08 points against the predeclared 5-point minimum. The primary gate fails. No held-out attack outcome was opened.
+
+- Preserve the failed pilot and its frozen configuration, aggregate, paired arithmetic, and private trace hash without retuning the observed development set.
+- Keep held-out attack outcomes sealed under this protocol. Reframe the manuscript around the abstract-to-source gap, or design a genuinely new question and an unexposed evaluation plan before any later confirmation.
+- **Exit:** a reviewed no-go decision, reproducible aggregate, and accurate research-claim boundary.
 
 ## Operating rule for this project
 
