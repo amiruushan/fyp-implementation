@@ -1,0 +1,78 @@
+# Saved-evidence integrity audit (18 December 2026)
+
+**Scope.** Read-only verification of records available in `amiruushan/fyp-implementation` at `main` commit `fbe82288aa356793c98cdbd7b9c9ffeb699a9164`. GitHub tag `v1.0.0` resolves to the same commit. This report and its derived JSON were produced on an audit branch. No detector was queried, no model was trained, no random cue was assigned, no attack was run, and no reserved Phish360 held-out attack outcome was read. The manuscript and frozen outputs were left intact.
+
+## Evidence inventory and provenance
+
+The repository contains public source, configs, tests, manuscript, reports and aggregate JSON. Ignored `.runs` holds private Phish360 development membership, saved model scores, attack traces, run manifests, and raw third-party data. The audit reads membership metadata, saved development scores, and development attack traces only; it never prints row identifiers, URLs, HTML, or private outcomes. Raw Parquet, model binaries, and Step 14 feature cache are **not** loaded by this audit. The Step 15 run manifest ties the clean local trace to code commit `2e239a7d2d6bbf153bcf6aaf7ba37f953ede233f` and the public aggregate.
+
+No paired row outcomes, group membership, bootstrap input/output draws, frozen configs/hashes, or first-outcome-access logs for **either frozen CompPhish vector study** were found in the main tree or this repository's local `.runs`. The manuscript describes these studies, but their original observations cannot be reconstructed from the present artifacts. The audit did not inspect `amiruushan/fyp-poc`. Separate held-out Phish360 attack outcomes were neither requested nor searched; the available aggregates declare none were computed.
+
+| Manuscript result or gate | Owning public artifact (SHA-256) | Private input and status | Verification level |
+| --- | --- | --- | --- |
+| Original CompPhish vector M−S: 344/268, 299/237, +53.20/+13.71 and 97.5% CIs | `paper/manuscript.tex` `2ce86f8f0faf0da53fc16acca5393b7f86f5fbbc60768ad788e7eae008e864eb`; **no original result manifest in this repository** | Paired outcomes, membership, freeze, draw inputs/outputs and logs missing here | Manuscript arithmetic only |
+| Second vector M−R: 198/75, 218/72, +41.92/+6.88 and 97.5% CIs; 200-group and 8-point half-width gates | Same manuscript; **no second-study result manifest or frozen config in this repository** | Same records missing here | Manuscript arithmetic only; group count and intervals not independently replayable |
+| CompPhish implementation dataset/detector context | `step03_data_audit_aggregate.json` `f211f30a6bc7a844d6174c2bc810be846694b251345f92d86884f86a08004973`; `step05_detector_baselines_aggregate.json` `74a8ae36dc7d9e011cdea64eda1c33294afb83a2b0222d49a272721a8f2114fd` | Original raw archive and models not accessed | Aggregate only |
+| CompPhish source-edit development pilot and no-go gate | `step07_offline_source_attacks_aggregate.json` `3d10dab3069da550e2a47659ece42686297fb08d1b24b91126598a120c3e4731`; `step08_pilot_gate_aggregate.json` `650948c5a65dbfad6b006fc216fac190a4e27148306630af5c0d3ff1413826ad`; `step08_pilot_gate_v1.json` `7dc0669a38e192601fd89a4e0c5f616a74ae739dfbae67b8ae55d6d701acff17` | Ignored Step 7 trace available, SHA-256 `ef5a4fe565d8fc06318e7da3d16593d1d2826224fc742aa9c467355214f654b8`; Step 8's bootstrap draw stream not retained | Step 7 69,330 trace rows/pairs replayed by existing verifier; Step 8 headroom arithmetic aggregate only |
+| Phish360 group membership and split | `step13_phish360_regroup_aggregate.json` `02914959c35bd6797448a6e1e2c3c9d59f77fd7d737ae3361ffef41ee7762c55` | Ignored private membership SHA-256 `2f838c1dda6742439f250775343cf09ace23bfc47bea4e2c92f6e235b9247301` | Replayed counts and connected-group disjointness across train, development, held-out and excluded membership metadata |
+| Phish360 development detector 555/682, 23/1,177 | `step14_phish360_detector_training_aggregate.json` `42274920474a203b87f1009b6ee2f4ae85531054e1193d474a9d98cde08421d2` | Ignored saved **development** scores SHA-256 `14c0e9ce66a699da0665f2997413e4592bbacab2fac54a65ef836e7627816350` | Replayed saved-score threshold counts; training and feature extraction not rerun |
+| Phish360 paired attack, bootstrap and gate | `step15_phish360_dev_attacks_aggregate.json` `bcde03fe441d5124f7eaeb2876d57c1978a1868731270ab428e129f83b6e981b`; `phish360_dev_attacks_v1.json` `531c0155b8bbfc6484377834cc1ed6f662bfea1c18dd72bfe33442a1e7fa6dab` | Ignored development trace SHA-256 `ab0c1b53bf94c9a0e3e3389782ff73cf49f8a9e1ef76e513f74bc71dc43141c7`; run manifest `0eb39a8b87ca2dd5441415623042a1bc35cef640a9f526e972e42e89617435d9` | Independently replayed from saved observations in `audit-2026-12-18-phish360-derived.json`, SHA-256 `b655cbe9dc8dc3e1994a40dc2fe118478936a7cc3ccbe2028a9d313ccfd43f83` |
+| Step 17 representation diagnostic | `step17_phish360_representation_bridge_aggregate.json` `ca51426ea0ca5d2b2de1b53523dc67b69a97262303159dcf8d0c95b6745a9d10` | Ignored development bridge traces available but outside this gate audit | Not replayed here |
+
+All relative artifact names in this table live under `data/manifests/` or `configs/`, unless another prefix is shown. Local private paths and hashes identify evidence but confer no redistribution rights.
+
+## Replay results
+
+The new read-only verifier binds the public config, Step 13/14/15 aggregates, local membership, development score cache, Step 15 trace, and clean run manifest by SHA-256. It independently checks 10,748 membership rows and partition/group disjointness, 1,859 saved development scores, each initially positive phishing start, candidate equality across arms, binary verdict history, the initial verdict plus candidate-call query count, stop reason, complete arm pairing, all reported budgets (2, 3, 5, 10, 20), four-cell paired counts, cue fallback and source eligibility. The saved trace contains 35,610 rows = 1,187 model-specific starts × six arms × five budgets and 5,935 model/start/budget paired sets. It also checks that histories at shorter budgets are prefixes of the longer saved histories and that the 20-query V arm exhausts or flips every candidate.
+
+The **original Step 15 bootstrap** is replayed with connected groups as the resampling unit, retaining all rows in a selected group and their multiplicity. It uses `numpy.random.default_rng(20261216)`, 1,000 draws of G groups with replacement for each model, row-weighted paired differences, and NumPy's default linear quantiles at 0.025 and 0.975. Group insertion order follows the saved trace order. All saved endpoints match; no alternative interval was substituted. Training-profile query totals (3,010/3,005/3,009) are present only as aggregate counts, because per-profile binary histories were not retained in these inputs.
+
+| Phish360 model | Detected starts/groups | M cue/fallback | V/M flips at 5 | M-only/V-only at 5 | Reachable | Replayed M−V 95% interval, points | Headroom, points | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Logistic | 256/200 | 250/6 | 26/26 | 0/0 | 28 | [0, 0] | 0.78125 | Fail |
+| Boosting | 376/307 | 367/9 | 124/124 | 0/0 | 127 | [0, 0] | 0.79787 | Fail |
+| URL character + numeric (primary) | 555/451 | 521/34 | 77/76 | 0/1 | 83 | [−0.69574, 0] | 1.08108 | Fail |
+
+The primary 555 starts are the 555 saved-score positives among 682 development phishing rows; 127 were not initially detected. Its 34 uncued starts followed V exactly. No detected primary start lacked a source candidate. The five-query query totals, **including 555 initial verdicts per arm**, are 2,548 for V and 2,614 for M. The primary four cells are 76 both successful, 0 M-only, 1 V-only and 478 both failed. The point estimate is (76−77)/555 = −0.18018 points. Reachable headroom is (83−77)/555 = 1.08108 points. Group count (451 ≥ 200), cue coverage (521/555 ≥ 50%), and interval half-width (0.34787 ≤ 8 points) pass. The predeclared 5-point headroom check fails, so the conjunction fails. The other two models also fail only headroom. The available records support no filtering, denominator, arm-swap, duplicate-group, query-budget or gate-code error behind this result.
+
+The existing Step 7 verifier checked all 69,330 saved CompPhish source-edit trace rows and 11,555 model/start/budget paired sets without discrepancy. The Step 8 aggregate reports reachable-minus-V-at-five of 6/592 (1.01351 points), 14/762 (1.83727 points), and 3/957 (0.31348 points), below five points. The original Step 8 group bootstrap was not independently replayed here.
+
+For the vector studies, only **reported-number consistency** is possible from this repository. In the manuscript, original M-only/S-only discordances of 193/10 over 344 and 43/2 over 299 yield +53.1977 and +13.7124 points. The second study's M-only/R-only 85/2 over 198 and 18/3 over 218 yield +41.9192 and +6.8807 points. These checks do not verify eligibility, group identity, the original query histories, or either vector bootstrap. The reported second-study groups, **75 and 72 against 200**, fail the stated count floor. Its logistic reported interval [17.86, 55.56] has an 18.85-point half-width, above the eight-point target; boosting [0.46, 15.92] has a 7.73-point half-width, within that target. The 75/72 counts and CI endpoints cannot be independently derived or attributed to a code defect without the original records and implementation from that study.
+
+## Chronology and access limits
+
+Git history places the Phish360 content regroup at `f348b1c` (15 Dec 2026 09:31 +05:30), detector aggregate at `2a85f2a` (09:48), and attack config **and** aggregate together at `2e239a7` (10:07). The first local Step 15 run manifest records 04:30:50 UTC, the corrected run 04:35:08 UTC, and the clean replay 04:38:37 UTC. Thus the first development outcome predates the commit containing the attack config. The local manifests bind hashes and show a clean, identical later replay, but they do **not** independently establish that the Step 15 config was frozen before the first development outcome was accessed. No first-access record for either vector evaluation is available here. The repository cannot establish earlier training exposure or group disjointness in the vector studies. Phish360 Step 13 membership is disjoint across the recorded partitions, but the audit cannot rule out unrecorded earlier exposure to this dataset.
+
+The first Step 15 local run had a genuine **descriptive reporting bug**: `changed_feature_candidate_counts` contained sums of numeric feature changes, including negative and fractional values, instead of candidate occurrence counts. The first aggregate hash was `b51d703886bbd2a8ea2b61482551432c1579434b2ccac54dd2820f9296b1cd76`. The corrected and clean aggregate hash is `bcde03fe441d5124f7eaeb2876d57c1978a1868731270ab428e129f83b6e981b`; all three run manifests record the **same private trace hash** `ab0c1b53bf94c9a0e3e3389782ff73cf49f8a9e1ef76e513f74bc71dc43141c7`. Comparing local aggregates shows differences only in that descriptive field. The released aggregate and manuscript use the corrected run. This historical bug did **not** change a paired outcome, bootstrap, or gate. No new defect requiring changed manuscript numbers was found.
+
+The Step 13, Step 14 and Step 15 public aggregates declare zero held-out scoring or attack access, and the clean Step 15 trace matches development-only membership and saved development scores. This verifies the **audited input path**, not a universal claim that no other process ever read reserved outcomes; an independent access log would be needed for that stronger claim. No held-out outcome file was opened during this audit.
+
+## Reproduction commands
+
+From this repository root, with Python 3.14.5 and NumPy 2.4.4 (the clean run manifest also records macOS arm64, scikit-learn 1.8.0, scipy 1.17.1, pyarrow 23.0.1 and other packages), use authorized local private inputs:
+
+```sh
+python3 audit/verify_saved_phish360.py \
+  --config configs/phish360_dev_attacks_v1.json \
+  --aggregate data/manifests/step15_phish360_dev_attacks_aggregate.json \
+  --step13 data/manifests/step13_phish360_regroup_aggregate.json \
+  --step14 data/manifests/step14_phish360_detector_training_aggregate.json \
+  --membership .runs/step13-phish360-regroup-v2/private_membership.jsonl \
+  --scores .runs/step14-phish360-detectors-clean/private_development_scores.jsonl \
+  --traces .runs/step15-phish360-dev-attacks-clean/private_attack_traces.jsonl \
+  --run-manifest .runs/step15-phish360-dev-attacks-clean/run_manifest.json \
+  --output /private/tmp/fyp-saved-phish360-audit.json
+python3 -m unittest tests/test_saved_audit.py -v
+python3 paper/verify_step16_numbers.py
+shasum -a 256 /private/tmp/fyp-saved-phish360-audit.json
+```
+
+The exact public input and private evidence hashes appear above and in the derived JSON. The output is aggregate-only; it can be compared with committed `docs/audit-2026-12-18-phish360-derived.json` (SHA-256 `b655cbe9dc8dc3e1994a40dc2fe118478936a7cc3ccbe2028a9d313ccfd43f83`). This audit script performs no attack call, model prediction, bootstrap re-seeding for a new study, or held-out evaluation. The bootstrap call is a replay of the original saved-observation analysis.
+
+## DOI archive comparison and residual limits
+
+The user identified Zenodo implementation DOI [10.5281/zenodo.25243359](https://doi.org/10.5281/zenodo.25243359) and derived-data DOI [10.5281/zenodo.25244433](https://doi.org/10.5281/zenodo.25244433). Their record pages, API metadata and file inventories were **not retrievable from this environment** on 18 December 2026 (browser host unavailable; Zenodo/DOI web fetches and local DNS failed). Their archived commit, aggregate filenames, file hashes, access terms, and whether they include sufficient paired statistics therefore remain **unverified**. They must not be represented as containing the missing vector rows or as matching this repository merely because the DOI labels say “implementation” and “derived data.” By contrast, the accessible GitHub `v1.0.0` release tag and current `main` both resolve to `fbe82288aa356793c98cdbd7b9c9ffeb699a9164`; its release description says it includes public aggregate manifests and excludes raw archives, private traces and models. A future DOI comparison requires each Zenodo record's version, files/checksums and linked commit, compared byte-for-byte with the table above.
+
+An outsider with this GitHub release can inspect the implementation and frozen **Phish360 public aggregate arithmetic**, and run unit tests. They cannot replay paired rows, group resampling, source edits or model training from GitHub alone because private traces, raw third-party archives and models are absent. Whether either Zenodo DOI improves that replay is unresolved until its actual file inventory is inspected. If rights and privacy permit, a future **reviewed** supplement could contain nonidentifying per-group paired four-cell counts by budget, group sizes, query totals, eligibility/exclusion counts, the ordered bootstrap group input and the original seed/draw settings. Such statistics are proposed only; nothing was published in this task.
+
+The failed gates are genuine **within the saved Phish360 observations** and consistent with the manuscript's second-vector aggregates. Implementation edits cannot create 125/128 missing independent vector groups, restore the vector study's absent private evidence, increase the Phish360 finite-grammar headroom, prove an unrecorded freeze/access chronology, supply source-independent validation, or convert development results into held-out confirmation.

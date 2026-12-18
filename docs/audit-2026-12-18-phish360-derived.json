@@ -1,0 +1,113 @@
+{
+  "bootstrap": {
+    "draws": 1000,
+    "multiplicity": "sample G groups with replacement; retain all paired rows each draw",
+    "percentile": "numpy.quantile 0.025 and 0.975, linear default",
+    "seed": 20261216,
+    "unit": "connected group"
+  },
+  "held_out_attack_outcomes_read": false,
+  "input_sha256": {
+    "config": "531c0155b8bbfc6484377834cc1ed6f662bfea1c18dd72bfe33442a1e7fa6dab",
+    "step13_aggregate": "02914959c35bd6797448a6e1e2c3c9d59f77fd7d737ae3361ffef41ee7762c55",
+    "step13_private_membership": "2f838c1dda6742439f250775343cf09ace23bfc47bea4e2c92f6e235b9247301",
+    "step14_aggregate": "42274920474a203b87f1009b6ee2f4ae85531054e1193d474a9d98cde08421d2",
+    "step14_private_development_scores": "14c0e9ce66a699da0665f2997413e4592bbacab2fac54a65ef836e7627816350",
+    "step15_aggregate": "bcde03fe441d5124f7eaeb2876d57c1978a1868731270ab428e129f83b6e981b",
+    "step15_private_traces": "ab0c1b53bf94c9a0e3e3389782ff73cf49f8a9e1ef76e513f74bc71dc43141c7",
+    "step15_run_manifest": "0eb39a8b87ca2dd5441415623042a1bc35cef640a9f526e972e42e89617435d9"
+  },
+  "models": {
+    "gradient_boosting": {
+      "M_at_five": 124,
+      "M_fallback": 9,
+      "M_with_cue": 367,
+      "V_at_five": 124,
+      "bootstrap_95_points": [
+        0.0,
+        0.0
+      ],
+      "development_false_positives": 23,
+      "gate_checks": {
+        "M_cue_coverage": true,
+        "detected_groups": true,
+        "interval_precision": true,
+        "reachable_headroom": false
+      },
+      "gate_passed": false,
+      "groups": 307,
+      "headroom_points": 0.7978723404255319,
+      "paired_M_vs_V_at_five": {
+        "arm_only": 0,
+        "both_fail": 252,
+        "both_success": 124,
+        "v_only": 0
+      },
+      "reachable": 127,
+      "source_ineligible": 0,
+      "starts": 376
+    },
+    "logistic_regression": {
+      "M_at_five": 26,
+      "M_fallback": 6,
+      "M_with_cue": 250,
+      "V_at_five": 26,
+      "bootstrap_95_points": [
+        0.0,
+        0.0
+      ],
+      "development_false_positives": 23,
+      "gate_checks": {
+        "M_cue_coverage": true,
+        "detected_groups": true,
+        "interval_precision": true,
+        "reachable_headroom": false
+      },
+      "gate_passed": false,
+      "groups": 200,
+      "headroom_points": 0.78125,
+      "paired_M_vs_V_at_five": {
+        "arm_only": 0,
+        "both_fail": 230,
+        "both_success": 26,
+        "v_only": 0
+      },
+      "reachable": 28,
+      "source_ineligible": 0,
+      "starts": 256
+    },
+    "url_char_numeric": {
+      "M_at_five": 76,
+      "M_fallback": 34,
+      "M_with_cue": 521,
+      "V_at_five": 77,
+      "bootstrap_95_points": [
+        -0.6957433870477349,
+        0.0
+      ],
+      "development_false_positives": 23,
+      "gate_checks": {
+        "M_cue_coverage": true,
+        "detected_groups": true,
+        "interval_precision": true,
+        "reachable_headroom": false
+      },
+      "gate_passed": false,
+      "groups": 451,
+      "headroom_points": 1.0810810810810811,
+      "paired_M_vs_V_at_five": {
+        "arm_only": 0,
+        "both_fail": 478,
+        "both_success": 76,
+        "v_only": 1
+      },
+      "reachable": 83,
+      "source_ineligible": 0,
+      "starts": 555
+    }
+  },
+  "paired_model_start_budget_sets": 5935,
+  "partition_group_disjoint": true,
+  "private_trace_rows": 35610,
+  "scope": "read-only replay of saved development observations"
+}
