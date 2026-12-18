@@ -1,8 +1,8 @@
 # CompPhish FYP implementation
 
-This repository will hold the offline research implementation and final-paper artifacts for the CompPhish FYP. Work proceeds in reviewed steps. The source PoC and its frozen results are in [amiruushan/fyp-poc](https://github.com/amiruushan/fyp-poc); this repository does not replace or revise those results.
+This repository contains the offline research implementation and draft final-paper artifacts for the CompPhish FYP. The older PoC results are frozen historical reports; their original paired rows and bootstrap inputs are not present here. This repository does not replace or revise those results.
 
-Start with the [roadmap](ROADMAP.md) and the reports for [Step 1](docs/step-01-research-contract.md), [Step 2](docs/step-02-runtime.md), [Step 3](docs/step-03-data-audit.md), [Step 4](docs/step-04-feature-edit-audit.md), [Step 5](docs/step-05-detector-baselines.md), [Step 6](docs/step-06-cues-and-interfaces.md), [Step 7](docs/step-07-offline-source-attacks.md), the [Step 8 pilot and gate decision](docs/step-08-pilot-and-freeze-decision.md), the [independent-cohort feasibility follow-up](docs/step-08b-independent-cohort-feasibility.md), the [Step 9 manuscript audit](paper/STEP09_AUDIT.md), and the [Step 10 independent-cohort intake decision](docs/step-10-independent-cohort-intake.md). The current archive does not support a new confirmatory run. Method-validation and final attack outcomes remain unopened.
+For current status, read the [roadmap](ROADMAP.md), [Step 15 development attacks](docs/step-15-phish360-development-attacks.md), [Step 17 representation diagnostic](docs/step-17-phish360-representation-bridge.md), [saved-evidence audit](docs/audit-2026-12-18-saved-evidence.md), and [Step 18 bounded-cue development result](docs/step-18-bounded-cue-development-results.md). Step 18 remains exploratory and fails its reachable-headroom feasibility check. The reserved Phish360 held-out attack outcomes remain unopened.
 
 The Step 2 smoke command uses only inert synthetic records:
 

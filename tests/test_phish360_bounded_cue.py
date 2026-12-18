@@ -9,6 +9,7 @@ from compphish_impl.attacker_interface import fixed_prior, make_plan, run_binary
 from compphish_impl.phish360_bounded_cue import (
     BoundedCueError, choose_cue, load_config, wilson_upper,
 )
+from audit.verify_bounded_cue import verify
 
 
 class BoundedCueTests(unittest.TestCase):
@@ -76,6 +77,20 @@ class BoundedCueTests(unittest.TestCase):
                 path.write_text(json.dumps(changed), encoding="utf-8")
                 with self.assertRaises(BoundedCueError):
                     load_config(path)
+
+    def test_independent_checker_rejects_unpinned_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "aggregate.json"
+            path.write_text(json.dumps({
+                "held_out_rows_scored": 0,
+                "held_out_attack_outcomes_opened": False,
+                "input_sha256": {"config": "0" * 64},
+            }), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Provenance hash differs"):
+                verify(Path("configs/phish360_bounded_cue_development_v1.json"),
+                       path, Path(directory) / "missing_B_traces",
+                       Path(directory) / "missing_step15_traces",
+                       Path(directory) / "missing_membership")
 
 
 if __name__ == "__main__":
