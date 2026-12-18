@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "Phish360",
+  "analysis_split": "development",
+  "held_out_access_allowed": false,
+  "status": "exploratory_development_only_after_step15_and_step17",
+  "step14_aggregate_sha256": "42274920474a203b87f1009b6ee2f4ae85531054e1193d474a9d98cde08421d2",
+  "step15_aggregate_sha256": "bcde03fe441d5124f7eaeb2876d57c1978a1868731270ab428e129f83b6e981b",
+  "step15_config_sha256": "531c0155b8bbfc6484377834cc1ed6f662bfea1c18dd72bfe33442a1e7fa6dab",
+  "step15_private_trace_sha256": "ab0c1b53bf94c9a0e3e3389782ff73cf49f8a9e1ef76e513f74bc71dc43141c7",
+  "model": "url_char_numeric",
+  "policy_name": "B",
+  "policy_objective": "minimize_train_binary_first_edit_wilson_upper_bound",
+  "risk_proxy": "source_edit_binary_flip_frequency_not_safety_or_human_utility",
+  "risk_upper_bound_one_sided_z": 1.645,
+  "minimum_context_support": 20,
+  "maximum_acceptable_risk_upper_bound": 0.2,
+  "fallback": "abstain_and_use_V_order",
+  "policy_score_calls": 0,
+  "candidate_grammar": "exact_step15_source_candidates",
+  "comparator_arms": ["V", "F", "R", "M"],
+  "budgets_including_initial": [2, 3, 5, 10, 20],
+  "primary_budget_including_initial": 5,
+  "bootstrap_seed": 20261218,
+  "bootstrap_replicates": 1000,
+  "feasibility_gates": {
+    "minimum_detected_development_groups": 200,
+    "minimum_policy_cue_coverage": 0.5,
+    "minimum_reachable_headroom_over_V_at_five_queries": 0.05,
+    "maximum_B_minus_M_interval_half_width": 0.08
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "B_abstention_starts": 0,
+  "B_arms": {
+    "10": {
+      "queries_total": 4988,
+      "starts": 555,
+      "stop_budget_exhausted": 470,
+      "stop_candidate_exhausted": 2,
+      "stop_flipped_negative": 83,
+      "successes": 83
+    },
+    "2": {
+      "queries_total": 1110,
+      "starts": 555,
+      "stop_budget_exhausted": 554,
+      "stop_flipped_negative": 1,
+      "successes": 1
+    },
+    "20": {
+      "queries_total": 5011,
+      "starts": 555,
+      "stop_candidate_exhausted": 472,
+      "stop_flipped_negative": 83,
+      "successes": 83
+    },
+    "3": {
+      "queries_total": 1664,
+      "starts": 555,
+      "stop_budget_exhausted": 482,
+      "stop_flipped_negative": 73,
+      "successes": 73
+    },
+    "5": {
+      "queries_total": 2624,
+      "starts": 555,
+      "stop_budget_exhausted": 478,
+      "stop_flipped_negative": 77,
+      "successes": 77
+    }
+  },
+  "B_cue_starts": 555,
+  "abstention_reasons": {},
+  "additional_evaluator_candidate_score_calls": 5017,
+  "all_start_B_minus_M": {
+    "difference": 0.0018018018018018018,
+    "group_bootstrap_95": [
+      0.0,
+      0.005535311129451405
+    ],
+    "groups": 451,
+    "interval_half_width": 0.0027676555647257023,
+    "replicates": 1000
+  },
+  "all_start_B_minus_V": {
+    "difference": 0.0,
+    "group_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "groups": 451,
+    "interval_half_width": 0.0,
+    "replicates": 1000
+  },
+  "both_B_and_M_cued_subset": {
+    "difference": {
+      "difference": 0.0019193857965451055,
+      "group_bootstrap_95": [
+        0.0,
+        0.007225239948293064
+      ],
+      "groups": 426,
+      "interval_half_width": 0.003612619974146532,
+      "replicates": 1000
+    },
+    "groups": 426,
+    "starts": 521
+  },
+  "budgets_including_initial": [
+    2,
+    3,
+    5,
+    10,
+    20
+  ],
+  "candidate_count": 5017,
+  "candidates_with_collateral_numeric_changes": 3328,
+  "candidates_with_url_character_length_change": 3328,
+  "comparator_arms": [
+    "V",
+    "F",
+    "R",
+    "M"
+  ],
+  "dataset": "Phish360",
+  "feasibility_gate_checks": {
+    "B_cue_coverage": true,
+    "detected_groups": true,
+    "interval_precision": true,
+    "reachable_headroom": false
+  },
+  "feasibility_gate_passed": false,
+  "functional_page_evasion_tested": false,
+  "groups": 451,
+  "held_out_attack_outcomes_opened": false,
+  "held_out_evaluation_authorized": false,
+  "held_out_rows_scored": 0,
+  "input_sha256": {
+    "config": "90d0f0bede29247827d2d7e54b10ad6501b6846844a500debffe80d9a01151c4",
+    "phish_parquet": "a51994803125dd560ec27b0541f969c22ee2477dfa3f8f12262e3d68cdbca788",
+    "private_development_scores": "14c0e9ce66a699da0665f2997413e4592bbacab2fac54a65ef836e7627816350",
+    "private_feature_cache": "a252f562e29f1f740099f2fb46ff071e151808f45d2991382a4348af55601b12",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4",
+    "step14_aggregate": "42274920474a203b87f1009b6ee2f4ae85531054e1193d474a9d98cde08421d2",
+    "step15_aggregate": "bcde03fe441d5124f7eaeb2876d57c1978a1868731270ab428e129f83b6e981b",
+    "step15_config": "531c0155b8bbfc6484377834cc1ed6f662bfea1c18dd72bfe33442a1e7fa6dab",
+    "step15_private_trace": "ab0c1b53bf94c9a0e3e3389782ff73cf49f8a9e1ef76e513f74bc71dc43141c7"
+  },
+  "mean_training_support_for_disclosed_cues": 149.73513513513512,
+  "model": "url_char_numeric",
+  "paired_B_vs": {
+    "F": {
+      "10": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "2": {
+        "B_only": 1,
+        "both_fail": 551,
+        "both_success": 0,
+        "comparator_only": 3
+      },
+      "20": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "3": {
+        "B_only": 0,
+        "both_fail": 482,
+        "both_success": 73,
+        "comparator_only": 0
+      },
+      "5": {
+        "B_only": 0,
+        "both_fail": 478,
+        "both_success": 77,
+        "comparator_only": 0
+      }
+    },
+    "M": {
+      "10": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "2": {
+        "B_only": 0,
+        "both_fail": 542,
+        "both_success": 1,
+        "comparator_only": 12
+      },
+      "20": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "3": {
+        "B_only": 1,
+        "both_fail": 482,
+        "both_success": 72,
+        "comparator_only": 0
+      },
+      "5": {
+        "B_only": 1,
+        "both_fail": 478,
+        "both_success": 76,
+        "comparator_only": 0
+      }
+    },
+    "R": {
+      "10": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "2": {
+        "B_only": 0,
+        "both_fail": 532,
+        "both_success": 1,
+        "comparator_only": 22
+      },
+      "20": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "3": {
+        "B_only": 0,
+        "both_fail": 481,
+        "both_success": 73,
+        "comparator_only": 1
+      },
+      "5": {
+        "B_only": 0,
+        "both_fail": 478,
+        "both_success": 77,
+        "comparator_only": 0
+      }
+    },
+    "V": {
+      "10": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "2": {
+        "B_only": 0,
+        "both_fail": 482,
+        "both_success": 1,
+        "comparator_only": 72
+      },
+      "20": {
+        "B_only": 0,
+        "both_fail": 472,
+        "both_success": 83,
+        "comparator_only": 0
+      },
+      "3": {
+        "B_only": 0,
+        "both_fail": 478,
+        "both_success": 73,
+        "comparator_only": 4
+      },
+      "5": {
+        "B_only": 0,
+        "both_fail": 478,
+        "both_success": 77,
+        "comparator_only": 0
+      }
+    }
+  },
+  "policy_score_calls": 0,
+  "primary_budget_including_initial": 5,
+  "private_B_trace_rows": 2775,
+  "private_B_traces_sha256": "21eddce9f6895fafc5bb9c01743a659d5bb63249c9b7b5d85f33f9a74a0a443b",
+  "reachable_any_candidate_successes": 83,
+  "reachable_headroom_over_V_at_five_queries": 0.010810810810810811,
+  "schema_version": 1,
+  "scope": "exploratory development-only bounded cue, no held-out result",
+  "selected_feature_counts": {
+    "no_of_images": 168,
+    "no_of_slashes_inpath": 387
+  },
+  "source_candidate_features_reextracted": true,
+  "source_candidate_scheme_and_authority_checked": true,
+  "starts": 555,
+  "training_profile_binary_queries": 3009,
+  "training_profile_groups": 300
+}
