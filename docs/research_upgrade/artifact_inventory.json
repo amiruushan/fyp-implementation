@@ -1,0 +1,180 @@
+{
+  "entries": [
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "data/manifests/compphish_v4_splits.csv",
+      "public_release_approved": false,
+      "role": "original_partition_membership",
+      "sha256": "5213c671cc1f9c1ec0d990f19258a3dd38f6cff8bb6f46e059271a4d5f46ff2b"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "configs/experiment_protocol_v3.json",
+      "public_release_approved": false,
+      "role": "original_step11_protocol",
+      "sha256": "0b4da86f5a0acf0748e9aa2f71d3cab679e9e549700f421ba067ef2b44e71394"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "data/manifests/compphish_v4_final_freeze.json",
+      "public_release_approved": false,
+      "role": "original_step11_freeze",
+      "sha256": "d413e27a2057932731267f9e4e2afb6653ec01b4516b8474dd8e5a1bb745a97c"
+    },
+    {
+      "classification": "historical aggregate only",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "data/manifests/compphish_v4_final_results.json",
+      "public_release_approved": false,
+      "role": "original_step11_result",
+      "sha256": "804310d38346b958c2e1238c415537dcaf971bb07eb0af2c1e7c3f784a9bd20c"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": false,
+      "poc_relative_path": "data/processed/step11_final_selected_log.csv",
+      "public_release_approved": false,
+      "role": "original_step11_selected_observations",
+      "sha256": "94acd51c6bd9241356a16ec04fa35e73f109f64e02868d0e23513c21d29feec8"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "scripts/run_step11_final_evaluation.py",
+      "public_release_approved": false,
+      "role": "original_step11_runner",
+      "sha256": "6d9449699842052a08c6fcd2e5e07051a7d1542a533079c4b17c2a27453f3345"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": false,
+      "poc_relative_path": "data/processed/models/logistic_regression.joblib",
+      "public_release_approved": false,
+      "role": "original_step11_logistic_model",
+      "sha256": "ee047200a42cb23c00daa7cfab6f0234bb21e6ad7f4b0e8fd15eb2304ed961ab"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": false,
+      "poc_relative_path": "data/processed/models/gradient_boosting.joblib",
+      "public_release_approved": false,
+      "role": "original_step11_boosting_model",
+      "sha256": "662d8bf45b863604b20755154f656c6900135bbbd42de718a249b9a42e3c9995"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "data/manifests/compphish_v4_random_cue_splits.csv",
+      "public_release_approved": false,
+      "role": "random_cue_partition_membership",
+      "sha256": "d310780933300a6e39af8b644a06802499d159df84ce618b83087efa330f931b"
+    },
+    {
+      "classification": "original artifact with incomplete provenance",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "configs/random_cue_evaluation_frozen_v2.json",
+      "public_release_approved": false,
+      "role": "random_cue_protocol",
+      "sha256": "c0276e3ac38c58c396cd8034f3c1c29c5e8954909676eec56172133ce2632f04"
+    },
+    {
+      "classification": "original artifact with incomplete provenance",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "data/manifests/compphish_v4_random_cue_freeze.json",
+      "public_release_approved": false,
+      "role": "random_cue_freeze",
+      "sha256": "034ac0224c49fbe25b90bcf72e6e99bfe6ece4d048c0e918399065e65ab527f6"
+    },
+    {
+      "classification": "historical aggregate only",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "data/manifests/compphish_v4_random_cue_final_results.json",
+      "public_release_approved": false,
+      "role": "random_cue_result",
+      "sha256": "1c3f827058ca7060efa9bfb5ff7965a3cdac7a0f3a5e51aa8414d714e62854e9"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": true,
+      "poc_relative_path": "scripts/run_random_cue_final_evaluation.py",
+      "public_release_approved": false,
+      "role": "random_cue_runner",
+      "sha256": "538be7449a13e8cba3ec598d3365002d31542a27ae35c69541a98156c05c9e56"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": false,
+      "poc_relative_path": "data/processed/random_cue_models/logistic_regression.joblib",
+      "public_release_approved": false,
+      "role": "random_cue_logistic_model",
+      "sha256": "811017b1cd2410a3f3846f7ca35ecb0d19cba6289c9948b49f3ac0a499ba0fcb"
+    },
+    {
+      "classification": "original verified artifact",
+      "exists_locally": true,
+      "git_tracked": false,
+      "poc_relative_path": "data/processed/random_cue_models/gradient_boosting.joblib",
+      "public_release_approved": false,
+      "role": "random_cue_boosting_model",
+      "sha256": "e0d1b6d521ec93cefc3293296b508d8f102c8a10c1455793d5a905f3b14e0a4b"
+    },
+    {
+      "classification": "missing or unavailable",
+      "exists_locally": false,
+      "git_tracked": null,
+      "poc_relative_path": null,
+      "public_release_approved": false,
+      "role": "random_cue_paired_observations",
+      "sha256": null
+    },
+    {
+      "classification": "missing or unavailable",
+      "exists_locally": false,
+      "git_tracked": null,
+      "poc_relative_path": null,
+      "public_release_approved": false,
+      "role": "original_step11_candidate_query_histories",
+      "sha256": null
+    },
+    {
+      "classification": "missing or unavailable",
+      "exists_locally": false,
+      "git_tracked": null,
+      "poc_relative_path": null,
+      "public_release_approved": false,
+      "role": "original_bootstrap_draw_outputs",
+      "sha256": null
+    },
+    {
+      "classification": "missing or unavailable",
+      "exists_locally": false,
+      "git_tracked": null,
+      "poc_relative_path": null,
+      "public_release_approved": false,
+      "role": "first_outcome_access_logs_for_both_studies",
+      "sha256": null
+    }
+  ],
+  "generated_on": "2026-12-20",
+  "inventory_is_derived_now_not_historical_freeze": true,
+  "schema_version": 1,
+  "source_checkout_head": "cb196581f9b6732bd447b703eb50a665aa7ead62",
+  "source_repository": "amiruushan/fyp-poc (read-only)"
+}
