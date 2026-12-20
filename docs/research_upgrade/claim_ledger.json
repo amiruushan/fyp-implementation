@@ -50,6 +50,15 @@
       "limit": "Matched group counts and grouped intervals cannot be independently replayed; 200-group gate failed for both, logistic precision gate failed"
     },
     {
+      "id": "random_cue_grouped_intervals",
+      "cohort": "CompPhish v4 distinct same-archive group holdout",
+      "status": "NOT REPRODUCIBLE WITH AVAILABLE ARTIFACTS",
+      "scope": "Original 97.5% connected-group intervals [17.86, 55.56] and [0.46, 15.92] points",
+      "owning_artifact": "fyp-poc:data/manifests/compphish_v4_random_cue_final_results.json",
+      "owning_sha256": "1c3f827058ca7060efa9bfb5ff7965a3cdac7a0f3a5e51aa8414d714e62854e9",
+      "limit": "No original matched paired rows and connected-group IDs or saved draw inputs"
+    },
+    {
       "id": "phish360_step15_primary_development",
       "cohort": "Phish360 development groups",
       "status": "VERIFIED",
@@ -67,6 +76,15 @@
       "owning_artifact": "data/manifests/step18_phish360_bounded_cue_development_aggregate.json",
       "owning_sha256": "0125207ddbea67c4ce4c2e5f83b8bb1c2377b0b25cb82361cb8dc56717f2a383",
       "limit": "Exploratory development reuse; not independent confirmation"
+    },
+    {
+      "id": "phish360_step17_representation_diagnostic",
+      "cohort": "Outcome-exposed Phish360 development candidates",
+      "status": "AGGREGATE-ONLY VERIFIED",
+      "scope": "Recorded representation-specific candidate flip counts",
+      "owning_artifact": "data/manifests/step17_phish360_representation_bridge_aggregate.json",
+      "owning_sha256": "ca51426ea0ca5d2b2de1b53523dc67b69a97262303159dcf8d0c95b6745a9d10",
+      "limit": "Private bridge traces were not replayed in this upgrade; cannot establish causal transfer from vector results"
     },
     {
       "id": "original_vector_first_access_chronology",
@@ -89,5 +107,12 @@
       "scope": "Independent source-level confirmation of disclosure effect",
       "limit": "Dataset, rights, protocol approval and prospective freeze pending"
     }
+  ],
+  "assessment_dimensions": [
+    {"name": "factual_correctness", "status": "PARTIALLY VERIFIED", "evidence": "Registered source re-extraction and later source-fact checks; original Step 11 selected log lacks source text"},
+    {"name": "local_model_support", "status": "PARTIALLY VERIFIED", "evidence": "Historical selection code and saved cue identities; per-row diagnostic scores not retained"},
+    {"name": "conditional_security_evidence", "status": "PARTIALLY VERIFIED", "evidence": "Step 11 five-query paired replay; M-R aggregate only; separate Phish360 development no-go"},
+    {"name": "source_realizability", "status": "PARTIALLY VERIFIED", "evidence": "Later inert source edits and re-extraction; no functioning-page validation"},
+    {"name": "recipient_usefulness", "status": "NOT EVALUATED", "evidence": "No human recipient outcomes"}
   ]
 }

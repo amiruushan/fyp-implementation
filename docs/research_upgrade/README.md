@@ -12,6 +12,7 @@ This is a **versioned documentation and read-only verification package**, not a 
 | `statistical_adequacy.md` | Original and development gates with their distinct denominators |
 | `evidence_assessment_methodology.md`, `claim_ledger.json`, `claim_validation_checklist.md` | Claim-specific evidence boundaries |
 | `quality_assurance.md`, `manuscript_recommendations.md` | Executed checks and evidence-backed later paper edits |
+| `final_status.md` | Phase classifications, corrective-action table and strict present assessment |
 | `audit/verify_original_vector_saved.py`, `tests/test_original_vector_saved.py` | Read-only verifier and integrity tests, located at repository root |
 
 ## Exact local check
