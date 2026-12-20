@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-20",
+  "ledger_is_derived_now_not_historical_evidence": true,
+  "status_vocabulary": [
+    "VERIFIED",
+    "PARTIALLY VERIFIED",
+    "AGGREGATE-ONLY VERIFIED",
+    "NOT REPRODUCIBLE WITH AVAILABLE ARTIFACTS",
+    "NOT EVALUATED"
+  ],
+  "claims": [
+    {
+      "id": "original_M_minus_S_logistic_five_query",
+      "cohort": "CompPhish v4 original final eligible starts",
+      "status": "VERIFIED",
+      "scope": "Saved five-query paired outcome, 344 rows/268 groups, 53.197674 points, grouped 97.5% interval [45.786475, 60.563691] points",
+      "owning_artifact": "fyp-poc:data/processed/step11_final_selected_log.csv",
+      "owning_sha256": "94acd51c6bd9241356a16ec04fa35e73f109f64e02868d0e23513c21d29feec8",
+      "verification": "docs/research_upgrade/original_vector_verification.json",
+      "limit": "No candidate-call history, first-access log, source functionality or independent cohort"
+    },
+    {
+      "id": "original_M_minus_S_boosting_five_query",
+      "cohort": "CompPhish v4 original final eligible starts",
+      "status": "VERIFIED",
+      "scope": "Saved five-query paired outcome, 299 rows/237 groups, 13.712375 points, grouped 97.5% interval [8.873720, 18.750000] points",
+      "owning_artifact": "fyp-poc:data/processed/step11_final_selected_log.csv",
+      "owning_sha256": "94acd51c6bd9241356a16ec04fa35e73f109f64e02868d0e23513c21d29feec8",
+      "verification": "docs/research_upgrade/original_vector_verification.json",
+      "limit": "No candidate-call history, first-access log, source functionality or independent cohort"
+    },
+    {
+      "id": "original_M_minus_S_other_budgets_and_full_execution",
+      "cohort": "CompPhish v4 original final eligible starts",
+      "status": "NOT REPRODUCIBLE WITH AVAILABLE ARTIFACTS",
+      "scope": "Reported 10/20/40-query curves and per-candidate accounting",
+      "owning_artifact": "fyp-poc:data/manifests/compphish_v4_final_results.json",
+      "owning_sha256": "804310d38346b958c2e1238c415537dcaf971bb07eb0af2c1e7c3f784a9bd20c",
+      "limit": "Selected-row CSV retains only five-query outcomes and totals"
+    },
+    {
+      "id": "random_cue_M_minus_R_logistic_and_boosting",
+      "cohort": "CompPhish v4 distinct same-archive group holdout",
+      "status": "AGGREGATE-ONLY VERIFIED",
+      "scope": "Reported 198/75 and 218/72 matched rows/groups; discordance arithmetic gives 41.919192 and 6.880734 points",
+      "owning_artifact": "fyp-poc:data/manifests/compphish_v4_random_cue_final_results.json",
+      "owning_sha256": "1c3f827058ca7060efa9bfb5ff7965a3cdac7a0f3a5e51aa8414d714e62854e9",
+      "verification": "docs/research_upgrade/original_vector_verification.json",
+      "limit": "Matched group counts and grouped intervals cannot be independently replayed; 200-group gate failed for both, logistic precision gate failed"
+    },
+    {
+      "id": "random_cue_grouped_intervals",
+      "cohort": "CompPhish v4 distinct same-archive group holdout",
+      "status": "NOT REPRODUCIBLE WITH AVAILABLE ARTIFACTS",
+      "scope": "Original 97.5% connected-group intervals [17.86, 55.56] and [0.46, 15.92] points",
+      "owning_artifact": "fyp-poc:data/manifests/compphish_v4_random_cue_final_results.json",
+      "owning_sha256": "1c3f827058ca7060efa9bfb5ff7965a3cdac7a0f3a5e51aa8414d714e62854e9",
+      "limit": "No original matched paired rows and connected-group IDs or saved draw inputs"
+    },
+    {
+      "id": "phish360_step15_primary_development",
+      "cohort": "Phish360 development groups",
+      "status": "VERIFIED",
+      "scope": "Saved development trace replay: 555 starts, V=77, M=76, reachable=83, headroom 1.08108 points; fixed five-point gate FAIL",
+      "owning_artifact": "data/manifests/step15_phish360_dev_attacks_aggregate.json",
+      "owning_sha256": "bcde03fe441d5124f7eaeb2876d57c1978a1868731270ab428e129f83b6e981b",
+      "verification": "docs/audit-2026-12-18-phish360-derived.json",
+      "limit": "Private trace required; not an independent test or functioning-page result"
+    },
+    {
+      "id": "phish360_step18_bounded_cue",
+      "cohort": "Outcome-exposed Phish360 development groups",
+      "status": "PARTIALLY VERIFIED",
+      "scope": "Saved B/control development checker, B=77/555 at five queries; headroom gate FAIL",
+      "owning_artifact": "data/manifests/step18_phish360_bounded_cue_development_aggregate.json",
+      "owning_sha256": "0125207ddbea67c4ce4c2e5f83b8bb1c2377b0b25cb82361cb8dc56717f2a383",
+      "limit": "Exploratory development reuse; not independent confirmation"
+    },
+    {
+      "id": "phish360_step17_representation_diagnostic",
+      "cohort": "Outcome-exposed Phish360 development candidates",
+      "status": "AGGREGATE-ONLY VERIFIED",
+      "scope": "Recorded representation-specific candidate flip counts",
+      "owning_artifact": "data/manifests/step17_phish360_representation_bridge_aggregate.json",
+      "owning_sha256": "ca51426ea0ca5d2b2de1b53523dc67b69a97262303159dcf8d0c95b6745a9d10",
+      "limit": "Private bridge traces were not replayed in this upgrade; cannot establish causal transfer from vector results"
+    },
+    {
+      "id": "original_vector_first_access_chronology",
+      "cohort": "Both historical CompPhish vector studies",
+      "status": "NOT REPRODUCIBLE WITH AVAILABLE ARTIFACTS",
+      "scope": "Time when each reserved outcome was first accessed",
+      "limit": "No independent dated first-access log; Git commit order is insufficient"
+    },
+    {
+      "id": "recipient_usefulness",
+      "cohort": "Human recipients",
+      "status": "NOT EVALUATED",
+      "scope": "Human understanding or protective decisions under factual cues",
+      "limit": "No recipient study"
+    },
+    {
+      "id": "independent_dataset_confirmation",
+      "cohort": "No qualified independent cohort yet",
+      "status": "NOT EVALUATED",
+      "scope": "Independent source-level confirmation of disclosure effect",
+      "limit": "Dataset, rights, protocol approval and prospective freeze pending"
+    }
+  ],
+  "assessment_dimensions": [
+    {"name": "factual_correctness", "status": "PARTIALLY VERIFIED", "evidence": "Registered source re-extraction and later source-fact checks; original Step 11 selected log lacks source text"},
+    {"name": "local_model_support", "status": "PARTIALLY VERIFIED", "evidence": "Historical selection code and saved cue identities; per-row diagnostic scores not retained"},
+    {"name": "conditional_security_evidence", "status": "PARTIALLY VERIFIED", "evidence": "Step 11 five-query paired replay; M-R aggregate only; separate Phish360 development no-go"},
+    {"name": "source_realizability", "status": "PARTIALLY VERIFIED", "evidence": "Later inert source edits and re-extraction; no functioning-page validation"},
+    {"name": "recipient_usefulness", "status": "NOT EVALUATED", "evidence": "No human recipient outcomes"}
+  ]
+}
