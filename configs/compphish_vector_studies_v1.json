@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish v4",
+  "status": "implementation_rerun_on_previously_opened_partitions_not_new_confirmation",
+  "input_sha256": {
+    "newer_split": "d310780933300a6e39af8b644a06802499d159df84ce618b83087efa330f931b"
+  },
+  "features": [
+    {"name": "url_length", "family": "url_structure", "kind": "integer"},
+    {"name": "no_of_slashes_inpath", "family": "url_structure", "kind": "integer"},
+    {"name": "num_query_params", "family": "url_structure", "kind": "integer"},
+    {"name": "numeric_proportion", "family": "url_lexical", "kind": "real"},
+    {"name": "hostname_digit_ratio", "family": "url_lexical", "kind": "real"},
+    {"name": "url_entropy", "family": "url_lexical", "kind": "real"},
+    {"name": "has_embedded_url", "family": "url_lexical", "kind": "binary"},
+    {"name": "uses_https", "family": "url_structure", "kind": "binary"},
+    {"name": "no_of_forms", "family": "html_structure", "kind": "integer"},
+    {"name": "no_of_images", "family": "html_structure", "kind": "integer"},
+    {"name": "has_missing_title", "family": "html_content", "kind": "binary"},
+    {"name": "has_inline_event_handlers", "family": "html_structure", "kind": "binary"}
+  ],
+  "candidate_grammar": {
+    "numeric_quantiles": [0.05, 0.95],
+    "integer_rounding": "inward",
+    "binary": "toggle",
+    "value_order": "low_then_high",
+    "base": "original_vector",
+    "order": "fewer_coordinates_first_then_cue_first_registry_combinations"
+  },
+  "minimum_positive_score_reduction": 1e-12,
+  "changed_coordinate_caps": [1, 2, 3, 4, 5],
+  "total_query_caps_including_initial": [5, 10, 20, 40],
+  "primary_cell": {"changed_coordinates": 1, "total_queries": 5},
+  "bootstrap": {"unit": "connected_group", "replicates": 10000, "quantiles": [0.0125, 0.9875]},
+  "studies": {
+    "first_available": {
+      "split": "original",
+      "models": "step05",
+      "arms": ["V", "S", "M"],
+      "primary_contrast": ["M", "S"],
+      "family_seed": 20261123,
+      "bootstrap_seeds": {"logistic_regression": 20261123, "gradient_boosting": 20261124},
+      "expected_rows": {"train": 9214, "development": 2303, "evaluation": 2303}
+    },
+    "random_distinct": {
+      "split": "newer",
+      "models": "refit",
+      "arms": ["F", "R", "M"],
+      "primary_contrast": ["M", "R"],
+      "family_seed": 20261124,
+      "random_cue_seed": 20261124,
+      "bootstrap_seeds": {"logistic_regression": 20261123, "gradient_boosting": 20261123},
+      "expected_rows": {"train": 8108, "development": 5405, "evaluation": 1842},
+      "refit": {
+        "seed": 20261121,
+        "development_fpr_target": 0.02,
+        "logistic_regression": {"C": 10.0},
+        "gradient_boosting": {"max_depth": 3, "n_estimators": 200}
+      },
+      "adequacy": {"minimum_matched_groups": 200, "maximum_half_width_points": 8.0}
+    }
+  }
+}

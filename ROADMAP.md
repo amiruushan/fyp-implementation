@@ -156,6 +156,14 @@ Status: the [Step 17 report](docs/step-17-phish360-representation-bridge.md) com
 - Keep the reserved held-out attack partition sealed. Use the bridge to refine the working paper's mechanism discussion, then finish author verification and PDF production.
 - **Exit:** a hash-pinned development-only mechanism report, exact source replay, and explicit limits on the causal interpretation.
 
+### 19. Rerun the two CompPhish vector studies in this repository
+
+Status: code, tests and a [protocol](docs/step-19-compphish-vector-studies-protocol.md) are written. The studies have not been run on the dataset. The run needs the author's approval.
+
+- Rebuild the matched M-S and M-R comparisons from the paper's description, with declared choices wherever the paper gives no exact rule.
+- Treat the output as a rerun on partitions that were already opened. It is not a new confirmation.
+- **Exit:** a verified aggregate whose numbers are reported whatever their size or direction.
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.
