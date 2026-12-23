@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "dataset": "CompPhish v4",
+  "status": "exploratory_on_previously_opened_partitions",
+  "attacker_learns_on": "original development partition",
+  "evaluated_on": "original final partition",
+  "learning_pages": 300,
+  "learning_draws": 20,
+  "learning_seed": 20261224,
+  "training_curve": [25, 50, 100, 200, 300],
+  "random_cue_draws": 100,
+  "random_cue_seed": 20261225,
+  "primary_queries": 5,
+  "query_budgets": [2, 3, 5, 10, 20],
+  "margin_points": 5.0,
+  "minimum_groups": 200,
+  "bootstrap": {"unit": "connected_group", "replicates": 10000, "seed": 20261226},
+  "explanations": {"shap_background_rows": 100, "shap_background_seed": 20261227,
+                   "lime_samples": 5000, "lime_seed": 20261228},
+  "figa": {"forest_seed": 20261229,
+           "published_form": {"features": [1, 2, 4, 8], "epsilons": [0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0],
+                              "submissions": 4}},
+  "experiments": {
+    "A": {"interval_level": 0.975, "main": "trained_cue_gain", "second": "drop_in_gain"},
+    "B": {"interval_level": 0.9875, "main_detector": "gradient_boosting",
+          "contrasts": [["one_cue", "random_cue"], ["top_three", "one_cue"],
+                        ["shap_three", "one_cue"], ["lime_three", "one_cue"]]}
+  }
+}

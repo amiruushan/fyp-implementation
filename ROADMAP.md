@@ -164,6 +164,14 @@ Status: run once under a [protocol](docs/step-19-compphish-vector-studies-protoc
 - Treat the output as a rerun on partitions that were already opened. It is not a new confirmation.
 - **Exit:** a verified aggregate whose numbers are reported whatever their size or direction.
 
+### 20. Test explanations against a verdict-trained attacker, on feature vectors
+
+Status: [protocol](docs/step-20-cue-aware-vector-protocol.md) committed before any run on the dataset.
+
+- Compare trained and untrained attackers with and without the cue, add FIGA, and compare explanation types.
+- Treat every result as exploratory, because both partitions were already opened.
+- **Exit:** a verified aggregate, reported whatever its size or direction.
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.
