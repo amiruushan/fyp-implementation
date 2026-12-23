@@ -158,7 +158,7 @@ Status: the [Step 17 report](docs/step-17-phish360-representation-bridge.md) com
 
 ### 19. Rerun the two CompPhish vector studies in this repository
 
-Status: code, tests and a [protocol](docs/step-19-compphish-vector-studies-protocol.md) are written. The studies have not been run on the dataset. The run needs the author's approval.
+Status: run once under a [protocol](docs/step-19-compphish-vector-studies-protocol.md) committed beforehand; see the [results](docs/step-19-compphish-vector-studies-results.md). M-S is +46.13 (logistic) and +9.57 (boosting) points. M-R is +30.18 and +1.94 points; the boosting interval includes zero, and both M-R comparisons fail the 200-group check.
 
 - Rebuild the matched M-S and M-R comparisons from the paper's description, with declared choices wherever the paper gives no exact rule.
 - Treat the output as a rerun on partitions that were already opened. It is not a new confirmation.
