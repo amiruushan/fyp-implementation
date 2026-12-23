@@ -188,6 +188,13 @@ Status: **run once, main comparison not usable.** See the [protocol](docs/step-2
 - Use a hardened detector as the main one, and evaluate only if a perfect hint could save at least 20%.
 - **Exit:** one reported exploratory result, or a reported stop at the design stage. Phish360 is not used.
 
+### 23. Repeat the verdict-cost comparison with equal rules
+
+Status: [protocol](docs/step-23-verdict-cost-followup-protocol.md) committed before the run. This is a post hoc analysis on the Step 22 pages.
+
+- Give every attacker the same query limit, learning weight and number of pages, and compare real cues with random cues.
+- **Exit:** one reported post hoc result, with no further correction.
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.

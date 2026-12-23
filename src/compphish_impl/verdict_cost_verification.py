@@ -89,3 +89,37 @@ def verify_campaigns(config: dict, aggregate: dict, traces: list[dict]) -> dict:
                  and np.allclose([low, high], result["interval_percent"], atol=1e-9)
                  and label == result["label"], "Saving, interval or label mismatch")
     return {"replayed_campaigns": replayed, "recounted_savings": len(traces)}
+
+
+def verify_followup(config: dict, aggregate: dict, trace: dict) -> dict:
+    """Replay every saved Step 23 campaign, then recount costs, savings, intervals and labels."""
+    reported, costs, replayed = aggregate["detectors"][config["main_detector"]], {}, 0
+    _require(all(len(order) == config["pages_per_campaign"] for order in trace["page_orders"]),
+             "Campaigns differ in length")
+    for name, arm in trace["arms"].items():
+        use = reported["arms"][name]["use"]
+        _require(use["page_limit"] == config["page_query_limit"] and use["strength"] == reported["learning_strength"],
+                 "Attackers have different limits or learning weights")
+        for i, page_order in enumerate(trace["page_orders"]):
+            _require(len({trace["groups"][page] for page in page_order}) == len(page_order),
+                     "A group appears twice in one campaign")
+            verdicts, flips, _ = replay_campaign(trace, arm["views"][i % len(arm["views"])], page_order, use,
+                                                 len(page_order) + 1)
+            _require((verdicts, flips) == (arm["verdicts"][i], arm["flipped"][i]), f"Campaign differs for {name}")
+            replayed += 1
+        costs[name] = sum(arm["verdicts"]) / sum(arm["flipped"])
+        _require(math.isclose(costs[name], reported["arms"][name]["verdicts_per_flip"], rel_tol=1e-12),
+                 f"Cost mismatch for {name}")
+    _require(len(trace["resampled"]) == config["bootstrap"]["replicates"], "Missing resamples")
+    tail, margin = (1 - config["interval_level"]) / 2, config["margin_percent"]
+    for name, result in reported["contrasts"].items():
+        one, other = name.split("_against_")
+        estimate = 100 * (1 - costs[one] / costs[other])
+        low, high = np.quantile([100 * (1 - row[one] / row[other]) for row in trace["resampled"]], [tail, 1 - tail])
+        label = ("no_material_effect" if max(abs(low), abs(high)) < margin else
+                 "positive" if low > 0 and estimate >= margin else
+                 "negative" if high < 0 and estimate <= -margin else "unclear")
+        _require(math.isclose(estimate, result["saving_percent"], abs_tol=1e-9)
+                 and np.allclose([low, high], result["interval_percent"], atol=1e-9)
+                 and label == result["label"], "Saving, interval or label mismatch")
+    return {"replayed_campaigns": replayed, "recounted_savings": len(reported["contrasts"])}
