@@ -180,6 +180,14 @@ Status: **stopped at the design stage.** See the [protocol](docs/step-21-phish36
 - Use the development partition once, and only if the learning pages show at least 10 points of room.
 - **Exit:** one reported development result, or a reported stop at the design stage. The held-out partition stays closed.
 
+### 22. Count every verdict an attacker uses
+
+Status: [protocol](docs/step-22-verdict-cost-protocol.md) committed before any run on the dataset.
+
+- Let the attacker learn while it attacks, and measure the share of verdicts that one cue saves.
+- Use a hardened detector as the main one, and evaluate only if a perfect hint could save at least 20%.
+- **Exit:** one reported exploratory result, or a reported stop at the design stage. Phish360 is not used.
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.
