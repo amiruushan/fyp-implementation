@@ -172,6 +172,14 @@ Status: [protocol](docs/step-20-cue-aware-vector-protocol.md) committed before a
 - Treat every result as exploratory, because both partitions were already opened.
 - **Exit:** a verified aggregate, reported whatever its size or direction.
 
+### 21. Repeat the test on edited Phish360 source
+
+Status: [protocol](docs/step-21-phish360-cue-aware-source-protocol.md) committed before any run on the dataset.
+
+- Refit the detectors on three quarters of the training groups and let the attacker learn on the rest.
+- Use the development partition once, and only if the learning pages show at least 10 points of room.
+- **Exit:** one reported development result, or a reported stop at the design stage. The held-out partition stays closed.
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.

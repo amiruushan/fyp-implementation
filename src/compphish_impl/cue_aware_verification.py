@@ -106,3 +106,28 @@ def verify_vector_run(config: dict, aggregate: dict, pages: list[dict], orders: 
                            config["bootstrap"]["replicates"], config["margin_points"])
         contrasts += len(checks)
     return {"replayed_query_orders": sum(len(row["tried"]) for row in orders), "recounted_contrasts": contrasts}
+
+
+def verify_source_run(config: dict, aggregate: dict, pages: list[dict], orders: list[dict]) -> dict:
+    budgets, budget = config["query_budgets"], config["primary_queries"]
+    contrasts = 0
+    for model, reported in aggregate["detectors"].items():
+        mine = [page for page in pages if page["model"] == model]
+        _require(len(mine) == reported["detected"]["evaluated_pages"], "Page count mismatch")
+        queries = recount(mine, [row for row in orders if row["model"] == model], max(budgets))
+        check_arms(reported["arms"], queries, budgets)
+        rates = {arm: page_rates(runs, budget) for arm, runs in queries.items()}
+        _require(all((run[i] == 2) == bool(page["flips"]) for run in queries["perfect_hint"]
+                     for i, page in enumerate(mine)), "The perfect hint missed a reachable page")
+        room = difference(rates["perfect_hint"], rates["trained_none"])
+        _require(math.isclose(100 * sum(room) / len(room), reported["room_points"], abs_tol=1e-9), "Room mismatch")
+        _require(math.isclose(sum(bool(page["cues"]) for page in mine) / len(mine), reported["cue_coverage"],
+                              abs_tol=1e-12), "Cue coverage mismatch")
+        for name, contrast in reported["contrasts"].items():
+            arm, other = name.split("_minus_")
+            check_contrast(contrast, difference(rates[arm], rates[other]), [page["group"] for page in mine],
+                           config["bootstrap"]["seed"], config["bootstrap"]["replicates"], config["margin_points"])
+            contrasts += 1
+    _require(aggregate["main_result"] == aggregate["detectors"][config["main_detector"]]["contrasts"][
+        "trained_one_cue_minus_trained_none"], "Main result mismatch")
+    return {"replayed_query_orders": sum(len(row["tried"]) for row in orders), "recounted_contrasts": contrasts}
