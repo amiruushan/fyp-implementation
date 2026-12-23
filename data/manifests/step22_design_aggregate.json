@@ -1,0 +1,164 @@
+{
+  "attackers_with_explanations_run": 0,
+  "checks": {
+    "groups": true,
+    "recall": true,
+    "room": true,
+    "target_reached": true
+  },
+  "dataset": "CompPhish v4",
+  "design_passed": true,
+  "detectors": {
+    "gradient_boosting": {
+      "best_single_change_percent": 76.77165354330708,
+      "detected_groups": 527,
+      "detected_pages": 762,
+      "no_cue_setting": {
+        "cue_key": false,
+        "cue_order": false,
+        "page_limit": 3,
+        "strength": 4
+      },
+      "no_cue_verdicts": 77.45,
+      "perfect_hint_setting": {
+        "cue_key": false,
+        "cue_order": false,
+        "page_limit": 2,
+        "strength": 1
+      },
+      "perfect_hint_verdicts": 53.89,
+      "reachable_percent": 92.51968503937007,
+      "room_percent": 30.41962556488057,
+      "threshold": 0.792962872694845
+    },
+    "hardened_boosting": {
+      "best_single_change_percent": 9.01639344262295,
+      "detected_groups": 507,
+      "detected_pages": 732,
+      "no_cue_setting": {
+        "cue_key": false,
+        "cue_order": false,
+        "page_limit": 10,
+        "strength": 1
+      },
+      "no_cue_verdicts": 1849.835,
+      "perfect_hint_setting": {
+        "cue_key": false,
+        "cue_order": false,
+        "page_limit": 2,
+        "strength": 1
+      },
+      "perfect_hint_verdicts": 364.74,
+      "reachable_percent": 12.704918032786885,
+      "room_percent": 80.28256574235,
+      "threshold": 0.900679986011807
+    },
+    "logistic_regression": {
+      "best_single_change_percent": 98.3108108108108,
+      "detected_groups": 409,
+      "detected_pages": 592,
+      "no_cue_setting": {
+        "cue_key": false,
+        "cue_order": false,
+        "page_limit": 3,
+        "strength": 4
+      },
+      "no_cue_verdicts": 52.525,
+      "perfect_hint_setting": {
+        "cue_key": false,
+        "cue_order": false,
+        "page_limit": 2,
+        "strength": 1
+      },
+      "perfect_hint_verdicts": 50.58,
+      "reachable_percent": 98.81756756756756,
+      "room_percent": 3.702998572108518,
+      "threshold": 0.7911127720700377
+    }
+  },
+  "final_partition_rows_scored": 0,
+  "hardened_model_sha256": "4bb1d922d1baf69b4c941c28133607b822080f35800be419248d438476c5ba95",
+  "hardening_rounds": [
+    {
+      "added_rows": 0,
+      "best_single_change_percent": 76.77165354330708,
+      "detected_pages": 762,
+      "development_average_precision": 0.9582333798924267,
+      "development_recall": 0.7055555555555556,
+      "reachable_percent": 92.51968503937007,
+      "round": 0,
+      "threshold": 0.792962872694845
+    },
+    {
+      "added_rows": 2779,
+      "best_single_change_percent": 30.958904109589042,
+      "detected_pages": 730,
+      "development_average_precision": 0.9479385601371246,
+      "development_recall": 0.6759259259259259,
+      "reachable_percent": 41.0958904109589,
+      "round": 1,
+      "threshold": 0.8253499191252395
+    },
+    {
+      "added_rows": 1098,
+      "best_single_change_percent": 10.6612685560054,
+      "detected_pages": 741,
+      "development_average_precision": 0.9494286923343679,
+      "development_recall": 0.6861111111111111,
+      "reachable_percent": 16.32928475033738,
+      "round": 2,
+      "threshold": 0.8703491131587126
+    },
+    {
+      "added_rows": 443,
+      "best_single_change_percent": 5.850340136054422,
+      "detected_pages": 735,
+      "development_average_precision": 0.9495216990975353,
+      "development_recall": 0.6805555555555556,
+      "reachable_percent": 11.020408163265307,
+      "round": 3,
+      "threshold": 0.8803443487541187
+    },
+    {
+      "added_rows": 321,
+      "best_single_change_percent": 7.829670329670329,
+      "detected_pages": 728,
+      "development_average_precision": 0.9468699282928148,
+      "development_recall": 0.674074074074074,
+      "reachable_percent": 12.5,
+      "round": 4,
+      "threshold": 0.8911856219374695
+    },
+    {
+      "added_rows": 271,
+      "best_single_change_percent": 9.01639344262295,
+      "detected_pages": 732,
+      "development_average_precision": 0.9477852501192067,
+      "development_recall": 0.6777777777777778,
+      "reachable_percent": 12.704918032786885,
+      "round": 5,
+      "threshold": 0.900679986011807
+    }
+  ],
+  "input_sha256": {
+    "candidate_grammar": "ec10b58f8bc8a061065a028a5711c79885f2b1ca07b1e17a0c11230a70733125",
+    "config": "7687ca00c362de5a74780f8baa23c76f2956280c383399edd429aba88378a1b5",
+    "matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602",
+    "model_gradient_boosting": "2ab8f7a209f3f682e68f4bbfecd90da3d7fd7ebe96be6179da5cb84773c7ad63",
+    "model_logistic_regression": "111a52020fc85b89941957316cf87a702c9d69ae50cfc013ec3f6e17bdf79827",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4",
+    "step05_aggregate": "74a8ae36dc7d9e011cdea64eda1c33294afb83a2b0222d49a272721a8f2114fd",
+    "training_config": "871d6a8a7fdb52d00db919256a305ca6037a4171eac68be4f6da1d527aa11d64"
+  },
+  "phish360_opened": false,
+  "schema_version": 1,
+  "stage": "design",
+  "status": "exploratory_on_previously_opened_partitions",
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.4",
+    "python": "3.14.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}
