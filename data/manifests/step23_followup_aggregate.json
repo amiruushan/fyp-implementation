@@ -1,0 +1,39 @@
+{
+  "dataset": "CompPhish v4",
+  "detectors": {
+    "hardened_boosting": {
+      "learning_strength": 1,
+      "placebo_passed": false,
+      "placebo_saving_percent": {
+        "random_cue": 6.2458536248035434,
+        "random_three": -3.5120587414040116
+      },
+      "role": "main"
+    }
+  },
+  "input_sha256": {
+    "candidate_grammar": "ec10b58f8bc8a061065a028a5711c79885f2b1ca07b1e17a0c11230a70733125",
+    "config": "cee4eaf066f70f7276f1532bec45e79af4e93705a5770c3fdf519d7bea4a3d5f",
+    "design": "fca1d5834703d7909f122667c990feadd75ee22034accfa4d8de1121f09fc04f",
+    "matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602",
+    "model_gradient_boosting": "2ab8f7a209f3f682e68f4bbfecd90da3d7fd7ebe96be6179da5cb84773c7ad63",
+    "model_hardened_boosting": "4bb1d922d1baf69b4c941c28133607b822080f35800be419248d438476c5ba95",
+    "model_logistic_regression": "111a52020fc85b89941957316cf87a702c9d69ae50cfc013ec3f6e17bdf79827",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4"
+  },
+  "margin_percent": 10.0,
+  "page_query_limit": 5,
+  "pages_per_campaign": 200,
+  "phish360_opened": false,
+  "placebo_passed": false,
+  "schema_version": 1,
+  "scope": "abstract feature-vector prediction flips; no URL, HTML, or page was edited",
+  "status": "post_hoc_after_step_22_on_the_same_pages",
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.4",
+    "python": "3.14.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}
