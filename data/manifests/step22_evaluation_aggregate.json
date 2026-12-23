@@ -1,0 +1,403 @@
+{
+  "checks": {
+    "groups": true,
+    "recall": true
+  },
+  "dataset": "CompPhish v4",
+  "detectors": {
+    "gradient_boosting": {
+      "arms": {
+        "lime_three": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 43.83,
+          "mean_verdicts": 68.83,
+          "saving_percent": 16.59497122084218,
+          "setting": {
+            "cue_key": false,
+            "cue_order": true,
+            "page_limit": 2,
+            "strength": 4
+          }
+        },
+        "none": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 57.525,
+          "mean_verdicts": 82.525,
+          "saving_percent": 0.0,
+          "setting": {
+            "cue_key": false,
+            "cue_order": false,
+            "page_limit": 3,
+            "strength": 4
+          }
+        },
+        "one_cue": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 55.82,
+          "mean_verdicts": 80.82,
+          "saving_percent": 2.0660405937594772,
+          "setting": {
+            "cue_key": true,
+            "cue_order": false,
+            "page_limit": 3,
+            "strength": 4
+          }
+        },
+        "perfect_hint": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 28.47,
+          "mean_verdicts": 53.47,
+          "saving_percent": 35.207512874886405,
+          "setting": {
+            "cue_key": false,
+            "cue_order": false,
+            "page_limit": 2,
+            "strength": 1
+          }
+        },
+        "random_cue": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 56.08,
+          "mean_verdicts": 81.08,
+          "saving_percent": 1.7509845501363364,
+          "setting": {
+            "cue_key": true,
+            "cue_order": false,
+            "page_limit": 3,
+            "strength": 4
+          }
+        },
+        "shap_three": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 47.9,
+          "mean_verdicts": 72.9,
+          "saving_percent": 11.663132384126019,
+          "setting": {
+            "cue_key": true,
+            "cue_order": true,
+            "page_limit": 2,
+            "strength": 4
+          }
+        },
+        "top_three": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 51.72,
+          "mean_verdicts": 76.72,
+          "saving_percent": 7.034232050893674,
+          "setting": {
+            "cue_key": true,
+            "cue_order": true,
+            "page_limit": 2,
+            "strength": 4
+          }
+        }
+      },
+      "cue_coverage": 1.0,
+      "detected_groups": 539,
+      "detected_pages": 759,
+      "fpr": 0.022076860179885527,
+      "one_cue_saving": {
+        "interval_level": 0.95,
+        "interval_percent": [
+          -0.55838363552451,
+          2.2615863392656332
+        ],
+        "label": "no_material_effect",
+        "saving_percent": 2.0660405937594772,
+        "unfinished_resampled_campaigns": 0
+      },
+      "other_targets": {
+        "10": {
+          "saving_percent": 0.8922147071520947,
+          "verdicts": [
+            34.745,
+            34.435
+          ]
+        },
+        "50": {
+          "saving_percent": 1.3317268057581266,
+          "verdicts": [
+            157.69,
+            155.59
+          ]
+        }
+      },
+      "recall": 0.7027777777777777,
+      "role": "secondary"
+    },
+    "hardened_boosting": {
+      "arms": {
+        "lime_three": {
+          "always_reached_target": false,
+          "mean_flagged_verdicts": 1863.515,
+          "mean_verdicts": 1923.2150352273648,
+          "saving_percent": 29.45436742618426,
+          "setting": {
+            "cue_key": true,
+            "cue_order": false,
+            "page_limit": 5,
+            "strength": 1
+          }
+        },
+        "none": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 2701.2,
+          "mean_verdicts": 2726.2,
+          "saving_percent": 0.0,
+          "setting": {
+            "cue_key": false,
+            "cue_order": false,
+            "page_limit": 10,
+            "strength": 1
+          }
+        },
+        "one_cue": {
+          "always_reached_target": false,
+          "mean_flagged_verdicts": 1811.37,
+          "mean_verdicts": 1872.3876007415656,
+          "saving_percent": 31.318773356996342,
+          "setting": {
+            "cue_key": false,
+            "cue_order": true,
+            "page_limit": 5,
+            "strength": 1
+          }
+        },
+        "perfect_hint": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 487.01,
+          "mean_verdicts": 512.01,
+          "saving_percent": 81.21891277235713,
+          "setting": {
+            "cue_key": false,
+            "cue_order": false,
+            "page_limit": 2,
+            "strength": 1
+          }
+        },
+        "random_cue": {
+          "always_reached_target": false,
+          "mean_flagged_verdicts": 1838.61,
+          "mean_verdicts": 1883.7080665349145,
+          "saving_percent": 30.903526280723547,
+          "setting": {
+            "cue_key": true,
+            "cue_order": false,
+            "page_limit": 5,
+            "strength": 1
+          }
+        },
+        "shap_three": {
+          "always_reached_target": false,
+          "mean_flagged_verdicts": 1791.95,
+          "mean_verdicts": 1856.418860734676,
+          "saving_percent": 31.90452421925478,
+          "setting": {
+            "cue_key": false,
+            "cue_order": true,
+            "page_limit": 5,
+            "strength": 1
+          }
+        },
+        "top_three": {
+          "always_reached_target": false,
+          "mean_flagged_verdicts": 1277.52,
+          "mean_verdicts": 1305.0012681159421,
+          "saving_percent": 52.131125078279574,
+          "setting": {
+            "cue_key": false,
+            "cue_order": true,
+            "page_limit": 3,
+            "strength": 1000
+          }
+        }
+      },
+      "cue_coverage": 1.0,
+      "detected_groups": 505,
+      "detected_pages": 709,
+      "fpr": 0.014717906786590351,
+      "one_cue_saving": {
+        "interval_level": 0.95,
+        "interval_percent": [
+          24.482075999268186,
+          37.58196956513783
+        ],
+        "label": "positive",
+        "saving_percent": 31.318773356996342,
+        "unfinished_resampled_campaigns": 50924
+      },
+      "other_targets": {
+        "10": {
+          "saving_percent": 28.604618685490124,
+          "verdicts": [
+            1181.505,
+            843.54
+          ]
+        },
+        "50": null
+      },
+      "recall": 0.6564814814814814,
+      "role": "main"
+    },
+    "logistic_regression": {
+      "arms": {
+        "lime_three": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 27.585,
+          "mean_verdicts": 52.585,
+          "saving_percent": 0.27498577659775814,
+          "setting": {
+            "cue_key": true,
+            "cue_order": true,
+            "page_limit": 3,
+            "strength": 1
+          }
+        },
+        "none": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 27.73,
+          "mean_verdicts": 52.73,
+          "saving_percent": 0.0,
+          "setting": {
+            "cue_key": false,
+            "cue_order": false,
+            "page_limit": 3,
+            "strength": 4
+          }
+        },
+        "one_cue": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 26.51,
+          "mean_verdicts": 51.51,
+          "saving_percent": 2.313673430684615,
+          "setting": {
+            "cue_key": true,
+            "cue_order": true,
+            "page_limit": 2,
+            "strength": 4
+          }
+        },
+        "perfect_hint": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 25.67,
+          "mean_verdicts": 50.67,
+          "saving_percent": 3.906694481319928,
+          "setting": {
+            "cue_key": false,
+            "cue_order": false,
+            "page_limit": 2,
+            "strength": 1
+          }
+        },
+        "random_cue": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 27.725,
+          "mean_verdicts": 52.725,
+          "saving_percent": 0.009482268158533813,
+          "setting": {
+            "cue_key": true,
+            "cue_order": false,
+            "page_limit": 3,
+            "strength": 4
+          }
+        },
+        "shap_three": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 26.885,
+          "mean_verdicts": 51.885,
+          "saving_percent": 1.6025033187938575,
+          "setting": {
+            "cue_key": false,
+            "cue_order": true,
+            "page_limit": 3,
+            "strength": 1
+          }
+        },
+        "top_three": {
+          "always_reached_target": true,
+          "mean_flagged_verdicts": 26.62,
+          "mean_verdicts": 51.62,
+          "saving_percent": 2.1050635311966603,
+          "setting": {
+            "cue_key": true,
+            "cue_order": true,
+            "page_limit": 2,
+            "strength": 4
+          }
+        }
+      },
+      "cue_coverage": 1.0,
+      "detected_groups": 425,
+      "detected_pages": 589,
+      "fpr": 0.02125919869174162,
+      "one_cue_saving": {
+        "interval_level": 0.95,
+        "interval_percent": [
+          1.2727119496424413,
+          2.988533373189145
+        ],
+        "label": "no_material_effect",
+        "saving_percent": 2.313673430684615,
+        "unfinished_resampled_campaigns": 0
+      },
+      "other_targets": {
+        "10": {
+          "saving_percent": 5.0445103857566735,
+          "verdicts": [
+            21.905,
+            20.8
+          ]
+        },
+        "50": {
+          "saving_percent": 1.5062841792190418,
+          "verdicts": [
+            104.23,
+            102.66
+          ]
+        }
+      },
+      "recall": 0.5453703703703704,
+      "role": "secondary"
+    }
+  },
+  "input_sha256": {
+    "candidate_grammar": "ec10b58f8bc8a061065a028a5711c79885f2b1ca07b1e17a0c11230a70733125",
+    "config": "7687ca00c362de5a74780f8baa23c76f2956280c383399edd429aba88378a1b5",
+    "design": "fca1d5834703d7909f122667c990feadd75ee22034accfa4d8de1121f09fc04f",
+    "matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602",
+    "model_gradient_boosting": "2ab8f7a209f3f682e68f4bbfecd90da3d7fd7ebe96be6179da5cb84773c7ad63",
+    "model_logistic_regression": "111a52020fc85b89941957316cf87a702c9d69ae50cfc013ec3f6e17bdf79827",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4",
+    "step05_aggregate": "74a8ae36dc7d9e011cdea64eda1c33294afb83a2b0222d49a272721a8f2114fd",
+    "training_config": "871d6a8a7fdb52d00db919256a305ca6037a4171eac68be4f6da1d527aa11d64"
+  },
+  "main_result": {
+    "interval_level": 0.95,
+    "interval_percent": [
+      24.482075999268186,
+      37.58196956513783
+    ],
+    "label": "positive",
+    "saving_percent": 31.318773356996342,
+    "unfinished_resampled_campaigns": 50924
+  },
+  "margin_percent": 10.0,
+  "phish360_opened": false,
+  "private_campaigns_sha256": "141ee306afa088863b1c167609089a226d6f345831ebedf9375f6f5ff672e0ee",
+  "schema_version": 1,
+  "scope": "abstract feature-vector prediction flips; no URL, HTML, or page was edited",
+  "stage": "evaluate",
+  "status": "exploratory_on_previously_opened_partitions",
+  "target_flips": 25,
+  "verification": {
+    "recounted_savings": 3,
+    "replayed_campaigns": 1200
+  },
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.4",
+    "python": "3.14.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}
