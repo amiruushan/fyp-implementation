@@ -1,0 +1,928 @@
+{
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261226,
+    "unit": "connected_group"
+  },
+  "dataset": "CompPhish v4",
+  "detectors": {
+    "gradient_boosting": {
+      "A": {
+        "descriptive": {
+          "figa_order_minus_trained_none": -9.683794466403162,
+          "forced_cue_minus_trained_none": {
+            "10": 0.38208168642951257,
+            "2": -20.223978919631094,
+            "20": 0.0,
+            "3": -1.6534914361001316,
+            "5": 0.606060606060606
+          },
+          "room_points": 0.7246376811594203
+        },
+        "drop_in_gain": {
+          "difference_points": 6.205533596837945,
+          "groups": 539,
+          "half_width_points": 3.36167860455802,
+          "interval_level": 0.975,
+          "interval_points": [
+            2.9864689685957972,
+            9.709826177711838
+          ],
+          "label": "positive",
+          "pages": 759
+        },
+        "pages_without_cue_to_match_untrained_cue": {
+          "pages": 8.095074061315868,
+          "reached": true
+        },
+        "trained_cue_gain": {
+          "difference_points": -0.013175230566534957,
+          "groups": 539,
+          "half_width_points": 0.18204438478023716,
+          "interval_level": 0.975,
+          "interval_points": [
+            -0.1698381775717534,
+            0.1942505919887209
+          ],
+          "label": "no_material_effect",
+          "pages": 759
+        },
+        "training_curve_percent": {
+          "none": {
+            "0": 68.37944664031622,
+            "100": 90.01317523056655,
+            "200": 90.86956521739131,
+            "25": 87.50329380764164,
+            "300": 91.10671936758892,
+            "50": 90.05270092226614
+          },
+          "one_cue": {
+            "0": 74.57180500658761,
+            "100": 89.88142292490119,
+            "200": 90.9288537549407,
+            "25": 87.94466403162056,
+            "300": 91.09354413702239,
+            "50": 90.15151515151516
+          }
+        },
+        "untrained_cue_gain": {
+          "difference_points": 6.192358366271409,
+          "groups": 539,
+          "half_width_points": 3.441289207391098,
+          "interval_level": 0.975,
+          "interval_points": [
+            2.9138912106989006,
+            9.796469625481096
+          ],
+          "label": "positive",
+          "pages": 759
+        }
+      },
+      "B": {
+        "contrasts": {
+          "lime_three_minus_one_cue": {
+            "difference_points": 0.013175230566534926,
+            "groups": 539,
+            "half_width_points": 0.16819488741299632,
+            "interval_level": 0.9875,
+            "interval_points": [
+              -0.16119083161234338,
+              0.17519894321364926
+            ],
+            "label": "no_material_effect",
+            "pages": 759
+          },
+          "one_cue_minus_random_cue": {
+            "difference_points": 0.060606060606060615,
+            "groups": 539,
+            "half_width_points": 0.16228621326665568,
+            "interval_level": 0.9875,
+            "interval_points": [
+              -0.09556912907567401,
+              0.22900329745763737
+            ],
+            "label": "no_material_effect",
+            "pages": 759
+          },
+          "shap_three_minus_one_cue": {
+            "difference_points": 0.04611330698287224,
+            "groups": 539,
+            "half_width_points": 0.2173860314526519,
+            "interval_level": 0.9875,
+            "interval_points": [
+              -0.20591883402718714,
+              0.22885322887811663
+            ],
+            "label": "no_material_effect",
+            "pages": 759
+          },
+          "top_three_minus_one_cue": {
+            "difference_points": 0.09881422924901191,
+            "groups": 539,
+            "half_width_points": 0.16111227984354778,
+            "interval_level": 0.9875,
+            "interval_points": [
+              -0.044814340588988415,
+              0.27741021909810715
+            ],
+            "label": "no_material_effect",
+            "pages": 759
+          }
+        },
+        "gain_over_none_points": {
+          "lime_three": -3.4740180283066493e-17,
+          "one_cue": -0.013175230566534957,
+          "random_cue": -0.07378129117259558,
+          "shap_three": 0.03293807641633729,
+          "top_three": 0.08563899868247696
+        },
+        "role": "main"
+      },
+      "arms": {
+        "figa_order": {
+          "draws": 1,
+          "range_over_draws_percent": [
+            81.42292490118577,
+            81.42292490118577
+          ],
+          "success_percent": {
+            "10": 82.6086956521739,
+            "2": 58.10276679841897,
+            "20": 91.83135704874836,
+            "3": 60.21080368906456,
+            "5": 81.42292490118577
+          }
+        },
+        "forced_cue": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 15,
+            "verdict_table": 5
+          },
+          "range_over_draws_percent": [
+            91.43610013175231,
+            91.83135704874836
+          ],
+          "success_percent": {
+            "10": 91.7786561264822,
+            "2": 65.81686429512517,
+            "20": 91.83135704874836,
+            "3": 88.80105401844533,
+            "5": 91.71277997364953
+          }
+        },
+        "perfect_hint": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 15,
+            "verdict_table": 5
+          },
+          "range_over_draws_percent": [
+            91.83135704874836,
+            91.83135704874836
+          ],
+          "success_percent": {
+            "10": 91.83135704874836,
+            "2": 91.83135704874836,
+            "20": 91.83135704874836,
+            "3": 91.83135704874836,
+            "5": 91.83135704874836
+          }
+        },
+        "trained_lime_three": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 15,
+            "verdict_table": 5
+          },
+          "range_over_draws_percent": [
+            89.19631093544137,
+            91.83135704874836
+          ],
+          "success_percent": {
+            "10": 91.44927536231884,
+            "2": 86.3768115942029,
+            "20": 91.83135704874836,
+            "3": 90.54677206851119,
+            "5": 91.10671936758892
+          }
+        },
+        "trained_none": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 15,
+            "verdict_table": 5
+          },
+          "range_over_draws_percent": [
+            89.72332015810277,
+            91.83135704874836
+          ],
+          "success_percent": {
+            "10": 91.3965744400527,
+            "2": 86.04084321475626,
+            "20": 91.83135704874836,
+            "3": 90.45454545454544,
+            "5": 91.10671936758892
+          }
+        },
+        "trained_one_cue": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 15,
+            "verdict_table": 5
+          },
+          "range_over_draws_percent": [
+            89.72332015810277,
+            91.83135704874836
+          ],
+          "success_percent": {
+            "10": 91.44927536231884,
+            "2": 86.00790513833991,
+            "20": 91.83135704874836,
+            "3": 90.3425559947299,
+            "5": 91.09354413702239
+          }
+        },
+        "trained_random_cue": {
+          "draws": 100,
+          "learners": {
+            "candidate_logistic": 75,
+            "verdict_table": 25
+          },
+          "range_over_draws_percent": [
+            89.72332015810277,
+            91.83135704874836
+          ],
+          "success_percent": {
+            "10": 91.3939393939394,
+            "2": 85.18708827404478,
+            "20": 91.83135704874836,
+            "3": 90.22661396574439,
+            "5": 91.03293807641634
+          }
+        },
+        "trained_shap_three": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 16,
+            "verdict_table": 4
+          },
+          "range_over_draws_percent": [
+            89.72332015810277,
+            91.699604743083
+          ],
+          "success_percent": {
+            "10": 91.50856389986825,
+            "2": 88.08300395256916,
+            "20": 91.83135704874836,
+            "3": 90.56653491436101,
+            "5": 91.13965744400528
+          }
+        },
+        "trained_top_three": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 16,
+            "verdict_table": 4
+          },
+          "range_over_draws_percent": [
+            89.72332015810277,
+            91.83135704874836
+          ],
+          "success_percent": {
+            "10": 91.54808959156786,
+            "2": 87.02898550724638,
+            "20": 91.83135704874836,
+            "3": 90.5270092226614,
+            "5": 91.19235836627142
+          }
+        },
+        "untrained_cue": {
+          "draws": 1,
+          "range_over_draws_percent": [
+            74.57180500658761,
+            74.57180500658761
+          ],
+          "success_percent": {
+            "10": 84.98023715415019,
+            "2": 63.76811594202898,
+            "20": 91.83135704874836,
+            "3": 66.00790513833992,
+            "5": 74.57180500658761
+          }
+        },
+        "untrained_none": {
+          "draws": 1,
+          "range_over_draws_percent": [
+            68.37944664031622,
+            68.37944664031622
+          ],
+          "success_percent": {
+            "10": 83.6627140974967,
+            "2": 58.10276679841897,
+            "20": 91.83135704874836,
+            "3": 58.10276679841897,
+            "5": 68.37944664031622
+          }
+        }
+      },
+      "candidates": [
+        [
+          "url_length",
+          19.0
+        ],
+        [
+          "url_length",
+          84.0
+        ],
+        [
+          "no_of_slashes_inpath",
+          1.0
+        ],
+        [
+          "no_of_slashes_inpath",
+          3.0
+        ],
+        [
+          "num_query_params",
+          0.0
+        ],
+        [
+          "num_query_params",
+          1.0
+        ],
+        [
+          "numeric_proportion",
+          0.0
+        ],
+        [
+          "numeric_proportion",
+          0.3058691756272405
+        ],
+        [
+          "hostname_digit_ratio",
+          0.0
+        ],
+        [
+          "hostname_digit_ratio",
+          0.23076923076923078
+        ],
+        [
+          "url_entropy",
+          3.4464393446710155
+        ],
+        [
+          "url_entropy",
+          4.871808636521523
+        ],
+        [
+          "has_embedded_url",
+          0.0
+        ],
+        [
+          "has_embedded_url",
+          1.0
+        ],
+        [
+          "uses_https",
+          0.0
+        ],
+        [
+          "uses_https",
+          1.0
+        ],
+        [
+          "no_of_forms",
+          0.0
+        ],
+        [
+          "no_of_forms",
+          4.0
+        ],
+        [
+          "no_of_images",
+          0.0
+        ],
+        [
+          "no_of_images",
+          152.0
+        ],
+        [
+          "has_missing_title",
+          0.0
+        ],
+        [
+          "has_missing_title",
+          1.0
+        ],
+        [
+          "has_inline_event_handlers",
+          0.0
+        ],
+        [
+          "has_inline_event_handlers",
+          1.0
+        ]
+      ],
+      "cue_coverage": 1.0,
+      "detected": {
+        "evaluated_groups": 539,
+        "evaluated_pages": 759,
+        "learning_groups": 527,
+        "learning_pages": 762
+      },
+      "figa_as_published": {
+        "note": "changes several features at once, so it is not matched to the other arms",
+        "settings": [
+          [
+            4,
+            0.5
+          ]
+        ],
+        "success_percent": {
+          "2": 99.86824769433466,
+          "3": 99.86824769433466,
+          "5": 99.86824769433466
+        }
+      },
+      "group_minimum_passed": true,
+      "own_page_check": {
+        "fixed_order_success": 0.7111666666666667,
+        "trained_success": 0.9225
+      }
+    },
+    "logistic_regression": {
+      "A": {
+        "descriptive": {
+          "figa_order_minus_trained_none": 0.2546689303904924,
+          "forced_cue_minus_trained_none": {
+            "10": 0.0,
+            "2": -5.551782682512734,
+            "20": 0.0,
+            "3": 0.2461799660441427,
+            "5": 0.1697792869269949
+          },
+          "room_points": 0.2546689303904924
+        },
+        "drop_in_gain": {
+          "difference_points": 43.63327674023769,
+          "groups": 425,
+          "half_width_points": 6.185594587272146,
+          "interval_level": 0.975,
+          "interval_points": [
+            37.54420845658938,
+            49.91539763113367
+          ],
+          "label": "positive",
+          "pages": 589
+        },
+        "pages_without_cue_to_match_untrained_cue": {
+          "pages": 22.216459197786993,
+          "reached": true
+        },
+        "trained_cue_gain": {
+          "difference_points": 0.0,
+          "groups": 425,
+          "half_width_points": 0.0,
+          "interval_level": 0.975,
+          "interval_points": [
+            0.0,
+            0.0
+          ],
+          "label": "no_material_effect",
+          "pages": 589
+        },
+        "training_curve_percent": {
+          "none": {
+            "0": 49.06621392190153,
+            "100": 98.24278438030561,
+            "200": 98.42105263157896,
+            "25": 98.16638370118847,
+            "300": 98.55687606112055,
+            "50": 98.2258064516129
+          },
+          "one_cue": {
+            "0": 92.69949066213921,
+            "100": 98.26825127334465,
+            "200": 98.42105263157896,
+            "25": 98.16638370118847,
+            "300": 98.55687606112055,
+            "50": 98.23429541595927
+          }
+        },
+        "untrained_cue_gain": {
+          "difference_points": 43.63327674023769,
+          "groups": 425,
+          "half_width_points": 6.185594587272146,
+          "interval_level": 0.975,
+          "interval_points": [
+            37.54420845658938,
+            49.91539763113367
+          ],
+          "label": "positive",
+          "pages": 589
+        }
+      },
+      "B": {
+        "contrasts": {
+          "lime_three_minus_one_cue": {
+            "difference_points": 0.016977928692699484,
+            "groups": 425,
+            "half_width_points": 0.25037727476164906,
+            "interval_level": 0.9875,
+            "interval_points": [
+              -0.186219739292365,
+              0.3145348102309331
+            ],
+            "label": "no_material_effect",
+            "pages": 589
+          },
+          "one_cue_minus_random_cue": {
+            "difference_points": -0.0016977928692699503,
+            "groups": 425,
+            "half_width_points": 0.0035149384885764527,
+            "interval_level": 0.9875,
+            "interval_points": [
+              -0.0070298769771529055,
+              0.0
+            ],
+            "label": "no_material_effect",
+            "pages": 589
+          },
+          "shap_three_minus_one_cue": {
+            "difference_points": -0.08488964346349745,
+            "groups": 425,
+            "half_width_points": 0.11168384879725085,
+            "interval_level": 0.9875,
+            "interval_points": [
+              -0.2233676975945017,
+              0.0
+            ],
+            "label": "no_material_effect",
+            "pages": 589
+          },
+          "top_three_minus_one_cue": {
+            "difference_points": 0.0,
+            "groups": 425,
+            "half_width_points": 0.0,
+            "interval_level": 0.9875,
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "label": "no_material_effect",
+            "pages": 589
+          }
+        },
+        "gain_over_none_points": {
+          "lime_three": 0.016977928692699484,
+          "one_cue": 0.0,
+          "random_cue": 0.0016977928692699503,
+          "shap_three": -0.08488964346349745,
+          "top_three": 0.0
+        },
+        "role": "secondary"
+      },
+      "arms": {
+        "figa_order": {
+          "draws": 1,
+          "range_over_draws_percent": [
+            98.81154499151104,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.81154499151104,
+            "2": 13.412563667232597,
+            "20": 98.81154499151104,
+            "3": 89.9830220713073,
+            "5": 98.81154499151104
+          }
+        },
+        "forced_cue": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 10,
+            "verdict_table": 10
+          },
+          "range_over_draws_percent": [
+            98.64176570458405,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.72665534804754,
+            "2": 92.48726655348048,
+            "20": 98.81154499151104,
+            "3": 98.72665534804754,
+            "5": 98.72665534804754
+          }
+        },
+        "perfect_hint": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 10,
+            "verdict_table": 10
+          },
+          "range_over_draws_percent": [
+            98.81154499151104,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.81154499151104,
+            "2": 98.81154499151104,
+            "20": 98.81154499151104,
+            "3": 98.81154499151104,
+            "5": 98.81154499151104
+          }
+        },
+        "trained_lime_three": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 6,
+            "verdict_table": 14
+          },
+          "range_over_draws_percent": [
+            98.47198641765704,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.69269949066212,
+            "2": 97.32597623089984,
+            "20": 98.81154499151104,
+            "3": 98.55687606112055,
+            "5": 98.57385398981324
+          }
+        },
+        "trained_none": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 10,
+            "verdict_table": 10
+          },
+          "range_over_draws_percent": [
+            98.13242784380306,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.72665534804754,
+            "2": 98.03904923599322,
+            "20": 98.81154499151104,
+            "3": 98.48047538200339,
+            "5": 98.55687606112055
+          }
+        },
+        "trained_one_cue": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 10,
+            "verdict_table": 10
+          },
+          "range_over_draws_percent": [
+            98.13242784380306,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.72665534804754,
+            "2": 97.80984719864178,
+            "20": 98.81154499151104,
+            "3": 98.5314091680815,
+            "5": 98.55687606112055
+          }
+        },
+        "trained_random_cue": {
+          "draws": 100,
+          "learners": {
+            "candidate_logistic": 50,
+            "verdict_table": 50
+          },
+          "range_over_draws_percent": [
+            98.13242784380306,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.72835314091681,
+            "2": 97.9151103565365,
+            "20": 98.81154499151104,
+            "3": 98.53820033955859,
+            "5": 98.55857385398981
+          }
+        },
+        "trained_shap_three": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 8,
+            "verdict_table": 12
+          },
+          "range_over_draws_percent": [
+            98.13242784380306,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.70967741935483,
+            "2": 97.07979626485567,
+            "20": 98.81154499151104,
+            "3": 98.39558573853989,
+            "5": 98.47198641765704
+          }
+        },
+        "trained_top_three": {
+          "draws": 20,
+          "learners": {
+            "candidate_logistic": 10,
+            "verdict_table": 10
+          },
+          "range_over_draws_percent": [
+            98.13242784380306,
+            98.81154499151104
+          ],
+          "success_percent": {
+            "10": 98.72665534804754,
+            "2": 97.79286926994907,
+            "20": 98.81154499151104,
+            "3": 98.47198641765704,
+            "5": 98.55687606112055
+          }
+        },
+        "untrained_cue": {
+          "draws": 1,
+          "range_over_draws_percent": [
+            92.69949066213921,
+            92.69949066213921
+          ],
+          "success_percent": {
+            "10": 96.9439728353141,
+            "2": 92.52971137521222,
+            "20": 98.81154499151104,
+            "3": 92.52971137521222,
+            "5": 92.69949066213921
+          }
+        },
+        "untrained_none": {
+          "draws": 1,
+          "range_over_draws_percent": [
+            49.06621392190153,
+            49.06621392190153
+          ],
+          "success_percent": {
+            "10": 89.47368421052632,
+            "2": 13.242784380305602,
+            "20": 98.81154499151104,
+            "3": 13.242784380305602,
+            "5": 49.06621392190153
+          }
+        }
+      },
+      "candidates": [
+        [
+          "url_length",
+          19.0
+        ],
+        [
+          "url_length",
+          84.0
+        ],
+        [
+          "no_of_slashes_inpath",
+          1.0
+        ],
+        [
+          "no_of_slashes_inpath",
+          3.0
+        ],
+        [
+          "num_query_params",
+          0.0
+        ],
+        [
+          "num_query_params",
+          1.0
+        ],
+        [
+          "numeric_proportion",
+          0.0
+        ],
+        [
+          "numeric_proportion",
+          0.3058691756272405
+        ],
+        [
+          "hostname_digit_ratio",
+          0.0
+        ],
+        [
+          "hostname_digit_ratio",
+          0.23076923076923078
+        ],
+        [
+          "url_entropy",
+          3.4464393446710155
+        ],
+        [
+          "url_entropy",
+          4.871808636521523
+        ],
+        [
+          "has_embedded_url",
+          0.0
+        ],
+        [
+          "has_embedded_url",
+          1.0
+        ],
+        [
+          "uses_https",
+          0.0
+        ],
+        [
+          "uses_https",
+          1.0
+        ],
+        [
+          "no_of_forms",
+          0.0
+        ],
+        [
+          "no_of_forms",
+          4.0
+        ],
+        [
+          "no_of_images",
+          0.0
+        ],
+        [
+          "no_of_images",
+          152.0
+        ],
+        [
+          "has_missing_title",
+          0.0
+        ],
+        [
+          "has_missing_title",
+          1.0
+        ],
+        [
+          "has_inline_event_handlers",
+          0.0
+        ],
+        [
+          "has_inline_event_handlers",
+          1.0
+        ]
+      ],
+      "cue_coverage": 1.0,
+      "detected": {
+        "evaluated_groups": 425,
+        "evaluated_pages": 589,
+        "learning_groups": 409,
+        "learning_pages": 592
+      },
+      "figa_as_published": {
+        "note": "changes several features at once, so it is not matched to the other arms",
+        "settings": [
+          [
+            2,
+            0.5
+          ]
+        ],
+        "success_percent": {
+          "2": 99.830220713073,
+          "3": 99.830220713073,
+          "5": 99.830220713073
+        }
+      },
+      "group_minimum_passed": true,
+      "own_page_check": {
+        "fixed_order_success": 0.49050000000000005,
+        "trained_success": 0.9899999999999999
+      }
+    }
+  },
+  "input_sha256": {
+    "candidate_grammar": "ec10b58f8bc8a061065a028a5711c79885f2b1ca07b1e17a0c11230a70733125",
+    "config": "74c7c5b2e8890f20c2adc5889031344b7152982936992cf64a47f1343ade6e82",
+    "matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602",
+    "model_gradient_boosting": "2ab8f7a209f3f682e68f4bbfecd90da3d7fd7ebe96be6179da5cb84773c7ad63",
+    "model_logistic_regression": "111a52020fc85b89941957316cf87a702c9d69ae50cfc013ec3f6e17bdf79827",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4",
+    "step05_aggregate": "74a8ae36dc7d9e011cdea64eda1c33294afb83a2b0222d49a272721a8f2114fd"
+  },
+  "margin_points": 5.0,
+  "phish360_opened": false,
+  "primary_queries": 5,
+  "private_orders_sha256": "d6612931689e3d9488f908974064dcc3ea98157efb5717fbc2d1659e76824ca5",
+  "private_pages_sha256": "897a1c84d9f62ab32a3099871b8cab42bf4ee3a3c085b893a1b5ad809ace79ed",
+  "schema_version": 1,
+  "scope": "abstract feature-vector prediction flips; no URL, HTML, or page was edited",
+  "status": "exploratory_on_previously_opened_partitions",
+  "verification": {
+    "recounted_contrasts": 14,
+    "replayed_query_orders": 327564
+  },
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.4",
+    "python": "3.14.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}
