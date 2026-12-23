@@ -56,8 +56,10 @@ The scheme, domain and existing URL text stay fixed, and no script is changed. A
 
 Version 2 (`configs/phish360_source_edits_v2.json`) removes stacked edits and size ladders, so that no edit wins only by being larger:
 
-- 12 path, 12 query and 12 fragment edits, each with five different words from the 60 most common benign path words.
+- 12 path, 12 query and 12 fragment edits, each with five different words from a fixed list of 60 common website section names.
 - 5 or 30 hidden images, 5 hidden forms, and the title edit. This makes 40 edits.
+
+A first attempt at version 2 asked for the 60 most common benign path words. It stopped before any detector was fitted or any edit was made, because only 15 words appear in at least five groups. The fixed list replaces that rule. No outcome had been seen, so this is a correction and not a second revision.
 
 **Version 2 is weaker than version 1 by design.** If it passes, a result from it describes an attacker who is not allowed to stack edits, and must be reported with that limit and next to version 1.
 

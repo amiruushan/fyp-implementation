@@ -43,7 +43,8 @@ class SourceEditTests(unittest.TestCase):
 
     def test_second_version_has_no_stacked_edits(self):
         spec = json.loads((ROOT / "configs/phish360_source_edits_v2.json").read_text())
-        edits = se.edit_list(spec, [f"word{i}" for i in range(60)])
+        self.assertEqual(len(set(spec["words"]["list"])), 60)
+        edits = se.edit_list(spec, spec["words"]["list"])
         self.assertEqual(len(edits), 40)
         self.assertTrue(all(len(edit) == 2 for edit in edits))
         study.load_settings(ROOT / "configs/phish360_cue_aware_source_v1.json",

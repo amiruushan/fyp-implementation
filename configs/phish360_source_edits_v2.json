@@ -1,6 +1,16 @@
 {
   "version": 2,
-  "words": {"source": "most frequent path words of benign attacker-share URLs", "count": 60},
+  "words": {
+    "source": "fixed list of common website section names",
+    "list": [
+      "about", "news", "contact", "products", "support", "blog", "company", "careers", "media", "events",
+      "team", "privacy", "terms", "search", "category", "article", "sports", "travel", "health", "music",
+      "books", "video", "gallery", "photos", "recipes", "weather", "science", "history", "education", "library",
+      "research", "reports", "guides", "reviews", "topics", "archive", "community", "forum", "members", "projects",
+      "services", "solutions", "industry", "partners", "investors", "press", "awards", "stories", "culture", "design",
+      "technology", "software", "download", "features", "pricing", "training", "courses", "calendar", "locations", "directory"
+    ]
+  },
   "path_words": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
   "query_keys": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
   "fragment_words": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],

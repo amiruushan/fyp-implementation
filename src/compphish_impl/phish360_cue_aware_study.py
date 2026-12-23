@@ -46,7 +46,7 @@ class SourceStudyError(ValueError):
 CONFIG_SHA256 = "e60ca99bf664012a395d881fdf3d4a82b2b3718e1c0c777649cab87d1cbd8cc8"
 EDITS_SHA256 = {  # every committed version of the edit list
     1: "6e64b6e0584e6890beb087eaeef99261d180d2495c682663a84b7e0ab114f9d4",
-    2: "8a29de2439a5b70d6d15b39358efa92eec631ddac5437933400bdf27230b5f51",
+    2: "846d8cb709ef3e194d68a4be766571532fb1a92896543a812404768fb593b12c",
 }
 REPO_ROOT = Path(__file__).resolve().parents[2]
 NAMES = list(FEATURE_NAMES)
@@ -254,8 +254,8 @@ def run_design(config: dict, edits_spec: dict, step14_config: dict, registry: di
     fit_rows, attacker_rows = split_training(read_rows(features_path, "train"),
                                              config["attacker_share_of_training_groups"], config["split_seed"])
     benign = [row for row in attacker_rows if row["label"] == 0]
-    words = se.benign_words([row["url"] for row in benign], [row["group_id"] for row in benign],
-                            edits_spec["words"]["count"])
+    words = edits_spec["words"].get("list") or se.benign_words(
+        [row["url"] for row in benign], [row["group_id"] for row in benign], edits_spec["words"]["count"])
     edits = se.edit_list(edits_spec, words)
     targets = se.edit_targets(edits, CUES)
     X_fit, urls_fit, _ = _arrays(fit_rows)
