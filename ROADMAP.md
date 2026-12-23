@@ -182,7 +182,7 @@ Status: **stopped at the design stage.** See the [protocol](docs/step-21-phish36
 
 ### 22. Count every verdict an attacker uses
 
-Status: [protocol](docs/step-22-verdict-cost-protocol.md) committed before any run on the dataset.
+Status: **run once, main comparison not usable.** See the [protocol](docs/step-22-verdict-cost-protocol.md) and [results](docs/step-22-verdict-cost-results.md). The tuning rule treated the attackers unequally, and a random cue saved as much as the real one.
 
 - Let the attacker learn while it attacks, and measure the share of verdicts that one cue saves.
 - Use a hardened detector as the main one, and evaluate only if a perfect hint could save at least 20%.
