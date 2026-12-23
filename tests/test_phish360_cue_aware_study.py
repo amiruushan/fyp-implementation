@@ -41,6 +41,14 @@ class SourceEditTests(unittest.TestCase):
         self.assertEqual(len({json.dumps({k: v for k, v in edit.items() if k != "id"}, sort_keys=True)
                               for edit in self.edits}), len(self.edits))
 
+    def test_second_version_has_no_stacked_edits(self):
+        spec = json.loads((ROOT / "configs/phish360_source_edits_v2.json").read_text())
+        edits = se.edit_list(spec, [f"word{i}" for i in range(60)])
+        self.assertEqual(len(edits), 40)
+        self.assertTrue(all(len(edit) == 2 for edit in edits))
+        study.load_settings(ROOT / "configs/phish360_cue_aware_source_v1.json",
+                            ROOT / "configs/phish360_source_edits_v2.json")
+
     def test_combined_features_equal_full_extraction(self):
         pages = [("http://a1.example/x/login.php?id=4", "<html><body><script>go()</script><img src=a></body></html>"),
                  ("https://b.example", "<html><head><title>Bank</title></head><body><form></form></body></html>"),

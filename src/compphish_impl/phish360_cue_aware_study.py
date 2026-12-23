@@ -44,7 +44,10 @@ class SourceStudyError(ValueError):
 
 
 CONFIG_SHA256 = "e60ca99bf664012a395d881fdf3d4a82b2b3718e1c0c777649cab87d1cbd8cc8"
-EDITS_SHA256 = "6e64b6e0584e6890beb087eaeef99261d180d2495c682663a84b7e0ab114f9d4"
+EDITS_SHA256 = {  # every committed version of the edit list
+    1: "6e64b6e0584e6890beb087eaeef99261d180d2495c682663a84b7e0ab114f9d4",
+    2: "8a29de2439a5b70d6d15b39358efa92eec631ddac5437933400bdf27230b5f51",
+}
 REPO_ROOT = Path(__file__).resolve().parents[2]
 NAMES = list(FEATURE_NAMES)
 CUES = [*NAMES, "url_wording"]
@@ -52,7 +55,7 @@ WORDING = len(NAMES)
 
 
 def load_settings(config_path: Path, edits_path: Path) -> tuple[dict, dict]:
-    if sha256_file(config_path) != CONFIG_SHA256 or sha256_file(edits_path) != EDITS_SHA256:
+    if sha256_file(config_path) != CONFIG_SHA256 or sha256_file(edits_path) not in EDITS_SHA256.values():
         raise SourceStudyError("Configuration or edit list differs from the committed Step 21 protocol")
     return tuple(json.loads(path.read_text(encoding="utf-8")) for path in (config_path, edits_path))
 

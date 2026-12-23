@@ -37,7 +37,7 @@ The three Step 14 families are refitted with the settings already selected there
 
 ## Edits
 
-There are 59 candidates: 21 single edits and 38 pairs of different kinds.
+Version 1 has 59 candidates: 21 single edits and 38 pairs of different kinds.
 
 | Kind | Single edits |
 | --- | --- |
@@ -49,6 +49,17 @@ There are 59 candidates: 21 single edits and 38 pairs of different kinds.
 | Title | Fill in a missing or generic title |
 
 The scheme, domain and existing URL text stay fixed, and no script is changed. All twelve features are extracted again for every edit. Pages with no safe edit stay in the analysis.
+
+### Revision 1 of the edit list, before any development page was used
+
+[Version 1](../data/manifests/step21_design_v1_aggregate.json) failed the room check with **0.0 points**. One stacked edit, five query keys plus 30 hidden images, flipped all 180 reachable learning pages (of 487) and lowered the score most on every page. An attacker only has to learn that one edit.
+
+Version 2 (`configs/phish360_source_edits_v2.json`) removes stacked edits and size ladders, so that no edit wins only by being larger:
+
+- 12 path, 12 query and 12 fragment edits, each with five different words from the 60 most common benign path words.
+- 5 or 30 hidden images, 5 hidden forms, and the title edit. This makes 40 edits.
+
+**Version 2 is weaker than version 1 by design.** If it passes, a result from it describes an attacker who is not allowed to stack edits, and must be reported with that limit and next to version 1.
 
 ## Cues
 

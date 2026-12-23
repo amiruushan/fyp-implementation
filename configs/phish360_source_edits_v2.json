@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "words": {"source": "most frequent path words of benign attacker-share URLs", "count": 60},
+  "path_words": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+  "query_keys": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+  "fragment_words": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+  "hidden_images": [5, 30],
+  "hidden_forms": [5],
+  "title": "Account information",
+  "paired_paths": [],
+  "paired_queries": [],
+  "paired_fragments": [],
+  "paired_images": [],
+  "paired_forms": []
+}
