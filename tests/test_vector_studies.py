@@ -111,11 +111,12 @@ class EndToEndTests(unittest.TestCase):
         rows = []
         for i in range(2400):
             label = int(rng.random() < 0.5)
-            x = [int(rng.poisson(40 + 25 * label)), int(rng.poisson(2 + label)),
-                 int(rng.poisson(0.5 + label)), rng.beta(2 + label, 12), rng.beta(1 + label, 20),
-                 rng.normal(4 + 0.4 * label, 0.4), int(rng.random() < 0.05 + 0.1 * label),
-                 int(rng.random() < 0.8 - 0.3 * label), int(rng.poisson(1 + label)),
-                 int(rng.poisson(12 - 6 * label)), int(rng.random() < 0.1 + 0.2 * label),
+            # Signal sits in features late in registry order, so cue order matters.
+            x = [int(rng.poisson(40 + 2 * label)), int(rng.poisson(2)),
+                 int(rng.poisson(0.5 + 1.2 * label)), rng.beta(2, 12), rng.beta(1, 20),
+                 rng.normal(4 + 0.5 * label, 0.4), int(rng.random() < 0.05 + 0.1 * label),
+                 int(rng.random() < 0.9 - 0.5 * label), int(rng.poisson(1)),
+                 int(rng.poisson(14 - 6 * label)), int(rng.random() < 0.1 + 0.3 * label),
                  int(rng.random() < 0.3)]
             group = i // 2
             split = ("train", "train", "train", "development", "final")[group % 5]
@@ -187,6 +188,12 @@ class EndToEndTests(unittest.TestCase):
             for model in study["models"].values():
                 self.assertGreater(model["matched_rows"], 10)
                 self.assertLess(model["matched_rows"], model["detected_starts"])
+        # The checks are only informative if some paired outcomes differ.
+        contrasts = [model["primary"] for study in self.aggregate["studies"].values()
+                     for model in study["models"].values()]
+        self.assertTrue(all(contrast["M_only"] > 0 for contrast in contrasts))
+        self.assertTrue(any(contrast.get("S_only", 0) + contrast.get("R_only", 0) > 0
+                            for contrast in contrasts))
 
     def test_rerun_is_identical(self):
         aggregate, traces, _ = self.run_studies()
