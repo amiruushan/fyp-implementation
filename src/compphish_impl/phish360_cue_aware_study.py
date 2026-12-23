@@ -6,7 +6,7 @@ the attacker never learns from a detector's own training pages. It then
 estimates the room for an effect on those pages only.
 
 ``evaluate`` runs once on the development partition, and only when the
-committed design passed its checks. The held-out partition is never read.
+committed design passed its checks. No held-out page is parsed, scored or used.
 """
 
 from __future__ import annotations
@@ -206,6 +206,28 @@ def room_on_learning_pages(learn: ta.Pages, cues: list[tuple[int, ...]], config:
                                          for f in (np.min, np.median, np.max)}}
 
 
+def edit_diagnostics(name: str, model, learn: ta.Pages, rows: list[dict], candidates: dict[str, list],
+                     edits: list[dict]) -> dict:
+    """Why there is, or is not, room: how few edits account for all flips on the learning pages."""
+    ids = [edit["id"] for edit in edits]
+    left, cover = learn.flips.any(axis=1), []
+    reachable = int(left.sum())
+    while left.any():
+        best = int(learn.flips[left].sum(axis=0).argmax())
+        left &= ~learn.flips[:, best]
+        cover.append({"edit": ids[best], "pages_flipped_so_far": reachable - int(left.sum())})
+    strongest = dict.fromkeys(ids, 0)
+    for row in rows:
+        items = [(k, item) for k, item in enumerate(candidates[row["row_id"]]) if item is not None]
+        if items:
+            scores = detector_scores(name, model, np.asarray([item["numeric"] for _, item in items]),
+                                     [item["url"] for _, item in items])
+            strongest[ids[items[int(scores.argmin())][0]]] += 1
+    return {"reachable_pages": reachable, "smallest_cover_greedy": cover,
+            "flips_per_edit": dict(zip(ids, learn.flips.sum(axis=0).tolist())),
+            "pages_where_edit_lowers_score_most": {key: value for key, value in strongest.items() if value}}
+
+
 def _checked_inputs(config: dict, step14_path: Path, features_path: Path, phish_path: Path,
                     registry_path: Path) -> dict:
     hashes = {"step14_aggregate": sha256_file(step14_path)}
@@ -263,6 +285,8 @@ def run_design(config: dict, edits_spec: dict, step14_config: dict, registry: di
             cues = model_cues(name, model, detected[name], learn, targets, info,
                               config["minimum_positive_score_reduction"], 1)
             summary["room"] = room_on_learning_pages(learn, cues, config, jobs)
+            summary["edit_diagnostics"] = edit_diagnostics(
+                name, model, learn, detected[name], candidates, edits)
         detectors[name] = summary
     main, gates = detectors[config["main_detector"]], config["gates"]
     room = main.get("room")
@@ -278,7 +302,7 @@ def run_design(config: dict, edits_spec: dict, step14_config: dict, registry: di
                        "attacker_share": len({row["group_id"] for row in attacker_rows})},
             "words": words, "edits": edits, "url_length_median": median_length, "detectors": detectors,
             "checks": checks, "design_passed": all(checks.values()),
-            "development_rows_scored": 0, "held_out_rows_read": 0}
+            "development_rows_scored": 0, "held_out_rows_used": 0}
 
 
 def study_detector(name: str, model, info: dict, rows: dict[str, list[dict]], candidates: dict[str, list],
@@ -403,7 +427,7 @@ def run_evaluation(config: dict, design: dict, features_path: Path, phish_path: 
              "primary_queries": config["primary_queries"], "margin_points": config["margin_points"],
              "detectors": detectors, "skipped_detectors": skipped,
              "main_result": main["contrasts"][MAIN_CONTRAST], "checks_passed": all(main["checks"].values()),
-             "held_out_rows_read": 0}, pages, orders)
+             "held_out_rows_used": 0}, pages, orders)
 
 
 def committed(path: Path) -> bool:

@@ -7,7 +7,7 @@
 On edited page source, does the model-selected cue help an attacker who has already learned from the detector's verdicts? This is Experiment C.
 
 - The training and development partitions were opened by earlier work, so **the result is exploratory**.
-- **The held-out partition is not read.** It needs a separate approval.
+- **No held-out page is parsed, scored or used.** That needs a separate approval. All phishing pages share one source file, so the code streams through it and discards every page that was not selected, as in Step 15.
 - Pages are never requested, opened in a browser or tested for function. A flip does not show that an edited page works.
 
 ## Two stages

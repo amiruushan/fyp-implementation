@@ -137,6 +137,14 @@ class TwoStageTests(unittest.TestCase):
                                room["perfect_hint_success_percent"] - room["trained_success_percent"])
         self.assertNotIn("g1", json.dumps(self.design["detectors"]))
 
+    def test_diagnostics_account_for_every_reachable_page(self):
+        detector = self.design["detectors"]["url_char_numeric"]
+        found = detector["edit_diagnostics"]
+        self.assertEqual(sum(found["pages_where_edit_lowers_score_most"].values()), detector["detected_pages"])
+        self.assertEqual(found["smallest_cover_greedy"][-1]["pages_flipped_so_far"], found["reachable_pages"])
+        self.assertEqual(max(found["flips_per_edit"].values()),
+                         found["smallest_cover_greedy"][0]["pages_flipped_so_far"])
+
     def test_split_keeps_groups_whole(self):
         rows = study.read_rows(self.features, "train")
         detector, attacker = study.split_training(rows, .25, "seed")
