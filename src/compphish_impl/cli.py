@@ -111,6 +111,14 @@ def main(argv: list[str] | None = None) -> int:
     cues.add_argument("--model-dir", type=Path, required=True)
     cues.add_argument("--raw-dir", type=Path, required=True)
     cues.add_argument("--output-dir", type=Path, required=True)
+    vectors = subparsers.add_parser("run-vector-studies", help="Rerun the two CompPhish matched cue studies on feature vectors")
+    vectors.add_argument("--config", type=Path, required=True)
+    vectors.add_argument("--matrix", type=Path, required=True)
+    vectors.add_argument("--registry", type=Path, required=True)
+    vectors.add_argument("--newer-split", type=Path, required=True)
+    vectors.add_argument("--step05-aggregate", type=Path, required=True)
+    vectors.add_argument("--step05-model-dir", type=Path, required=True)
+    vectors.add_argument("--output-dir", type=Path, required=True)
     attacks = subparsers.add_parser("run-dev-attacks", help="Fit train binary prior and run offline source-edit attacks on development")
     attacks.add_argument("--config", type=Path, required=True)
     attacks.add_argument("--poc-matrix", type=Path, required=True)
@@ -330,6 +338,61 @@ def main(argv: list[str] | None = None) -> int:
             _write_json(manifest_path, manifest)
             result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
                       "paired_plans": str(plans_path), "rows": len(plans)}
+        elif args.command == "run-vector-studies":
+            import joblib
+
+            from .vector_studies import load_config, run_vector_studies
+            from .vector_study_verification import verify_vector_studies
+
+            if args.output_dir.exists():
+                raise ValueError(f"Output directory already exists: {args.output_dir}")
+            code = revision(REPO_ROOT)
+            if code["commit"] is None or code["dirty"] is not False:
+                raise ValueError("Commit the protocol and code before running the vector studies")
+            started = perf_counter()
+            summary, traces, models = run_vector_studies(
+                args.config, args.matrix, args.registry, args.newer_split,
+                args.step05_aggregate, args.step05_model_dir)
+            elapsed = perf_counter() - started
+            args.output_dir.mkdir(parents=True, exist_ok=False)
+            traces_path = args.output_dir / "traces.jsonl"
+            with traces_path.open("x", encoding="utf-8") as stream:
+                for trace in traces:
+                    stream.write(json.dumps(trace, sort_keys=True) + "\n")
+            model_hashes = {}
+            for name, model in models.items():
+                model_path = args.output_dir / f"newer_split_{name}.joblib"
+                joblib.dump(model, model_path)
+                model_hashes[name] = sha256_file(model_path)
+            summary["private_traces_sha256"] = sha256_file(traces_path)
+            summary["refitted_model_sha256"] = model_hashes
+            # Verify what was written to disk, not the objects still in memory.
+            with traces_path.open(encoding="utf-8") as stream:
+                saved = [json.loads(line) for line in stream]
+            summary["verification"] = verify_vector_studies(load_config(args.config), summary, saved)
+            summary_path = args.output_dir / "aggregate.json"
+            _write_json(summary_path, summary)
+            manifest = {
+                "schema_version": 1,
+                "stage": "compphish_v4_vector_studies",
+                "created_utc": datetime.now(timezone.utc).isoformat(),
+                "package_version": __version__,
+                "code": code,
+                "environment": environment(),
+                "elapsed_seconds": round(elapsed, 3),
+                "input_sha256": summary["input_sha256"],
+                "aggregate_sha256": sha256_file(summary_path),
+                "private_traces_sha256": summary["private_traces_sha256"],
+                "source_locations": {"matrix": str(args.matrix.resolve()),
+                                     "registry": str(args.registry.resolve()),
+                                     "newer_split": str(args.newer_split.resolve()),
+                                     "step05_aggregate": str(args.step05_aggregate.resolve()),
+                                     "step05_model_dir": str(args.step05_model_dir.resolve())},
+            }
+            manifest_path = args.output_dir / "run_manifest.json"
+            _write_json(manifest_path, manifest)
+            result = {"aggregate": str(summary_path), "manifest": str(manifest_path),
+                      "private_traces": str(traces_path), "rows": len(traces)}
         elif args.command == "run-dev-attacks":
             from .attack_development import run_development
 
