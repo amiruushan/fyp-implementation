@@ -166,7 +166,7 @@ Status: run once under a [protocol](docs/step-19-compphish-vector-studies-protoc
 
 ### 20. Test explanations against a verdict-trained attacker, on feature vectors
 
-Status: [protocol](docs/step-20-cue-aware-vector-protocol.md) committed before any run on the dataset.
+Status: **complete, exploratory.** See the [protocol](docs/step-20-cue-aware-vector-protocol.md) and [results](docs/step-20-cue-aware-vector-results.md). The cue adds no material benefit to a verdict-trained attacker at five queries, but almost no room was left for one.
 
 - Compare trained and untrained attackers with and without the cue, add FIGA, and compare explanation types.
 - Treat every result as exploratory, because both partitions were already opened.
@@ -174,7 +174,7 @@ Status: [protocol](docs/step-20-cue-aware-vector-protocol.md) committed before a
 
 ### 21. Repeat the test on edited Phish360 source
 
-Status: [protocol](docs/step-21-phish360-cue-aware-source-protocol.md) committed before any run on the dataset.
+Status: **stopped at the design stage.** See the [protocol](docs/step-21-phish360-cue-aware-source-protocol.md) and [results](docs/step-21-phish360-cue-aware-source-results.md). Two edit lists gave 0.0 points of room, so the development and held-out partitions were not used.
 
 - Refit the detectors on three quarters of the training groups and let the attacker learn on the rest.
 - Use the development partition once, and only if the learning pages show at least 10 points of room.
