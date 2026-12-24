@@ -44,7 +44,7 @@ Differences in points, with 98.75% group intervals. All four are labelled **no m
 | Comparison | Difference |
 | --- | --- |
 | One cue minus random cue | 0.06 [-0.10, 0.23] |
-| Top three minus one cue | 0.10 [-0.05, 0.28] |
+| Top three minus one cue | 0.10 [-0.04, 0.28] |
 | SHAP minus one cue | 0.05 [-0.21, 0.23] |
 | LIME minus one cue | 0.01 [-0.16, 0.18] |
 
