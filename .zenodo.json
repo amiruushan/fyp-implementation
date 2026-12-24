@@ -1,0 +1,11 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {"name": "Kahandagamage, Amiru Ushan", "orcid": "0009-0008-6491-3278"},
+    {"name": "Edirisooriya, Maninda", "orcid": "0009-0007-0340-8940"},
+    {"name": "Chandradeva, Lakshika", "orcid": "0009-0003-7558-5744"},
+    {"name": "Aponso, Achala", "orcid": "0000-0002-7256-365X"}
+  ]
+}
