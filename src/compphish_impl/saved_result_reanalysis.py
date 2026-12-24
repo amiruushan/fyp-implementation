@@ -298,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
         "random_cue_precision": random_cue_precision(vector, step19),
         "headroom_precision": headroom_precision(archives),
         "budget_curves": budget_curves(vector, step19)}
+    result = json.loads(json.dumps(result, allow_nan=False), parse_float=lambda text: round(float(text), 4))
     with args.output.open("x", encoding="utf-8") as stream:
         stream.write(json.dumps(result, indent=1, sort_keys=True, allow_nan=False) + "\n")
     return 0

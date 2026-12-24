@@ -195,6 +195,13 @@ Status: **stopped at the placebo check.** See the [protocol](docs/step-23-verdic
 - Give every attacker the same query limit, learning weight and number of pages, and compare real cues with random cues.
 - **Exit:** one reported post hoc result, with no further correction.
 
+### 24. Reanalyse saved results
+
+Status: **done, post hoc.** See the [results](docs/step-24-saved-result-reanalysis.md).
+
+- Count learning verdicts, report the precision of the two failed requirements, and give success at every query limit, without any new detector query.
+- **Exit:** descriptive results only. Neither failed requirement is met by pooling.
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.
