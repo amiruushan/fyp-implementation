@@ -133,7 +133,7 @@ The rehearsal met every condition of the opening rule, and gave the same answers
 - **No deviation in data, settings, code or rules.** The reserved pages were opened once. A marker now blocks a second opening.
 - The computer's safety check stopped the final command before it started. It then ran once, after amiru's typed approval. Nothing had been opened in between.
 - No reserved page was unreadable. The limit of 10 pages per group left 1,943 of the 2,058 reserved pages.
-- For boosting, 61 half-feature sets were redrawn for low recall and 42 for too few learning groups. For logistic regression the counts are 326 and 105. The pools therefore describe feature sets that pass these rules, not all feature sets.
+- Half-feature sets were redrawn when a detector had low recall or too few learning groups: 61 times for 42 of the 160 boosting detectors, and 326 times for 105 of the 160 logistic regression detectors. The pools therefore describe feature sets that pass these rules, not all feature sets.
 - In the rehearsal, the logistic regression settings and its full-feature detector could not be built under these rules. In the final test, with more training pages, all settings were built.
 - The final run's code, settings and library versions match the rehearsal's. Every pool average and t interval was recalculated from the saved pool values and matched. The committed aggregate is byte-identical to the file from the run (sha256 `42e0a371...badc`).
 
