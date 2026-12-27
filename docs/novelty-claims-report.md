@@ -1,6 +1,6 @@
 # Claims report for the novelty work (Steps 25 to 27)
 
-This report says what each result allows the paper to claim. It does not edit the manuscript. Section numbers refer to manuscript v24.
+This report says what each result allows the paper to claim.
 
 ## Results by stage
 
@@ -58,22 +58,3 @@ Guo et al. (ICML 2026, arXiv 2506.22740) was read in part. Check these lines aga
 | The bound on the gain | Little. It is a standard argument about information, and should be presented as a tool | **Nothing** as a statistical method |
 
 Also already known, and to be cited as such: rotation, splitting features between classifiers, and the fact that leaking a random choice weakens it. See the [prior-art check](step-26-prior-art-check.md). The nearest works are arXiv 2502.01313, 2402.08758 and 1504.06058. A search cannot prove that no equivalent exists.
-
-## Which parts of the paper would need to change
-
-| Part of v24 | Change needed |
-| --- | --- |
-| Abstract, contributions, conclusion | Add the prospective result with its limit of one edited try and its use of feature vectors |
-| Section IX (rotation), its table, figure and RQ6 | Add Step 27 as the confirming test. Keep Step 26 marked exploratory |
-| Sections VII-B, VII-C and XIII | They say the reserved Phish360 pages were not used by any detector or attack. That is true only until Step 27. Give the earlier reads (1,658 pages, features for 35) |
-| Proposition on rotation | No change in content. State that it is a standard argument |
-| Evidence classes | Step 27 is the prospective result for rotation. The plan was registered in the repository only |
-| Discussion | Low recall, all defences weak after one edited try, averaging, one full-feature detector |
-| Limitations | Same archive, large differences between pools, no real page edits, no user study, reserved pages used up |
-| Related work | Check that the works named above are cited |
-| Reproducibility and data statement | Cite a release that contains Steps 25 to 27 |
-| Supplement | Secondary claims, all settings, both intervals, spread over pools, redraws |
-
-## Effect on novelty
-
-An independent check before the final test put novelty at 6.5, rising to 7 if Step 27 confirmed the effect. It did. That is an opinion, not a measurement, and no result here supports promising more than 7.
