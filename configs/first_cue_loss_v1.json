@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "exploratory_on_previously_opened_data",
+  "query_budgets": [2, 3, 5, 10, 20],
+  "primary_queries": 5,
+  "primary_cue_set": "feature",
+  "margin_points": 5.0,
+  "interval_level": 0.95,
+  "bootstrap": {"unit": "connected_group", "replicates": 10000, "seed": 20261227},
+  "reproduction_tolerance_points": 1e-9,
+  "published_inputs": {
+    "step05": "data/manifests/step05_detector_baselines_aggregate.json",
+    "step06": "data/manifests/step06_cue_interface_aggregate.json",
+    "step07": "data/manifests/step07_offline_source_attacks_aggregate.json",
+    "step14": "data/manifests/step14_phish360_detector_training_aggregate.json",
+    "step15": "data/manifests/step15_phish360_dev_attacks_aggregate.json",
+    "step18": "data/manifests/step18_phish360_bounded_cue_development_aggregate.json",
+    "step20": "data/manifests/step20_cue_aware_vector_aggregate.json"
+  }
+}

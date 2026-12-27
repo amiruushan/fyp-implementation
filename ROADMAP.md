@@ -213,3 +213,7 @@ Each step ends with a short evidence report: what changed, commands run, checks 
 - PoC repository: <https://github.com/amiruushan/fyp-poc>; original aggregate `data/manifests/compphish_v4_final_results.json`; newer frozen branch record at commit `0a02272b5c9b00a5ca8c1666af9f0c8ba5febb70` with `configs/random_cue_evaluation_frozen_v2.json` and `data/manifests/compphish_v4_random_cue_final_results.json`.
 - Dataset publisher: <https://data.mendeley.com/datasets/fmbs4kp9wz/4>.
 - IEEE Access preparation and reproducibility: <https://ieeeaccess.ieee.org/authors/preparing-your-article/> and <https://ieeeaccess.ieee.org/authors/reproducibility/>.
+
+## Step 25 - Largest loss from any first cue
+
+Status: **protocol and code ready, not run.** See the [protocol](docs/step-25-first-cue-loss-protocol.md) and the [prior-art check](docs/step-25-prior-art-check.md).
