@@ -210,6 +210,10 @@ Status: **done, exploratory.** One forced change could not cost T five points at
 
 Status: **run once, exploratory.** For detectors with different features, yes: rotation took 31.55 points from a two-query attacker and a truthful cue gave 24.25 back; a cue computed from the whole pool gave nothing back. With shared features, rotation gave little protection. See the [results](docs/step-26-detector-rotation-results.md) and the [protocol](docs/step-26-detector-rotation-protocol.md).
 
+## Step 27 - Confirming test of Step 26 on new pages
+
+Status: **draft preregistration, waiting for approval.** Nothing downloaded. See the [draft](docs/step-27-confirmatory-rotation-preregistration.md).
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.
