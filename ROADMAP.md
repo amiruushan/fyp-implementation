@@ -208,7 +208,7 @@ Status: **done, exploratory.** One forced change could not cost T five points at
 
 ## Step 26 - Do truthful explanations undo detector rotation?
 
-Status: **protocol and code ready, not run on phishing data.** See the [protocol](docs/step-26-detector-rotation-protocol.md).
+Status: **run once, exploratory.** For detectors with different features, yes: rotation took 31.55 points from a two-query attacker and a truthful cue gave 24.25 back; a cue computed from the whole pool gave nothing back. With shared features, rotation gave little protection. See the [results](docs/step-26-detector-rotation-results.md) and the [protocol](docs/step-26-detector-rotation-protocol.md).
 
 ## Operating rule for this project
 
