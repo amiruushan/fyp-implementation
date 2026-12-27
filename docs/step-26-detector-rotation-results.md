@@ -87,7 +87,10 @@ So in this test the truthful explanation removed the advantage of rotation over 
 ## Limits
 
 - The pages are not new. A confirming test needs data no step has used.
-- The effect needs detectors that differ and an attacker with two or three queries.
+- The effect needs detectors that differ. It is large only at two queries, which means the unedited page plus **one edited try**.
+- Not all of the protection comes from hiding the detector. Told which detector is active, the attacker still stays 3.4 points below the single-detector case, because the 150 learning pages are split across four detectors.
+- Rotation was not compared with averaging the same four detectors, which a defender could do instead. Step 27 plans this.
+- Success against a single detector is already near its maximum, so the 0.22-point gain there leaves little room and says little about cues in general.
 - There are only five pools per setting, and they vary widely.
 - Pages are edited as feature vectors. Whether real page edits behave the same way is not tested here.
 - Only one rotation scheme, one kind of cue and one kind of attacker were tested.
