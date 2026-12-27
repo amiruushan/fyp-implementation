@@ -206,6 +206,10 @@ Status: **done, post hoc.** See the [results](docs/step-24-saved-result-reanalys
 
 Status: **done, exploratory.** One forced change could not cost T five points at five queries; forcing a whole feature is unclear for boosting source edits. See the [results](docs/step-25-first-cue-loss-results.md), the [protocol](docs/step-25-first-cue-loss-protocol.md) and the [prior-art check](docs/step-25-prior-art-check.md).
 
+## Step 26 - Do truthful explanations undo detector rotation?
+
+Status: **protocol and code ready, not run on phishing data.** See the [protocol](docs/step-26-detector-rotation-protocol.md).
+
 ## Operating rule for this project
 
 Each step ends with a short evidence report: what changed, commands run, checks passed or failed, numbers and denominators, unresolved limitations, and the exact next decision. The researcher directs when to advance. No favorable outcome is assumed, and a failed feasibility gate changes the claim rather than the saved result.

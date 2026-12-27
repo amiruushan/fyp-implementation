@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "exploratory_on_previously_opened_data",
+  "pool": {"detectors": 4, "features_each": 6, "pools": 5, "seed": 20261228,
+           "minimum_development_recall": 0.3, "maximum_redraws": 200},
+  "same_feature_pool": {"row_share": 0.5, "seed": 20261229},
+  "false_positive_target": 0.02,
+  "query_budgets": [2, 3, 5, 10, 20],
+  "primary_queries": 2,
+  "learning_pages": 150,
+  "learning_draws": 20,
+  "learning_seed": 20261230,
+  "random_cue_seed": 20261231,
+  "margin_points": 5.0,
+  "main_detector": "gradient_boosting",
+  "interval_level": 0.9875,
+  "bootstrap": {"unit": "connected_group", "replicates": 10000, "seed": 20270101},
+  "minimum_groups": 200
+}
