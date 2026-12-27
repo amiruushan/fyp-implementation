@@ -212,7 +212,7 @@ Status: **run once, exploratory.** For detectors with different features, yes: r
 
 ## Step 27 - Confirming test of Step 26 on new pages
 
-Status: **approved, not yet run.** A rehearsal on open Phish360 pages comes first. The reserved pages are opened once, and only if it passes. See the [plan](docs/step-27-confirmatory-rotation-preregistration.md).
+Status: **run once, prospective; all three main claims supported.** On reserved Phish360 pages, with one edited try, rotation took 19.81 points from the attacker, a truthful cue gave 12.98 back and a pool cue 0.47. With nine of 12 features each the answer is "unclear", and with two edited tries it is "no". The reserved pages are now used up. See the [results](docs/step-27-confirmatory-rotation-results.md), the [plan](docs/step-27-confirmatory-rotation-preregistration.md) and the [claims report for Steps 25 to 27](docs/novelty-claims-report.md).
 
 ## Operating rule for this project
 
