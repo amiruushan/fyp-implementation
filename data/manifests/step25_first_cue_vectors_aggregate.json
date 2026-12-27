@@ -1,0 +1,2141 @@
+{
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261227,
+    "unit": "connected_group"
+  },
+  "config_sha256": "6802bc3c5ce1e4bf7da6d58fe0a6179ace00e6382d04303b5f563b1ea5ab0dba",
+  "input_sha256": {
+    "matrix": "a969f207f16f98c87645424a127cd45fbbaffc300c42bcd2865b3284b1f0d602",
+    "model_gradient_boosting": "2ab8f7a209f3f682e68f4bbfecd90da3d7fd7ebe96be6179da5cb84773c7ad63",
+    "model_logistic_regression": "111a52020fc85b89941957316cf87a702c9d69ae50cfc013ec3f6e17bdf79827",
+    "registry": "490016329c52db7016477cd3a8f0bd5946e7e86b8a31a737b843af78d88acbb4",
+    "step05": "74a8ae36dc7d9e011cdea64eda1c33294afb83a2b0222d49a272721a8f2114fd",
+    "step20": "e20465a0a6076c7b22056d21967c62efb9265baccf92e8a1ffba8c69732e605b"
+  },
+  "interval_level": 0.95,
+  "margin_points": 5.0,
+  "phish360_reserved_opened": false,
+  "primary_queries": 5,
+  "schema_version": 1,
+  "settings": {
+    "gradient_boosting": {
+      "by_queries": {
+        "10": {
+          "attacker_success_percent": 91.38998682476944,
+          "displacement_room_one_try": {
+            "interval_points": [
+              0.0,
+              0.13440860215053765
+            ],
+            "points": 0.05270092226613966
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.08807588075880761,
+              0.36895674300254455
+            ],
+            "points": 0.21080368906455865
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  -0.7246376811594203,
+                  -0.12047620863199643
+                ],
+                "points": -0.38866930171278
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  0.2714622908186341,
+                  1.1250121280724446
+                ],
+                "points": 0.6521739130434782
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.0023715415019762848,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  0.13550135501355012,
+                  0.4832221251643258
+                ],
+                "points": 0.2898550724637681
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.13550135501355012,
+                  0.4832221251643258
+                ],
+                "points": 0.2898550724637681
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.10695103084115294,
+                  0.34766228731082816
+                ],
+                "points": 0.21739130434782608
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.10695103084115294,
+                  0.34766228731082816
+                ],
+                "points": 0.21739130434782608
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.13802190059456623
+                ],
+                "points": 0.05928853754940712
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.119381556790749,
+                  0.44192351598173507
+                ],
+                "points": 0.2635046113306983
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.119381556790749,
+                  0.44192351598173507
+                ],
+                "points": 0.2635046113306983
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.1004016064257028,
+                  0.34119147404961475
+                ],
+                "points": 0.21080368906455865
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.1004016064257028,
+                  0.34119147404961475
+                ],
+                "points": 0.21080368906455865
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.14667156208277696
+                ],
+                "points": 0.06587615283267459
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.020604395604395608,
+                  0.2113631120907005
+                ],
+                "points": 0.10540184453227933
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.03382949932341001,
+                  0.2252279685288211
+                ],
+                "points": 0.11857707509881424
+              },
+              "draw_blind": {
+                "interval_points": [
+                  -0.020662583900278506,
+                  0.14864990455139154
+                ],
+                "points": 0.05928853754940712
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.020269586388007448,
+                  0.16688083040973756
+                ],
+                "points": 0.08563899868247696
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  -0.12516469038208167,
+                  0.06064894638628499
+                ],
+                "points": -0.019762845849802365
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.1374294786889753,
+                  0.538367580875907
+                ],
+                "points": 0.31620553359683795
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.1374294786889753,
+                  0.538367580875907
+                ],
+                "points": 0.31620553359683795
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.11110748476936469,
+                  0.44534412955465585
+                ],
+                "points": 0.25691699604743085
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.11110748476936469,
+                  0.44534412955465585
+                ],
+                "points": 0.25691699604743085
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.012918649546556537,
+                  0.28417873529313925
+                ],
+                "points": 0.1317523056653491
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              0.0,
+              0.13440860215053765
+            ],
+            "points": 0.05270092226613966
+          }
+        },
+        "2": {
+          "attacker_success_percent": 86.04084321475625,
+          "displacement_room_one_try": {
+            "interval_points": [
+              82.22497152946701,
+              89.37811617587738
+            ],
+            "points": 86.04084321475626
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  16.40903536687883,
+                  24.165659826068968
+                ],
+                "points": 20.223978919631094
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  61.216357030742586,
+                  70.48220905953039
+                ],
+                "points": 65.81686429512517
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.0,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  67.48340797560627,
+                  75.35409623749581
+                ],
+                "points": 71.51515151515152
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  67.64954698693637,
+                  75.51402343404195
+                ],
+                "points": 71.6798418972332
+              },
+              "draw_blind": {
+                "interval_points": [
+                  67.4363953242275,
+                  75.32317196160582
+                ],
+                "points": 71.48221343873519
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  67.58061947811794,
+                  75.44405307903902
+                ],
+                "points": 71.61396574440053
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  67.43295792614373,
+                  75.31638473244837
+                ],
+                "points": 71.47562582345192
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  82.22497152946701,
+                  89.37811617587738
+                ],
+                "points": 86.04084321475626
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              82.22497152946701,
+              89.37811617587738
+            ],
+            "points": 86.04084321475626
+          }
+        },
+        "20": {
+          "attacker_success_percent": 91.83135704874836,
+          "displacement_room_one_try": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.0,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          }
+        },
+        "3": {
+          "attacker_success_percent": 90.45454545454545,
+          "displacement_room_one_try": {
+            "interval_points": [
+              3.684184140163242,
+              5.18794768250746
+            ],
+            "points": 4.413702239789196
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              3.9534844961240307,
+              5.784090612570499
+            ],
+            "points": 4.841897233201581
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  0.6326775058917916,
+                  2.672646669169896
+                ],
+                "points": 1.6534914361001316
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  6.07191230594705,
+                  9.273523985239853
+                ],
+                "points": 7.6021080368906455
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.05303030303030303,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  8.264828080844522,
+                  11.190831218555818
+                ],
+                "points": 9.7167325428195
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  8.264828080844522,
+                  11.190831218555818
+                ],
+                "points": 9.7167325428195
+              },
+              "draw_blind": {
+                "interval_points": [
+                  7.053776419394945,
+                  9.354694473437949
+                ],
+                "points": 8.194993412384717
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  7.053776419394945,
+                  9.354694473437949
+                ],
+                "points": 8.194993412384717
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  5.738545876365815,
+                  7.78460569105691
+                ],
+                "points": 6.73913043478261
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  7.883895131086143,
+                  10.658095623045838
+                ],
+                "points": 9.255599472990777
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  7.883895131086143,
+                  10.658095623045838
+                ],
+                "points": 9.255599472990777
+              },
+              "draw_blind": {
+                "interval_points": [
+                  6.825452112018265,
+                  9.073354406596662
+                ],
+                "points": 7.944664031620554
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  6.825452112018265,
+                  9.073354406596662
+                ],
+                "points": 7.944664031620554
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  5.412346665796686,
+                  7.454843095369841
+                ],
+                "points": 6.409749670619237
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  5.351820185639377,
+                  7.441437542817994
+                ],
+                "points": 6.376811594202897
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  5.421370413387693,
+                  7.5
+                ],
+                "points": 6.442687747035572
+              },
+              "draw_blind": {
+                "interval_points": [
+                  4.930263444342968,
+                  6.823396284036189
+                ],
+                "points": 5.862977602108037
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  4.993646759847523,
+                  6.877595573404793
+                ],
+                "points": 5.928853754940711
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  4.458077235956073,
+                  6.3273774788561585
+                ],
+                "points": 5.375494071146244
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  80.8143406072916,
+                  88.17475448495682
+                ],
+                "points": 84.69696969696969
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  80.8143406072916,
+                  88.17475448495682
+                ],
+                "points": 84.69696969696969
+              },
+              "draw_blind": {
+                "interval_points": [
+                  80.8143406072916,
+                  88.17475448495682
+                ],
+                "points": 84.69696969696969
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  80.8143406072916,
+                  88.17475448495682
+                ],
+                "points": 84.69696969696969
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  80.80474619575936,
+                  88.17010718636607
+                ],
+                "points": 84.69038208168642
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              3.684184140163242,
+              5.18794768250746
+            ],
+            "points": 4.413702239789196
+          }
+        },
+        "5": {
+          "attacker_success_percent": 91.10671936758892,
+          "displacement_room_one_try": {
+            "interval_points": [
+              0.17693159832740438,
+              0.5037349589262987
+            ],
+            "points": 0.32938076416337286
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.33197831978319786,
+              0.8490657099147665
+            ],
+            "points": 0.5731225296442688
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  -1.12991435044769,
+                  -0.19053073044620936
+                ],
+                "points": -0.6060606060606062
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  0.8068730158730159,
+                  2.3360842999614775
+                ],
+                "points": 1.5085638998682476
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.006653491436100132,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  0.5988666060143171,
+                  1.4294435832997026
+                ],
+                "points": 0.9947299077733861
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.5988666060143171,
+                  1.4294435832997026
+                ],
+                "points": 0.9947299077733861
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.4506389436646948,
+                  1.0560625814863103
+                ],
+                "points": 0.7378129117259552
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.4506389436646948,
+                  1.0560625814863103
+                ],
+                "points": 0.7378129117259552
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.2810365791225107,
+                  0.7257121182040054
+                ],
+                "points": 0.4874835309617918
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.54687242671278,
+                  1.2938512272499576
+                ],
+                "points": 0.9025032938076416
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.54687242671278,
+                  1.2938512272499576
+                ],
+                "points": 0.9025032938076416
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.4166666666666667,
+                  0.9677630467826378
+                ],
+                "points": 0.6785243741765481
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.4166666666666667,
+                  0.9677630467826378
+                ],
+                "points": 0.6785243741765481
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.2714646464646465,
+                  0.6939040207522698
+                ],
+                "points": 0.4677206851119895
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.2581499824684432,
+                  0.7918342001369402
+                ],
+                "points": 0.5138339920948617
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.3063863100434311,
+                  0.8153772739063255
+                ],
+                "points": 0.5467720685111989
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.19946210277306792,
+                  0.6575346924942922
+                ],
+                "points": 0.42160737812911725
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.25034746989221607,
+                  0.6844134754662321
+                ],
+                "points": 0.45454545454545453
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.1349527882143564,
+                  0.5414537073714634
+                ],
+                "points": 0.3293807641633728
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.9925045677538161,
+                  2.1842138490164804
+                ],
+                "points": 1.5612648221343874
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.9925045677538161,
+                  2.1842138490164804
+                ],
+                "points": 1.5612648221343874
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.8002579365079365,
+                  1.7567610116413643
+                ],
+                "points": 1.2582345191040845
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.8002579365079365,
+                  1.7567610116413643
+                ],
+                "points": 1.2582345191040845
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.6142610489234978,
+                  1.4285714285714286
+                ],
+                "points": 1.0013175230566538
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              0.17693159832740438,
+              0.5037349589262987
+            ],
+            "points": 0.32938076416337286
+          }
+        }
+      },
+      "draws": 20,
+      "five_point_answers": {
+        "candidate:draw_aware": "no",
+        "candidate:draw_aware_or_no_cue": "no",
+        "candidate:draw_blind": "no",
+        "candidate:draw_blind_or_no_cue": "no",
+        "candidate:draw_blind_split_draws": "no",
+        "feature:draw_aware": "no",
+        "feature:draw_aware_or_no_cue": "no",
+        "feature:draw_blind": "no",
+        "feature:draw_blind_or_no_cue": "no",
+        "feature:draw_blind_split_draws": "no",
+        "nameable_feature:draw_aware": "no",
+        "nameable_feature:draw_aware_or_no_cue": "no",
+        "nameable_feature:draw_blind": "no",
+        "nameable_feature:draw_blind_or_no_cue": "no",
+        "nameable_feature:draw_blind_split_draws": "no",
+        "whole_feature:draw_aware": "no",
+        "whole_feature:draw_aware_or_no_cue": "no",
+        "whole_feature:draw_blind": "no",
+        "whole_feature:draw_blind_or_no_cue": "no",
+        "whole_feature:draw_blind_split_draws": "no"
+      },
+      "fixed_order_check": {
+        "page_cue_budget_cases": 106525,
+        "passed": true
+      },
+      "groups": 539,
+      "largest_single_feature_share_of_pages": 0.010540184453227932,
+      "main_answer": "no",
+      "mean_candidates": 16.069828722002637,
+      "mean_features_with_a_change": 12.0,
+      "mean_nameable_features": 3.5217391304347827,
+      "order_keyed_rule_against_step20": {
+        "forced_cue": {
+          "page_draws_with_other_query_count": 0,
+          "published_success_percent": {
+            "10": 91.7786561264822,
+            "2": 65.81686429512517,
+            "20": 91.83135704874836,
+            "3": 88.80105401844533,
+            "5": 91.71277997364953
+          },
+          "success_percent": {
+            "10": 91.77865612648222,
+            "2": 65.81686429512517,
+            "20": 91.83135704874836,
+            "3": 88.80105401844533,
+            "5": 91.71277997364953
+          }
+        },
+        "trained_none": {
+          "page_draws_with_other_query_count": 1,
+          "published_success_percent": {
+            "10": 91.3965744400527,
+            "2": 86.04084321475626,
+            "20": 91.83135704874836,
+            "3": 90.45454545454544,
+            "5": 91.10671936758892
+          },
+          "success_percent": {
+            "10": 91.38998682476944,
+            "2": 86.04084321475625,
+            "20": 91.83135704874836,
+            "3": 90.45454545454545,
+            "5": 91.10671936758892
+          }
+        }
+      },
+      "pages": 759,
+      "pages_without_any_cue": 0,
+      "worst_feature_pages_at_primary": {
+        "has_embedded_url": 1,
+        "has_inline_event_handlers": 5,
+        "has_missing_title": 1,
+        "no_of_forms": 4,
+        "no_of_images": 2,
+        "no_of_slashes_inpath": 7,
+        "num_query_params": 3,
+        "numeric_proportion": 1,
+        "url_entropy": 4,
+        "url_length": 8,
+        "uses_https": 1
+      }
+    },
+    "logistic_regression": {
+      "by_queries": {
+        "10": {
+          "attacker_success_percent": 98.72665534804754,
+          "displacement_room_one_try": {
+            "interval_points": [
+              0.0,
+              0.26833631484794274
+            ],
+            "points": 0.08488964346349745
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.0,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.26833631484794274
+                ],
+                "points": 0.08488964346349745
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              0.0,
+              0.26833631484794274
+            ],
+            "points": 0.08488964346349745
+          }
+        },
+        "2": {
+          "attacker_success_percent": 98.03904923599322,
+          "displacement_room_one_try": {
+            "interval_points": [
+              96.84250348423683,
+              99.03749494388822
+            ],
+            "points": 98.03904923599322
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  3.404535093299406,
+                  7.985713491062818
+                ],
+                "points": 5.551782682512734
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  89.90689013035382,
+                  94.79690465973344
+                ],
+                "points": 92.48726655348048
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.0,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  82.40608398712357,
+                  88.99513776337116
+                ],
+                "points": 85.81494057724959
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  82.48772641922419,
+                  89.05686280951258
+                ],
+                "points": 85.89983022071308
+              },
+              "draw_blind": {
+                "interval_points": [
+                  82.40608398712357,
+                  88.99513776337116
+                ],
+                "points": 85.81494057724959
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  82.48772641922419,
+                  89.05686280951258
+                ],
+                "points": 85.89983022071308
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  82.40608398712357,
+                  88.99513776337116
+                ],
+                "points": 85.81494057724959
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  96.84250348423683,
+                  99.03749494388822
+                ],
+                "points": 98.03904923599322
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              96.84250348423683,
+              99.03749494388822
+            ],
+            "points": 98.03904923599322
+          }
+        },
+        "20": {
+          "attacker_success_percent": 98.81154499151104,
+          "displacement_room_one_try": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.0,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.0
+                ],
+                "points": 0.0
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          }
+        },
+        "3": {
+          "attacker_success_percent": 98.48047538200339,
+          "displacement_room_one_try": {
+            "interval_points": [
+              0.16101013794487948,
+              0.7820926754362604
+            ],
+            "points": 0.4414261460101868
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.2321370593692023,
+              1.539089010055233
+            ],
+            "points": 0.7640067911714771
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  -0.5341658315929458,
+                  -0.03508771929824562
+                ],
+                "points": -0.24617996604414266
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  0.5626105943738657,
+                  2.6194627844595404
+                ],
+                "points": 1.4516129032258065
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.01129032258064516,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  0.6052508293732629,
+                  2.9709424750092546
+                ],
+                "points": 1.5704584040747027
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.6052508293732629,
+                  2.9709424750092546
+                ],
+                "points": 1.5704584040747027
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.49995704467353985,
+                  2.353468318638597
+                ],
+                "points": 1.2733446519524616
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.49995704467353985,
+                  2.353468318638597
+                ],
+                "points": 1.2733446519524616
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.24492800274050278,
+                  1.53420930347908
+                ],
+                "points": 0.8064516129032258
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.4702860578611054,
+                  2.2287266454032486
+                ],
+                "points": 1.2054329371816639
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.4702860578611054,
+                  2.2287266454032486
+                ],
+                "points": 1.2054329371816639
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.41459369817578773,
+                  1.7145979393450435
+                ],
+                "points": 0.9847198641765704
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.41459369817578773,
+                  1.7145979393450435
+                ],
+                "points": 0.9847198641765704
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.33276413154575835,
+                  1.4081062422385269
+                ],
+                "points": 0.8149405772495755
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.22806943456614512,
+                  1.1147228481706888
+                ],
+                "points": 0.6196943972835315
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.22806943456614512,
+                  1.1147228481706888
+                ],
+                "points": 0.6196943972835315
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.20905053845716062,
+                  0.9773828756058158
+                ],
+                "points": 0.5517826825127334
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.20905053845716062,
+                  0.9773828756058158
+                ],
+                "points": 0.5517826825127334
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.20456560283687958,
+                  0.8776212510497476
+                ],
+                "points": 0.5093378607809848
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  83.93616561142603,
+                  90.57436521454677
+                ],
+                "points": 87.44482173174872
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  83.93616561142603,
+                  90.57436521454677
+                ],
+                "points": 87.44482173174872
+              },
+              "draw_blind": {
+                "interval_points": [
+                  83.93616561142603,
+                  90.57436521454677
+                ],
+                "points": 87.44482173174872
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  83.93616561142603,
+                  90.57436521454677
+                ],
+                "points": 87.44482173174872
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  83.93616561142603,
+                  90.57436521454677
+                ],
+                "points": 87.44482173174872
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              0.16101013794487948,
+              0.7820926754362604
+            ],
+            "points": 0.4414261460101868
+          }
+        },
+        "5": {
+          "attacker_success_percent": 98.55687606112055,
+          "displacement_room_one_try": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          },
+          "extra_loss_from_recomputing": {
+            "interval_points": [
+              0.0,
+              0.38194867886178857
+            ],
+            "points": 0.14431239388794567
+          },
+          "observed": {
+            "forced_cue": {
+              "loss": {
+                "interval_points": [
+                  -0.44014084507042256,
+                  0.0
+                ],
+                "points": -0.1697792869269949
+              },
+              "worst_minus_observed": {
+                "interval_points": [
+                  0.0,
+                  0.7622731397459163
+                ],
+                "points": 0.3140916808149406
+              }
+            }
+          },
+          "share_of_page_draws_beyond_displacement_room": 0.0014431239388794568,
+          "worst_loss": {
+            "candidate": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              }
+            },
+            "feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              }
+            },
+            "nameable_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.0,
+                  0.38194867886178857
+                ],
+                "points": 0.14431239388794567
+              }
+            },
+            "whole_feature": {
+              "draw_aware": {
+                "interval_points": [
+                  0.08333333333333334,
+                  0.817559969740241
+                ],
+                "points": 0.398981324278438
+              },
+              "draw_aware_or_no_cue": {
+                "interval_points": [
+                  0.08333333333333334,
+                  0.817559969740241
+                ],
+                "points": 0.398981324278438
+              },
+              "draw_blind": {
+                "interval_points": [
+                  0.08333333333333334,
+                  0.817559969740241
+                ],
+                "points": 0.398981324278438
+              },
+              "draw_blind_or_no_cue": {
+                "interval_points": [
+                  0.08333333333333334,
+                  0.817559969740241
+                ],
+                "points": 0.398981324278438
+              },
+              "draw_blind_split_draws": {
+                "interval_points": [
+                  0.08333333333333334,
+                  0.6610169491525425
+                ],
+                "points": 0.3395585738539898
+              }
+            }
+          },
+          "worst_loss_if_resuming": {
+            "interval_points": [
+              0.0,
+              0.0
+            ],
+            "points": 0.0
+          }
+        }
+      },
+      "draws": 20,
+      "five_point_answers": {
+        "candidate:draw_aware": "no",
+        "candidate:draw_aware_or_no_cue": "no",
+        "candidate:draw_blind": "no",
+        "candidate:draw_blind_or_no_cue": "no",
+        "candidate:draw_blind_split_draws": "no",
+        "feature:draw_aware": "no",
+        "feature:draw_aware_or_no_cue": "no",
+        "feature:draw_blind": "no",
+        "feature:draw_blind_or_no_cue": "no",
+        "feature:draw_blind_split_draws": "no",
+        "nameable_feature:draw_aware": "no",
+        "nameable_feature:draw_aware_or_no_cue": "no",
+        "nameable_feature:draw_blind": "no",
+        "nameable_feature:draw_blind_or_no_cue": "no",
+        "nameable_feature:draw_blind_split_draws": "no",
+        "whole_feature:draw_aware": "no",
+        "whole_feature:draw_aware_or_no_cue": "no",
+        "whole_feature:draw_blind": "no",
+        "whole_feature:draw_blind_or_no_cue": "no",
+        "whole_feature:draw_blind_split_draws": "no"
+      },
+      "fixed_order_check": {
+        "page_cue_budget_cases": 83360,
+        "passed": true
+      },
+      "groups": 425,
+      "largest_single_feature_share_of_pages": 0.003395585738539898,
+      "main_answer": "no",
+      "mean_candidates": 16.30560271646859,
+      "mean_features_with_a_change": 12.0,
+      "mean_nameable_features": 3.9151103565365024,
+      "order_keyed_rule_against_step20": {
+        "forced_cue": {
+          "page_draws_with_other_query_count": 0,
+          "published_success_percent": {
+            "10": 98.72665534804754,
+            "2": 92.48726655348048,
+            "20": 98.81154499151104,
+            "3": 98.72665534804754,
+            "5": 98.72665534804754
+          },
+          "success_percent": {
+            "10": 98.72665534804754,
+            "2": 92.48726655348048,
+            "20": 98.81154499151104,
+            "3": 98.72665534804754,
+            "5": 98.72665534804754
+          }
+        },
+        "trained_none": {
+          "page_draws_with_other_query_count": 0,
+          "published_success_percent": {
+            "10": 98.72665534804754,
+            "2": 98.03904923599322,
+            "20": 98.81154499151104,
+            "3": 98.48047538200339,
+            "5": 98.55687606112055
+          },
+          "success_percent": {
+            "10": 98.72665534804754,
+            "2": 98.03904923599322,
+            "20": 98.81154499151104,
+            "3": 98.48047538200339,
+            "5": 98.55687606112055
+          }
+        }
+      },
+      "pages": 589,
+      "pages_without_any_cue": 0,
+      "worst_feature_pages_at_primary": {
+        "has_embedded_url": 1,
+        "uses_https": 2
+      }
+    }
+  },
+  "stage": "step25_first_cue_loss_vectors",
+  "status": "exploratory_on_previously_opened_data",
+  "verification": {
+    "gradient_boosting": {
+      "passed": true,
+      "recounted_losses": 40,
+      "replayed_orders": 441280
+    },
+    "logistic_regression": {
+      "passed": true,
+      "recounted_losses": 40,
+      "replayed_orders": 345220
+    }
+  },
+  "versions": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.4",
+    "python": "3.14.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}
