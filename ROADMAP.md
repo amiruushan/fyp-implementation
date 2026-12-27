@@ -204,7 +204,7 @@ Status: **done, post hoc.** See the [results](docs/step-24-saved-result-reanalys
 
 ## Step 25 - Largest loss from any first cue
 
-Status: **protocol and code ready, not run.** See the [protocol](docs/step-25-first-cue-loss-protocol.md) and the [prior-art check](docs/step-25-prior-art-check.md).
+Status: **done, exploratory.** One forced change could not cost T five points at five queries; forcing a whole feature is unclear for boosting source edits. See the [results](docs/step-25-first-cue-loss-results.md), the [protocol](docs/step-25-first-cue-loss-protocol.md) and the [prior-art check](docs/step-25-prior-art-check.md).
 
 ## Operating rule for this project
 
