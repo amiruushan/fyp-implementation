@@ -14,7 +14,7 @@ That argument needs a fixed detector. A known defence rotates several detectors,
 
 ## How the idea was chosen
 
-Three ideas were tried in a separate pilot folder on data without phishing pages, each with a go/no-go rule fixed before its run. The first two failed (how much of an explanation's value lasts, and how many learning verdicts a cue is worth). The third, this one, was formed from the first failure and passed. The pilot used pools whose detectors differ by design, which favours the idea. The choice of two queries as the main limit also comes from the pilot, where the effect was small at three and gone at five.
+Three ideas were tried in a separate pilot folder on data without phishing pages, each with a go/no-go rule fixed before its run. The first two failed (how much of an explanation's value lasts, and how many learning verdicts a cue is worth). The third, this one, was formed from the first failure and passed. The pilot used pools whose detectors differ by design, which favours the idea. The choice of two queries as the main limit also comes from the pilot, where the effect was smaller at three and below 5 points at five.
 
 Every page used here was opened by earlier steps, so **every result is exploratory**. A confirming test needs pages that no step has used. Phish360 is not used.
 
