@@ -1,10 +1,12 @@
 # Step 27 preregistration (draft): a confirming test on new pages
 
-**Status: draft for amiru's approval.** Nothing has been downloaded, opened or scored, and no code has been written. After approval the settings go into a pinned configuration, the code is tested on made-up data, and both are committed before the download.
+**Status: second draft, for amiru's approval.** It replaces the PhreshPhish draft (commit `76b7216`), because amiru chose the reserved Phish360 pages instead of a new download. The reserved pages are closed, no Step 27 code has been written, and nothing has been run.
+
+**The reserved pages can be opened only once.** The plan therefore has two parts. A full rehearsal on Phish360 pages that are already open comes first, and the reserved pages are opened only if it passes fixed conditions.
 
 ## Question
 
-On pages that no earlier step has used, does a truthful cue weaken the protection of rotating feature-diverse detectors against an attacker with **one edited try**, and does a pool cue avoid that? [Step 26](step-26-detector-rotation-results.md) gave yes to both on CompPhish, but only as an exploratory result.
+On Phish360 pages that no detector or attack has ever touched, does a truthful cue weaken the protection of rotating feature-diverse detectors against an attacker with **one edited try**, and does a pool cue avoid that? [Step 26](step-26-detector-rotation-results.md) gave yes to both on CompPhish, but only as an exploratory result. Phish360 is a different dataset, and Step 26 did not use it.
 
 The limit of two queries in this plan means the unedited page plus one edited try.
 
@@ -18,33 +20,53 @@ Splitting features between classifiers and picking one at random is a published 
 
 ## Data
 
-[PhreshPhish](https://huggingface.co/datasets/phreshphish/phreshphish) (paper: [arXiv 2507.10854](https://arxiv.org/abs/2507.10854)). The facts below come from its dataset card and paper, read on 27 December 2026 through stored copies (the newest is from 16 December). The live page could not be reached from the working environment. **Licence and access must be checked on the live page on the day of the download, and the download is cancelled if either has changed.**
+Phish360, with the Step 13 membership and its connected groups. All files are already on amiru's Mac.
 
-- The licence is CC BY 4.0, with the request to use it only for anti-phishing research. The card mentions no login or access request.
-- It holds 666,315 pages with address, HTML, label and date, collected from July 2024 to December 2025. Its authors removed test pages that are too similar to training pages.
-- It is about 36.6 GB. Only some of its files are needed. A rough estimate is 1 to 5 GB.
+| Part | Pages (phishing) | Groups | Use in the final test | Use in the rehearsal |
+| --- | ---: | ---: | --- | --- |
+| Training | 6,014 (2,398) | 4,991 | Train the detectors, set the sizes of the changes | 75% of groups: the same. 25%: thresholds and attacker learning |
+| Development | 1,859 (682) | 1,606 | Thresholds and attacker learning | Evaluation |
+| **Reserved** | **2,058 (832)** | **1,660** | **Evaluation, once** | Not used |
 
-| Part | Source | Pages | Use |
-| --- | --- | ---: | --- |
-| Training | Train split | 9,000 | Train the detectors |
-| Development | Train split, other groups | 2,400 | Set thresholds, train the attacker |
-| Evaluation | **Test split** | 2,400 | Final numbers, opened once |
+- The twelve features are those of Step 4, computed with the same code. Label-coded fields such as `folder_name` are never read.
+- Groups are those of Step 13: pages that share a registrable domain, a normalised HTML template, or nearly the same visible text. Pages that share a domain or template with CompPhish were already excluded.
+- Each part uses at most 10 pages per group, drawn at random, so that one large site cannot dominate.
+- Detector settings come from Step 14 (boosting: depth 3, 200 trees; logistic regression: C = 10). They were chosen on the training and development parts.
 
-- Each part has half phishing and half benign pages. Files are taken in a seeded random order until the counts are met, and pages are drawn at random from them.
-- Groups follow the Step 4 rule: pages are connected if they share a registrable domain or a **normalised HTML template**. No group may be in two parts, and each part takes **at most 10 pages per group**, so that one large hosting site cannot dominate.
-- Any page that shares a registrable domain or normalised template with CompPhish is removed before sampling. Phish360 is not used or opened, so overlap with it is not checked. The report will say so.
-- The same twelve features are extracted with the unchanged Step 4 code. A page that cannot be read is replaced by the next one in the random order, and the number is reported.
+### What has already been read from the reserved pages
+
+| Step | What was read |
+| --- | --- |
+| 10 | Addresses, labels and HTML of the whole archive, for counts, sizes, duplicates and overlap with CompPhish |
+| 11 | Addresses, labels and HTML templates of the whole archive, to form groups |
+| 12 | **Pages in the training and development parts of the older Step 11 split.** Step 13 drew a new split, so many of these pages are now in the reserved part (about 80% is expected). Step 12 computed page sizes, address schemes and text similarity. For 200 sampled development pages it also computed the twelve features before and after four harmless edits, and published only counts of changed features |
+| 13 | Visible text of the whole archive, to join similar pages and set the present membership |
+
+**No detector was trained on these pages, none was scored on them, and no attack was run on them.** The paper may say that. It must not say that the pages were never read. The exact number of reserved pages that Step 12 read will be counted from the membership files alone and reported.
+
+### Earlier conditions for opening the reserved part
+
+| Earlier condition | Met? | Why this test may still go on |
+| --- | --- | --- |
+| Step 15 and 18: at least 5 points of room for a cue beyond the trained attacker, for source edits against one detector. It was 1.08 | **No** | Those steps ask whether a cue helps against one known detector. This is a different question, and the rehearsal checks room for it. Step 15 allows a later protocol with a justified new question on unexposed pages |
+| Step 21: a labelled result from experiment C | **No**, it stopped early | Experiment C studied source edits against one detector. This test does not use or repair it |
+| Step 18: documented licence, sources and collection dates | **No**. The authors offer the data for academic use, and no licence, page source or date was found | The claim is limited to this archive. Only totals are published |
+| Step 18: at least 200 groups, and intervals of at most 8 points to each side | Checked in the rehearsal | Required below |
+| Step 14: detectors reach 50% recall | Half-feature detectors will not (Step 14: 55% with all features) | Rotation is studied with the detectors it needs. The cost in recall is reported |
+
+Opening these pages for this test **uses them up**. The older questions about source edits can no longer be confirmed on them.
 
 ## What stays the same as Step 26
 
-Pools of four, random halves of the features, the Step 5 settings, the 2% false positive target, the 30% recall floor, the attacker, 150 learning pages, 20 draws, the changes (their sizes are set on the new training part), all arms, two queries as the main limit, and boosting as the main detector.
+Pools of four, random halves of the features, the Step 5 settings, the 2% false positive target, the 30% recall floor, the attacker, 150 learning pages, 20 draws, the changes (their sizes are set on the Phish360 training part), all arms, two queries as the main limit, and boosting as the main detector.
 
 ## What changes, and why
 
 | Change | Reason |
 | --- | --- |
-| 20 pools, not 5 | The five pools of Step 26 differed a lot (3 to 40 points) |
-| Two intervals: resampling **pools and groups** together 10,000 times, and a t interval over the 20 pool averages | The result should hold for new pools of this kind. Resampling only 20 pools is slightly too narrow on its own |
+| 40 pools, not 5 | The five pools of Step 26 differed a lot (3 to 40 points). More pools make a clear answer more likely and need only more computing time |
+| A feature set is also redrawn if its detector finds fewer than 150 phishing groups on the learning part | Phish360 is smaller, and the attacker needs 150 learning pages from different groups. Redraws are reported |
+| Two intervals: resampling **pools and groups** together 10,000 times, and a t interval over the 40 pool averages | The result should hold for new pools of this kind. Resampling pools alone is slightly too narrow |
 | "Yes" needs **both** whole intervals above 5 points | A stricter rule than Step 26, where the lower end only had to be above zero |
 | A second pool type, 9 of 12 features each | Shows how the effect falls when detectors are more alike |
 | Two comparison detectors: the **average** of the same four detectors, and one full-feature detector trained on all training pages | A defender could use these instead of rotating |
@@ -74,7 +96,7 @@ All intervals are 98.75%. "Above 5" and "below 5" mean that both intervals lie f
 
 Step 26 suggests that claim 5 will be "unclear" or "no" (5.01 points on CompPhish). The secondary claims are reported whatever they show, and they cannot rescue a failed main claim.
 
-**Which defence catches more?** For each defence below, the report gives the share of **all** evaluated phishing pages still caught after one edited try, with both intervals where there are 20 pools:
+**Which defence catches more?** For each defence below, the report gives the share of **all** evaluated phishing pages still caught after one edited try, with both intervals where there are 40 pools:
 
 - rotation with no cue, the truthful cue and the pool cue,
 - the average of the same four detectors, with and without its own truthful cue,
@@ -84,16 +106,38 @@ Each uses its own 2% false positive threshold and an attacker trained on that de
 
 **Descriptive only:** logistic regression, same-feature pools, all other query limits and the arm that knows the active detector. The last one shows how much of the protection comes from hiding the detector and how much from splitting the learning pages across four detectors.
 
-**Can it give a clear answer?** In Step 26 the cue's gain varied between pools with a standard deviation of about 14 points around a mean of about 25. With 20 pools the interval would reach about 8 to 9 points to each side, so an effect of the same size would pass. A separate check on made-up numbers put the chance of a clear yes above 99% for an effect like Step 26's, and about 72% for one half that size. These are rough estimates from five pools.
+## Rehearsal, and the rule for opening the reserved pages
+
+The rehearsal runs the complete study on open pages, with its own pool seeds. It uses the same code, settings and rules as the final test. The reserved pages are opened **only if all of these hold for boosting** with half the features and one edited try:
+
+1. All pools can be built under the recall and learning-page rules, and at least 200 evaluated phishing groups are detected.
+2. Claims 1 and 2 are supported.
+3. The interval of the cue's gain reaches at most 8 points to each side.
+
+If any fails, the reserved pages stay closed, and the rehearsal is reported as an exploratory result on its own. Nothing may be changed between the rehearsal and the final test. The rehearsal cannot confirm anything, because its pages were used in earlier steps.
+
+**Can the final test give a clear answer?** Probably yes, if the effect resembles Step 26. These are estimates from open data only:
+
+- **Pages:** full-feature boosting detected 376 of 682 development phishing pages, in 307 groups. Half-feature detectors will detect fewer, perhaps 250 to 330 of the 832 reserved pages each. Together, the detectors of the pools should cover well over 200 groups.
+- **Precision:** the spread between pools matters more than the number of pages. The chances below come from made-up numbers with 40 pools and the t interval, for one comparison.
+
+| True average gain from the cue | Spread between pools | Chance of a clear "yes" | Chance of a clear "no" |
+| --- | ---: | ---: | ---: |
+| 24.5 points (as in Step 26) | 14 | over 99% | 0% |
+| 12.5 points | 10 | about 97% | 0% |
+| 8.6 points (as in logistic regression) | 7 | about 69% | 0% |
+| 1 point | 4 | 0% | about 99% |
+
+The main unknown is whether rotation protects at all on Phish360. The rehearsal answers that without using up the reserved pages.
 
 ## Order of work
 
-1. amiru approves this plan. Changes are made now, not later.
+1. amiru approves this plan. It is not changed afterwards.
 2. The configuration, code and made-up-data tests are committed.
-3. The files are downloaded and the parts are built. Only counts, feature availability and detector recall on **development** are looked at. If fewer than 200 groups, or a detector pool, fails its minimum, the study stops.
-4. One run on the evaluation part. No second run, no changed setting.
-5. All results are reported, whatever they show.
+3. **Rehearsal**, once, on open pages. Its totals are committed.
+4. If the opening rule holds, the **final test** runs once on the reserved pages. If not, the study stops here.
+5. All results are reported, whatever they show. There is no second run.
 
 ## Limits that will remain
 
-Pages are edited as feature vectors, not as real pages. One team designs, runs and reports the study. The test covers one rotation scheme and one kind of attacker. What the less specific pool cue costs users is not measured.
+The reserved pages come from the same archive as the training pages, so the test shows that the result holds for unseen page groups in another dataset, not for a later time or a live system. Pages are edited as feature vectors, not as real pages. One team designs, runs and reports the study. The test covers one rotation scheme and one kind of attacker. What the less specific pool cue costs users is not measured.
