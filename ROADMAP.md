@@ -212,7 +212,7 @@ Status: **run once, exploratory.** For detectors with different features, yes: r
 
 ## Step 27 - Confirming test of Step 26 on new pages
 
-Status: **second draft, waiting for approval.** It uses the reserved Phish360 pages, which stay closed until then. See the [draft](docs/step-27-confirmatory-rotation-preregistration.md).
+Status: **approved, not yet run.** A rehearsal on open Phish360 pages comes first. The reserved pages are opened once, and only if it passes. See the [plan](docs/step-27-confirmatory-rotation-preregistration.md).
 
 ## Operating rule for this project
 

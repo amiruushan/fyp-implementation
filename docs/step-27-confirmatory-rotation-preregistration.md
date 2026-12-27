@@ -1,6 +1,6 @@
 # Step 27 preregistration (draft): a confirming test on new pages
 
-**Status: second draft, for amiru's approval.** It replaces the PhreshPhish draft (commit `76b7216`), because amiru chose the reserved Phish360 pages instead of a new download. The reserved pages are closed, no Step 27 code has been written, and nothing has been run.
+**Status: approved by amiru on 27 December 2026, before any run.** It replaced a draft for PhreshPhish pages (commit `76b7216`), because amiru chose the reserved Phish360 pages instead of a new download.
 
 **The reserved pages can be opened only once.** The plan therefore has two parts. A full rehearsal on Phish360 pages that are already open comes first, and the reserved pages are opened only if it passes fixed conditions.
 
@@ -138,6 +138,55 @@ The main unknown is whether rotation protects at all on Phish360. The rehearsal 
 4. If the opening rule holds, the **final test** runs once on the reserved pages. If not, the study stops here.
 5. All results are reported, whatever they show. There is no second run.
 
+## Details the code had to settle
+
+These were written with the code, before any run. They change no rule above.
+
+- **Average over pools.** Each reported gain is the plain mean of the 40 pool averages. Both intervals describe that mean. Inside a pool, every pair of a page and a detector that finds it has equal weight, as in Step 26.
+- **Too few learning pages.** When random service leaves fewer than 150 detected groups for the attacker, the service is drawn again. The count is reported.
+- **Averaged and full detector.** They need 150 learning groups but have no recall floor, because they are not part of a pool.
+- **Reaches at most 8 points** means that no end of either interval is more than 8 points from the estimate.
+- **A setting that cannot be built** under the recall and learning-page rules is reported as such and never replaced. If this is the main setting, the rehearsal fails. Only its own claim is lost if it is another setting. Logistic regression is the most likely case, because it finds only 37.5% of Phish360 development phishing pages even with all features.
+- **Unreadable reserved pages** are left out and counted. No other page can replace them.
+- **Guards.** The rehearsal command has no option for the page archives or the membership file. It reads only the Step 14 feature file, which holds training and development pages, and stops if any other page is in it. The final command stops unless a committed rehearsal passed with the same settings, code and libraries, and it leaves a mark that prevents a second opening.
+
 ## Limits that will remain
 
 The reserved pages come from the same archive as the training pages, so the test shows that the result holds for unseen page groups in another dataset, not for a later time or a live system. Pages are edited as feature vectors, not as real pages. One team designs, runs and reports the study. The test covers one rotation scheme and one kind of attacker. What the less specific pool cue costs users is not measured.
+
+## Commands
+
+The rehearsal reads one private file, which holds open pages only:
+
+```bash
+PYTHONPATH=src OMP_NUM_THREADS=1 .venv/bin/python -m compphish_impl.rotation_confirmation rehearsal \
+  --config configs/rotation_confirmation_v1.json \
+  --candidate-grammar configs/compphish_vector_studies_v1.json \
+  --training-config configs/phish360_detector_training_v1.json \
+  --features .runs/step14-phish360-detectors-clean/private_train_dev_features.jsonl \
+  --output-dir .runs/step27-rehearsal
+```
+
+The count of reserved pages that Step 12 read uses the two membership files and opens no page:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m compphish_impl.rotation_confirmation count-earlier-reads \
+  --older-membership .runs/step11-phish360-cohort-v2/private_membership.jsonl \
+  --membership .runs/step13-phish360-regroup-v2/private_membership.jsonl \
+  --pilot-config configs/phish360_dev_pilot_v1.json
+```
+
+Only after a committed rehearsal that passed:
+
+```bash
+PYTHONPATH=src OMP_NUM_THREADS=1 .venv/bin/python -m compphish_impl.rotation_confirmation final \
+  --config configs/rotation_confirmation_v1.json \
+  --candidate-grammar configs/compphish_vector_studies_v1.json \
+  --training-config configs/phish360_detector_training_v1.json \
+  --features .runs/step14-phish360-detectors-clean/private_train_dev_features.jsonl \
+  --membership .runs/step13-phish360-regroup-v2/private_membership.jsonl \
+  --legit .runs/step10-phish360/Phish360_legit.parquet \
+  --phish .runs/step10-phish360/Phish360_phish.parquet \
+  --rehearsal data/manifests/step27_rehearsal_aggregate.json \
+  --output-dir .runs/step27-final
+```
